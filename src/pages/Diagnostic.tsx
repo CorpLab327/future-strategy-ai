@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 interface FormData {
   email: string;
   companyName: string;
+  phone: string;
   industry: string;
   annualRevenue: string;
   growthStage: string;
@@ -69,7 +70,7 @@ const Diagnostic = () => {
   const [report, setReport] = useState("");
   const [error, setError] = useState("");
   const [formData, setFormData] = useState<FormData>({
-    email: "", companyName: "", industry: "", annualRevenue: "",
+    email: "", companyName: "", phone: "", industry: "", annualRevenue: "",
     growthStage: "", capitalNeeds: "", challenge: "",
     teamSize: "", businessModel: "",
   });
@@ -84,7 +85,7 @@ const Diagnostic = () => {
       case 0: return formData.industry && formData.annualRevenue;
       case 1: return formData.growthStage && formData.teamSize && formData.businessModel;
       case 2: return formData.capitalNeeds && formData.challenge;
-      case 3: return formData.email && formData.companyName;
+      case 3: return formData.email && formData.companyName && formData.phone;
       default: return true;
     }
   };
@@ -100,6 +101,7 @@ const Diagnostic = () => {
       await supabase.from("diagnostic_leads").insert({
         email: formData.email,
         company_name: formData.companyName,
+        phone: formData.phone,
         industry: formData.industry,
         annual_revenue: formData.annualRevenue,
         growth_stage: formData.growthStage,
@@ -336,6 +338,17 @@ const Diagnostic = () => {
                         onChange={(e) => updateField("companyName", e.target.value)}
                         className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring"
                         placeholder="Acme Inc"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Phone Number *</label>
+                      <input
+                        type="tel"
+                        required
+                        value={formData.phone}
+                        onChange={(e) => updateField("phone", e.target.value)}
+                        className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring"
+                        placeholder="+65 9000 0000"
                       />
                     </div>
                     <div className="bg-background rounded-lg p-4 border border-border/50">
