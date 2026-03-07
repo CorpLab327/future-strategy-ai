@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const { industry, annualRevenue, growthStage, capitalNeeds, challenge, companyName, teamSize, businessModel } = await req.json();
+    const { industry, annualRevenue, growthStage, capitalNeeds, challenge, companyName, teamSize, businessModel, geographicMarket } = await req.json();
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
@@ -129,11 +129,12 @@ RULES:
 - Company: ${companyName}
 - Industry: ${industry}
 - Annual Revenue: ${annualRevenue}
-- Growth Stage: ${growthStage}
+- Company Stage: ${growthStage}
 - Team Size: ${teamSize || "Not specified"}
 - Business Model: ${businessModel || "Not specified"}
-- Capital Needs: ${capitalNeeds}
 - Biggest Challenge: ${challenge}
+- Capital Needed (Next 12 Months): ${capitalNeeds}
+- Geographic Market: ${geographicMarket || "Not specified"}
 
 Generate a strategic diagnostic report for this business.`;
 

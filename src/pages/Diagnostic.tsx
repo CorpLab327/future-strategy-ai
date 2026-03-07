@@ -18,11 +18,13 @@ interface FormData {
   challenge: string;
   teamSize: string;
   businessModel: string;
+  geographicMarket: string;
 }
 
 const industries = [
-  "AI / Technology", "E-Commerce", "FinTech", "Healthcare",
-  "Travel & Hospitality", "Renewable Energy", "Manufacturing", "Other",
+  "AI / Technology", "Travel Technology", "E-Commerce", "FinTech",
+  "Healthcare", "Renewable Energy", "Manufacturing",
+  "Education", "Real Estate", "Other",
 ];
 
 const revenues = [
@@ -30,7 +32,7 @@ const revenues = [
 ];
 
 const stages = [
-  "Idea / Pre-launch", "Early traction", "Growth stage",
+  "Idea / Pre-launch", "Early-stage startup", "Growth stage",
   "Scaling", "Mature / Profitable",
 ];
 
@@ -40,19 +42,24 @@ const teamSizes = [
 ];
 
 const businessModels = [
-  "B2B SaaS", "B2C Product", "Marketplace", "Services / Agency",
-  "Hardware / Manufacturing", "Subscription", "Other",
+  "B2B SaaS", "B2C Product", "AI Platform", "Marketplace",
+  "Services / Agency", "Subscription", "Other",
 ];
 
 const capitalOptions = [
-  "Not seeking capital", "Under $500K", "$500K – $2M",
-  "$2M – $10M", "$10M+",
+  "Not seeking capital", "Under $500K", "$500K – $1M",
+  "$1M – $5M", "$5M – $10M", "$10M+",
 ];
 
 const challenges = [
   "Fundraising", "Cashflow management", "Scaling operations",
   "Market expansion", "Building the right team",
   "Adopting AI / technology", "Regulatory compliance",
+];
+
+const markets = [
+  "Asia", "Asia / Global", "North America", "Europe",
+  "Middle East / Africa", "Latin America", "Global",
 ];
 
 const stepLabels = ["Business", "Operations", "Capital", "Your Info"];
@@ -73,7 +80,7 @@ const Diagnostic = () => {
   const [formData, setFormData] = useState<FormData>({
     email: "", companyName: "", phone: "", industry: "", annualRevenue: "",
     growthStage: "", capitalNeeds: "", challenge: "",
-    teamSize: "", businessModel: "",
+    teamSize: "", businessModel: "", geographicMarket: "",
   });
   const reportRef = useRef<HTMLDivElement>(null);
 
@@ -85,7 +92,7 @@ const Diagnostic = () => {
     switch (currentStep) {
       case 0: return formData.industry && formData.annualRevenue;
       case 1: return formData.growthStage && formData.teamSize && formData.businessModel;
-      case 2: return formData.capitalNeeds && formData.challenge;
+      case 2: return formData.capitalNeeds && formData.challenge && formData.geographicMarket;
       case 3: return formData.email && formData.companyName && formData.phone;
       default: return true;
     }
@@ -111,6 +118,7 @@ const Diagnostic = () => {
         business_model: formData.businessModel,
         capital_needs: formData.capitalNeeds,
         challenge: formData.challenge,
+        geographic_market: formData.geographicMarket,
       });
     } catch (e) {
       console.error("Failed to save diagnostic lead:", e);
@@ -303,12 +311,12 @@ const Diagnostic = () => {
                   </motion.div>
                 )}
 
-                {/* Step 2: Capital & Challenges */}
+                {/* Step 2: Capital, Market & Challenges */}
                 {currentStep === 2 && (
                   <motion.div key="s2" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
-                    <h2 className="font-display text-base font-semibold text-card-foreground">Capital & Challenges</h2>
+                    <h2 className="font-display text-base font-semibold text-card-foreground">Capital & Market</h2>
                     <div>
-                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">6. How much capital do you need? *</label>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">6. Capital needed in the next 12 months? *</label>
                       <div className="grid grid-cols-2 gap-2">
                         {capitalOptions.map((c) => (
                           <SelectButton key={c} selected={formData.capitalNeeds === c} label={c} onClick={() => updateField("capitalNeeds", c)} />
@@ -316,7 +324,15 @@ const Diagnostic = () => {
                       </div>
                     </div>
                     <div>
-                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">7. What is your biggest business challenge? *</label>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">7. Geographic market? *</label>
+                      <div className="grid grid-cols-2 gap-2">
+                        {markets.map((m) => (
+                          <SelectButton key={m} selected={formData.geographicMarket === m} label={m} onClick={() => updateField("geographicMarket", m)} />
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">8. Biggest current challenge? *</label>
                       <div className="grid grid-cols-2 gap-2">
                         {challenges.map((ch) => (
                           <SelectButton key={ch} selected={formData.challenge === ch} label={ch} onClick={() => updateField("challenge", ch)} />
