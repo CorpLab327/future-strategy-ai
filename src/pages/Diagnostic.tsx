@@ -20,13 +20,12 @@ interface FormData {
 }
 
 const industries = [
-  "Technology / SaaS", "E-Commerce", "FinTech", "Healthcare", "Manufacturing",
-  "Travel & Hospitality", "Energy / CleanTech", "Education", "Real Estate", "Other",
+  "AI / Technology", "E-Commerce", "FinTech", "Healthcare",
+  "Travel & Hospitality", "Renewable Energy", "Manufacturing", "Other",
 ];
 
 const revenues = [
-  "Pre-revenue", "Under $100K", "$100K – $500K", "$500K – $1M",
-  "$1M – $5M", "$5M – $20M", "$20M+",
+  "Pre-revenue", "Under $500K", "$500K – $5M", "$5M+",
 ];
 
 const stages = [
@@ -36,12 +35,12 @@ const stages = [
 
 const teamSizes = [
   "Solo founder", "2–5 people", "6–15 people",
-  "16–50 people", "50–200 people", "200+",
+  "16–50 people", "50+",
 ];
 
 const businessModels = [
   "B2B SaaS", "B2C Product", "Marketplace", "Services / Agency",
-  "Hardware / Manufacturing", "Subscription", "Licensing / IP", "Other",
+  "Hardware / Manufacturing", "Subscription", "Other",
 ];
 
 const capitalOptions = [
@@ -50,9 +49,9 @@ const capitalOptions = [
 ];
 
 const challenges = [
-  "Raising capital / funding", "Expanding to new markets", "Improving unit economics",
-  "Building the right team", "Scaling operations", "Navigating regulations",
-  "Defining go-to-market strategy", "Adopting AI / technology",
+  "Fundraising", "Cashflow management", "Scaling operations",
+  "Market expansion", "Building the right team",
+  "Adopting AI / technology", "Regulatory compliance",
 ];
 
 const stepLabels = ["Business", "Operations", "Capital", "Your Info"];
