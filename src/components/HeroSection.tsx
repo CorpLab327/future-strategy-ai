@@ -61,7 +61,7 @@ const HeroSection = () => {
               to="/diagnostic"
               className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all"
             >
-              Free AI Diagnostic
+              Run Your Free AI Business Diagnostic
               <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
