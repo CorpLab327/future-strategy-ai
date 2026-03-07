@@ -68,6 +68,7 @@ export type Database = {
           company_name: string
           created_at: string | null
           email: string
+          geographic_market: string | null
           growth_stage: string | null
           id: string
           industry: string | null
@@ -82,6 +83,7 @@ export type Database = {
           company_name: string
           created_at?: string | null
           email: string
+          geographic_market?: string | null
           growth_stage?: string | null
           id?: string
           industry?: string | null
@@ -96,6 +98,7 @@ export type Database = {
           company_name?: string
           created_at?: string | null
           email?: string
+          geographic_market?: string | null
           growth_stage?: string | null
           id?: string
           industry?: string | null
