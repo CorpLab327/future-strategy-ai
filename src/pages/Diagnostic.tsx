@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { supabase } from "@/integrations/supabase/client";
 import { ArrowRight, ArrowLeft, Brain, CheckCircle, Sparkles, Loader2, TrendingUp, Landmark, AlertTriangle, ListChecks } from "lucide-react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
