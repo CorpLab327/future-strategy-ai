@@ -71,6 +71,7 @@ export type Database = {
           growth_stage: string | null
           id: string
           industry: string | null
+          phone: string | null
           team_size: string | null
         }
         Insert: {
@@ -84,6 +85,7 @@ export type Database = {
           growth_stage?: string | null
           id?: string
           industry?: string | null
+          phone?: string | null
           team_size?: string | null
         }
         Update: {
@@ -97,6 +99,7 @@ export type Database = {
           growth_stage?: string | null
           id?: string
           industry?: string | null
+          phone?: string | null
           team_size?: string | null
         }
         Relationships: []

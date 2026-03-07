@@ -340,6 +340,17 @@ const Diagnostic = () => {
                         placeholder="Acme Inc"
                       />
                     </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Phone Number *</label>
+                      <input
+                        type="tel"
+                        required
+                        value={formData.phone}
+                        onChange={(e) => updateField("phone", e.target.value)}
+                        className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring"
+                        placeholder="+65 9000 0000"
+                      />
+                    </div>
                     <div className="bg-background rounded-lg p-4 border border-border/50">
                       <p className="text-xs text-muted-foreground font-light mb-3">
                         <span className="font-medium text-foreground">Your diagnostic report will include:</span>
