@@ -101,6 +101,7 @@ const Diagnostic = () => {
       await supabase.from("diagnostic_leads").insert({
         email: formData.email,
         company_name: formData.companyName,
+        phone: formData.phone,
         industry: formData.industry,
         annual_revenue: formData.annualRevenue,
         growth_stage: formData.growthStage,
