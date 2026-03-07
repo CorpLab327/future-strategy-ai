@@ -68,6 +68,7 @@ const Diagnostic = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isGenerating, setIsGenerating] = useState(false);
   const [report, setReport] = useState("");
+  const [capitalScore, setCapitalScore] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [formData, setFormData] = useState<FormData>({
     email: "", companyName: "", phone: "", industry: "", annualRevenue: "",
