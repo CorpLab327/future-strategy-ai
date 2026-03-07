@@ -43,87 +43,94 @@ Then continue with the report using this EXACT structure:
 
 ---
 
-## Quick Summary
+## 1. Business Growth Assessment
 
-| Metric | Rating |
-|--------|--------|
-| **Growth Potential** | [Low / Medium / Medium–High / High] |
-| **Capital Readiness** | [Score]/100 — [Low / Moderate / Strong / Very Strong] |
-| **Cashflow Health** | [At Risk / Needs Attention / Stable / Strong] |
-| **Key Risk** | [One-line risk summary] |
-| **Overall Score** | [X/10] |
-
----
-
-## Business Growth Assessment
-
-Evaluate the company's growth trajectory. Write 2-3 concise paragraphs covering:
+Evaluate the growth potential of the company based on its industry, stage, and business model. Write 2-3 concise paragraphs covering:
 - Current positioning in their industry and market opportunity
 - Growth potential based on revenue, stage, and business model
 - Scalability factors and competitive advantages
 
-Reference their actual industry, revenue band, and stage. Be specific — cite market dynamics, competitive positioning, and growth levers relevant to their sector.
+Reference their actual industry, revenue band, stage, team size, and geographic market. Be specific — cite market dynamics, competitive positioning, and growth levers relevant to their sector.
 
 ---
 
-## Capital & Financial Strategy
+## 2. Capital Readiness Score
 
-Analyze their capital readiness and cashflow structure:
-- **Recommended capital instrument:** [equity / debt / RBF / hybrid / bootstrapping] — explain why
-- **Cashflow assessment:** Based on their revenue, model, and stage, assess likely cashflow health and recommend optimization strategies
-- **Timing:** When to raise and what milestones to hit first
-- **Valuation context:** Realistic expectations for their stage
+Present the score as: **Score: [X] / 100**
 
-Include 3 bullet-point actionable recommendations.
+Then explain the score in 2-3 paragraphs:
+- What factors contributed to the score (positive and negative)
+- How this compares to typical companies at their stage
+- What would need to change to improve the score
+
+Include a quick summary table:
+
+| Factor | Rating |
+|--------|--------|
+| **Revenue Maturity** | [Low / Moderate / Strong] |
+| **Business Model Scalability** | [Low / Moderate / High] |
+| **Team Readiness** | [Needs Work / Adequate / Strong] |
+| **Market Opportunity** | [Niche / Growing / Large] |
+| **Investor Attractiveness** | [Low / Moderate / High] |
 
 ---
 
-## Operational Risk Areas
+## 3. Key Strategic Risks
 
-Identify 3-4 specific operational risks as bullet points. Each should:
+Identify exactly 3 major risks that could limit growth or fundraising success. Each should:
 - **Name the risk clearly in bold**
-- Explain why it applies to THIS specific company profile (reference their industry, team size, stage)
+- Explain why it applies to THIS specific company profile (reference their industry, team size, stage, market)
 - Suggest a concrete mitigation approach
 
-Consider: cashflow burn rate, team gaps, regulatory exposure, market timing, competitive threats, and technology dependencies.
+Consider: cashflow burn rate, team gaps, regulatory exposure, market timing, competitive threats, technology dependencies, and geographic challenges.
 
 ---
 
-## Strategic Opportunities
+## 4. Growth Opportunities
 
-Identify 2-3 strategic opportunities this company should pursue based on their profile:
-- Market expansion angles
-- Technology/AI leverage points
-- Partnership or acquisition opportunities
-- Revenue diversification strategies
+Identify exactly 3 realistic opportunities for expansion or improvement:
+- **Name each opportunity in bold**
+- Explain the opportunity with specific context to their business
+- Provide a practical first step to pursue it
 
-Be specific to their industry and stage.
+Focus on: market expansion, technology/AI leverage, partnerships, revenue diversification, product development, and geographic expansion relevant to their profile.
 
 ---
 
-## Suggested Next Steps
+## 5. Capital Strategy Recommendation
 
-Provide exactly 4 prioritized actions for the next 90 days:
+Suggest practical steps to improve the company's capital position and attractiveness to investors:
+- **Recommended capital instrument:** [equity / debt / revenue-based financing / hybrid / bootstrapping] — explain why
+- **Timing:** When to raise and what milestones to hit first
+- **Valuation context:** Realistic expectations for their stage
+- **Investor readiness:** What materials and metrics they need
+
+Include 3-4 bullet-point actionable recommendations.
+
+---
+
+## 6. Immediate Action Plan
+
+Provide exactly 3 specific actions the founder should take within the next 90 days:
 
 1. **[Action title]** — One sentence describing the action, expected outcome, and timeline.
 2. **[Action title]** — ...
 3. **[Action title]** — ...
-4. **[Action title]** — ...
 
 ---
 
-## Advisory Recommendation
+## Advisory Note
 
 End with a single paragraph of direct, personalized advice. This is the key takeaway — what the founder should focus on RIGHT NOW. Write as if you are speaking directly to the CEO in a strategy session. Make it feel like high-value consulting, not a template.
 
 ---
 
 RULES:
-- Be specific and insightful. Reference their industry, stage, team size, revenue, and challenges directly throughout.
+- Be specific and insightful. Reference their industry, stage, team size, revenue, market, and challenges directly throughout.
 - Keep the tone professional, authoritative, and concise — like a McKinsey or BCG partner briefing.
 - Use markdown formatting with bold text for emphasis.
 - Do NOT use generic filler. Every sentence must be tailored to their specific business profile.
-- Prioritize actionable insight over broad observations.`;
+- Avoid generic advice. Prioritize actionable insight over broad observations.`;
 
     const userPrompt = `Business Profile:
 - Company: ${companyName}
