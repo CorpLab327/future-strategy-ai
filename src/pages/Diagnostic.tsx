@@ -96,6 +96,23 @@ const Diagnostic = () => {
     setReport("");
     setCurrentStep(4);
 
+    // Save diagnostic lead to database
+    try {
+      await supabase.from("diagnostic_leads").insert({
+        email: formData.email,
+        company_name: formData.companyName,
+        industry: formData.industry,
+        annual_revenue: formData.annualRevenue,
+        growth_stage: formData.growthStage,
+        team_size: formData.teamSize,
+        business_model: formData.businessModel,
+        capital_needs: formData.capitalNeeds,
+        challenge: formData.challenge,
+      });
+    } catch (e) {
+      console.error("Failed to save diagnostic lead:", e);
+    }
+
     try {
       const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
       const resp = await fetch(`${supabaseUrl}/functions/v1/ai-diagnostic`, {

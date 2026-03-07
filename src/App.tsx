@@ -8,6 +8,7 @@ import CapitalAdvisory from "./pages/CapitalAdvisory";
 import AIIntelligence from "./pages/AIIntelligence";
 import Diagnostic from "./pages/Diagnostic";
 import Insights from "./pages/Insights";
+import BlogPost from "./pages/BlogPost";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
@@ -27,6 +28,7 @@ const App = () => (
           <Route path="/ai-intelligence" element={<AIIntelligence />} />
           <Route path="/diagnostic" element={<Diagnostic />} />
           <Route path="/insights" element={<Insights />} />
+          <Route path="/insights/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
