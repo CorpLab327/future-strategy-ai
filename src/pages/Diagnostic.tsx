@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowLeft, Brain, CheckCircle, Sparkles, Loader2 } from "lucide-react";
+import { ArrowRight, ArrowLeft, Brain, CheckCircle, Sparkles, Loader2, TrendingUp, Landmark, AlertTriangle, ListChecks } from "lucide-react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import Navbar from "@/components/Navbar";
@@ -14,6 +14,8 @@ interface FormData {
   growthStage: string;
   capitalNeeds: string;
   challenge: string;
+  teamSize: string;
+  businessModel: string;
 }
 
 const industries = [
@@ -31,6 +33,16 @@ const stages = [
   "Scaling", "Mature / Profitable",
 ];
 
+const teamSizes = [
+  "Solo founder", "2–5 people", "6–15 people",
+  "16–50 people", "50–200 people", "200+",
+];
+
+const businessModels = [
+  "B2B SaaS", "B2C Product", "Marketplace", "Services / Agency",
+  "Hardware / Manufacturing", "Subscription", "Licensing / IP", "Other",
+];
+
 const capitalOptions = [
   "Not seeking capital", "Under $500K", "$500K – $2M",
   "$2M – $10M", "$10M+",
@@ -42,6 +54,15 @@ const challenges = [
   "Defining go-to-market strategy", "Adopting AI / technology",
 ];
 
+const stepLabels = ["Business", "Operations", "Capital", "Your Info"];
+
+const reportSections = [
+  { icon: TrendingUp, label: "Business Growth Assessment" },
+  { icon: Landmark, label: "Capital Strategy Recommendation" },
+  { icon: AlertTriangle, label: "Operational Risk Areas" },
+  { icon: ListChecks, label: "Suggested Next Steps" },
+];
+
 const Diagnostic = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -50,6 +71,7 @@ const Diagnostic = () => {
   const [formData, setFormData] = useState<FormData>({
     email: "", companyName: "", industry: "", annualRevenue: "",
     growthStage: "", capitalNeeds: "", challenge: "",
+    teamSize: "", businessModel: "",
   });
   const reportRef = useRef<HTMLDivElement>(null);
 
@@ -60,8 +82,9 @@ const Diagnostic = () => {
   const canProceed = () => {
     switch (currentStep) {
       case 0: return formData.industry && formData.annualRevenue;
-      case 1: return formData.growthStage && formData.capitalNeeds && formData.challenge;
-      case 2: return formData.email && formData.companyName;
+      case 1: return formData.growthStage && formData.teamSize && formData.businessModel;
+      case 2: return formData.capitalNeeds && formData.challenge;
+      case 3: return formData.email && formData.companyName;
       default: return true;
     }
   };
@@ -70,7 +93,7 @@ const Diagnostic = () => {
     setIsGenerating(true);
     setError("");
     setReport("");
-    setCurrentStep(3);
+    setCurrentStep(4);
 
     try {
       const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -124,7 +147,7 @@ const Diagnostic = () => {
   };
 
   const handleNext = () => {
-    if (currentStep < 2) {
+    if (currentStep < 3) {
       setCurrentStep((s) => s + 1);
     } else {
       generateReport();
@@ -165,15 +188,15 @@ const Diagnostic = () => {
               <h1 className="font-display text-3xl sm:text-4xl font-bold text-primary-foreground mb-3 leading-tight">
                 AI Business <span className="text-gradient-accent">Diagnostic</span>
               </h1>
-              <p className="text-primary-foreground/40 text-sm font-light">
-                Answer a few questions and our AI will generate a personalized diagnostic report for your business.
+              <p className="text-primary-foreground/40 text-sm font-light max-w-md mx-auto">
+                Answer 7 questions about your business and our AI will generate a strategic diagnostic report with growth, capital, and risk insights.
               </p>
             </motion.div>
 
             {/* Progress */}
-            {currentStep < 3 && (
+            {currentStep < 4 && (
               <div className="flex items-center justify-center gap-2 mb-8">
-                {["Business", "Challenges", "Your Info"].map((label, i) => (
+                {stepLabels.map((label, i) => (
                   <div key={label} className="flex items-center gap-2">
                     <div className="flex flex-col items-center gap-1">
                       <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold font-display transition-all ${
@@ -183,7 +206,7 @@ const Diagnostic = () => {
                       </div>
                       <span className="text-[10px] text-primary-foreground/30 font-medium">{label}</span>
                     </div>
-                    {i < 2 && <div className={`w-10 h-px mb-4 transition-colors ${i < currentStep ? "bg-ice" : "bg-primary-foreground/8"}`} />}
+                    {i < stepLabels.length - 1 && <div className={`w-8 h-px mb-4 transition-colors ${i < currentStep ? "bg-ice" : "bg-primary-foreground/8"}`} />}
                   </div>
                 ))}
               </div>
@@ -192,12 +215,12 @@ const Diagnostic = () => {
             {/* Form / Report card */}
             <div className="bg-card rounded-xl shadow-elevated p-8 sm:p-10" ref={reportRef}>
               <AnimatePresence mode="wait">
-                {/* Step 0: Business info */}
+                {/* Step 0: Industry & Revenue */}
                 {currentStep === 0 && (
                   <motion.div key="s0" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
                     <h2 className="font-display text-base font-semibold text-card-foreground">Tell us about your business</h2>
                     <div>
-                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">Industry *</label>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">1. What industry are you in? *</label>
                       <div className="grid grid-cols-2 gap-2">
                         {industries.map((ind) => (
                           <SelectButton key={ind} selected={formData.industry === ind} label={ind} onClick={() => updateField("industry", ind)} />
@@ -205,7 +228,7 @@ const Diagnostic = () => {
                       </div>
                     </div>
                     <div>
-                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">Annual Revenue *</label>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">2. What is your annual revenue? *</label>
                       <div className="grid grid-cols-2 gap-2">
                         {revenues.map((r) => (
                           <SelectButton key={r} selected={formData.annualRevenue === r} label={r} onClick={() => updateField("annualRevenue", r)} />
@@ -215,12 +238,12 @@ const Diagnostic = () => {
                   </motion.div>
                 )}
 
-                {/* Step 1: Challenges */}
+                {/* Step 1: Operations */}
                 {currentStep === 1 && (
                   <motion.div key="s1" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
-                    <h2 className="font-display text-base font-semibold text-card-foreground">Growth & Capital</h2>
+                    <h2 className="font-display text-base font-semibold text-card-foreground">Operations & Model</h2>
                     <div>
-                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">Growth Stage *</label>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">3. What growth stage are you at? *</label>
                       <div className="grid grid-cols-2 gap-2">
                         {stages.map((s) => (
                           <SelectButton key={s} selected={formData.growthStage === s} label={s} onClick={() => updateField("growthStage", s)} />
@@ -228,7 +251,30 @@ const Diagnostic = () => {
                       </div>
                     </div>
                     <div>
-                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">Capital Needs *</label>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">4. What is your team size? *</label>
+                      <div className="grid grid-cols-2 gap-2">
+                        {teamSizes.map((t) => (
+                          <SelectButton key={t} selected={formData.teamSize === t} label={t} onClick={() => updateField("teamSize", t)} />
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">5. What is your business model? *</label>
+                      <div className="grid grid-cols-2 gap-2">
+                        {businessModels.map((b) => (
+                          <SelectButton key={b} selected={formData.businessModel === b} label={b} onClick={() => updateField("businessModel", b)} />
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* Step 2: Capital & Challenges */}
+                {currentStep === 2 && (
+                  <motion.div key="s2" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
+                    <h2 className="font-display text-base font-semibold text-card-foreground">Capital & Challenges</h2>
+                    <div>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">6. How much capital do you need? *</label>
                       <div className="grid grid-cols-2 gap-2">
                         {capitalOptions.map((c) => (
                           <SelectButton key={c} selected={formData.capitalNeeds === c} label={c} onClick={() => updateField("capitalNeeds", c)} />
@@ -236,7 +282,7 @@ const Diagnostic = () => {
                       </div>
                     </div>
                     <div>
-                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">Biggest Challenge *</label>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">7. What is your biggest business challenge? *</label>
                       <div className="grid grid-cols-2 gap-2">
                         {challenges.map((ch) => (
                           <SelectButton key={ch} selected={formData.challenge === ch} label={ch} onClick={() => updateField("challenge", ch)} />
@@ -246,12 +292,12 @@ const Diagnostic = () => {
                   </motion.div>
                 )}
 
-                {/* Step 2: Contact info (gate) */}
-                {currentStep === 2 && (
-                  <motion.div key="s2" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
+                {/* Step 3: Email gate */}
+                {currentStep === 3 && (
+                  <motion.div key="s3" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
                     <div>
-                      <h2 className="font-display text-base font-semibold text-card-foreground">Almost there!</h2>
-                      <p className="text-muted-foreground text-sm font-light mt-1">Enter your details to receive your AI-generated diagnostic report.</p>
+                      <h2 className="font-display text-base font-semibold text-card-foreground">Unlock Your Full Report</h2>
+                      <p className="text-muted-foreground text-sm font-light mt-1">Enter your details to generate your AI-powered diagnostic report.</p>
                     </div>
                     <div>
                       <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Work Email *</label>
@@ -276,15 +322,23 @@ const Diagnostic = () => {
                       />
                     </div>
                     <div className="bg-background rounded-lg p-4 border border-border/50">
-                      <p className="text-xs text-muted-foreground font-light">
-                        <span className="font-medium text-foreground">Your diagnostic will include:</span> Executive summary, key strengths, critical challenges, strategic recommendations, and a capital readiness score — all generated by AI based on your responses.
+                      <p className="text-xs text-muted-foreground font-light mb-3">
+                        <span className="font-medium text-foreground">Your diagnostic report will include:</span>
                       </p>
+                      <div className="grid grid-cols-2 gap-2">
+                        {reportSections.map((s) => (
+                          <div key={s.label} className="flex items-center gap-2">
+                            <s.icon size={12} className="text-ice shrink-0" />
+                            <span className="text-xs text-muted-foreground">{s.label}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </motion.div>
                 )}
 
-                {/* Step 3: AI Report */}
-                {currentStep === 3 && (
+                {/* Step 4: AI Report */}
+                {currentStep === 4 && (
                   <motion.div key="report" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="space-y-6">
                     <div className="text-center">
                       <div className="w-14 h-14 rounded-full bg-ice/8 flex items-center justify-center mx-auto mb-4">
@@ -300,9 +354,27 @@ const Diagnostic = () => {
                       <p className="text-muted-foreground text-sm font-light">
                         {isGenerating
                           ? `Analyzing ${formData.companyName}'s business profile...`
-                          : `Personalized insights for ${formData.companyName}`}
+                          : `Personalized strategic insights for ${formData.companyName}`}
                       </p>
                     </div>
+
+                    {/* Section indicators while loading */}
+                    {isGenerating && !report && (
+                      <div className="grid grid-cols-2 gap-3">
+                        {reportSections.map((s, i) => (
+                          <motion.div
+                            key={s.label}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: i * 0.15 }}
+                            className="flex items-center gap-2 bg-background rounded-lg p-3 border border-border/50"
+                          >
+                            <s.icon size={14} className="text-ice shrink-0" />
+                            <span className="text-xs text-muted-foreground font-medium">{s.label}</span>
+                          </motion.div>
+                        ))}
+                      </div>
+                    )}
 
                     {error && (
                       <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4 text-center">
@@ -317,7 +389,7 @@ const Diagnostic = () => {
                     )}
 
                     {report && (
-                      <div className="prose prose-sm max-w-none text-card-foreground prose-headings:font-display prose-headings:text-card-foreground prose-strong:text-card-foreground prose-p:text-muted-foreground prose-p:font-light prose-li:text-muted-foreground prose-li:font-light prose-h2:text-lg prose-h2:mt-6 prose-h2:mb-2">
+                      <div className="prose prose-sm max-w-none text-card-foreground prose-headings:font-display prose-headings:text-card-foreground prose-strong:text-card-foreground prose-p:text-muted-foreground prose-p:font-light prose-li:text-muted-foreground prose-li:font-light prose-h2:text-lg prose-h2:mt-8 prose-h2:mb-3 prose-h2:pb-2 prose-h2:border-b prose-h2:border-border/50">
                         <ReactMarkdown>{report}</ReactMarkdown>
                       </div>
                     )}
@@ -325,7 +397,7 @@ const Diagnostic = () => {
                     {!isGenerating && report && (
                       <div className="pt-6 border-t border-border/50 text-center space-y-3">
                         <p className="text-sm text-muted-foreground font-light">
-                          Want a deeper analysis? Schedule a strategy call with our advisory team.
+                          Want a deeper analysis? Schedule a free 30-minute strategy call with our advisory team.
                         </p>
                         <Link
                           to="/contact"
@@ -341,7 +413,7 @@ const Diagnostic = () => {
               </AnimatePresence>
 
               {/* Navigation */}
-              {currentStep < 3 && (
+              {currentStep < 4 && (
                 <div className="flex justify-between items-center mt-8 pt-6 border-t border-border/50">
                   <button
                     onClick={() => setCurrentStep((s) => s - 1)}
@@ -355,7 +427,7 @@ const Diagnostic = () => {
                     disabled={!canProceed()}
                     className="flex items-center gap-2 bg-gradient-accent text-accent-foreground px-6 py-2.5 rounded-md text-sm font-semibold hover:shadow-accent disabled:opacity-35 disabled:cursor-not-allowed transition-all"
                   >
-                    {currentStep === 2 ? (
+                    {currentStep === 3 ? (
                       <>
                         <Sparkles size={14} />
                         Generate My Report
