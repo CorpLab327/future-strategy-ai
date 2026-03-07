@@ -1,17 +1,16 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Brain, TrendingUp, Globe } from "lucide-react";
+import { Link } from "react-router-dom";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
-      {/* Background */}
       <div className="absolute inset-0">
         <img src={heroBg} alt="" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-hero opacity-85" />
       </div>
 
-      {/* Grid overlay */}
       <div className="absolute inset-0 opacity-[0.03]" style={{
         backgroundImage: "linear-gradient(hsl(40 90% 50%) 1px, transparent 1px), linear-gradient(90deg, hsl(40 90% 50%) 1px, transparent 1px)",
         backgroundSize: "60px 60px",
@@ -55,22 +54,21 @@ const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-wrap gap-4"
           >
-            <a
-              href="#contact"
+            <Link
+              to="/diagnostic"
               className="group inline-flex items-center gap-2 bg-gradient-gold text-accent-foreground px-7 py-3.5 rounded-lg font-semibold text-sm hover:shadow-gold transition-all"
             >
-              Book a Consultation
+              Free AI Diagnostic
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </a>
-            <a
-              href="#platform"
+            </Link>
+            <Link
+              to="/contact"
               className="inline-flex items-center gap-2 border border-primary-foreground/20 text-primary-foreground/80 px-7 py-3.5 rounded-lg font-semibold text-sm hover:border-gold/40 hover:text-gold transition-all"
             >
-              Explore Platform
-            </a>
+              Book Strategy Call
+            </Link>
           </motion.div>
 
-          {/* Mini stats */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
