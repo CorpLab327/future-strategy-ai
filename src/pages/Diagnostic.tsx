@@ -85,7 +85,7 @@ const Diagnostic = () => {
       case 0: return formData.industry && formData.annualRevenue;
       case 1: return formData.growthStage && formData.teamSize && formData.businessModel;
       case 2: return formData.capitalNeeds && formData.challenge;
-      case 3: return formData.email && formData.companyName;
+      case 3: return formData.email && formData.companyName && formData.phone;
       default: return true;
     }
   };
