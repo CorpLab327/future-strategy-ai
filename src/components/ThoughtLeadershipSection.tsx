@@ -25,7 +25,7 @@ const articles = [
 
 const ThoughtLeadershipSection = () => {
   return (
-    <section className="py-24 bg-gradient-subtle">
+    <section className="py-28 bg-background">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -34,16 +34,13 @@ const ThoughtLeadershipSection = () => {
           className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-12"
         >
           <div>
-            <span className="text-gold text-xs font-semibold tracking-widest uppercase">Insights</span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-3">
+            <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">Insights</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-2 leading-tight">
               Thought Leadership
             </h2>
           </div>
-          <Link
-            to="/insights"
-            className="text-gold font-semibold text-sm hover:underline flex items-center gap-1"
-          >
-            View all articles <ArrowRight size={14} />
+          <Link to="/insights" className="text-ice font-medium text-sm hover:underline flex items-center gap-1">
+            All articles <ArrowRight size={13} />
           </Link>
         </motion.div>
 
@@ -51,18 +48,18 @@ const ThoughtLeadershipSection = () => {
           {articles.map((a, i) => (
             <motion.article
               key={a.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="group bg-card rounded-xl p-6 border border-border/50 hover:shadow-elevated hover:border-gold/20 transition-all duration-300 cursor-pointer"
+              transition={{ delay: i * 0.08 }}
+              className="group bg-card rounded-xl p-7 border border-border/50 hover:shadow-elevated hover:border-ice/15 transition-all duration-300 cursor-pointer"
             >
-              <span className="text-gold text-xs font-semibold uppercase tracking-wide">{a.category}</span>
-              <h3 className="font-display text-base font-semibold text-card-foreground mt-2 mb-3 group-hover:text-gold transition-colors">
+              <span className="text-ice text-[10px] font-semibold uppercase tracking-widest">{a.category}</span>
+              <h3 className="font-display text-[15px] font-semibold text-card-foreground mt-3 mb-3 leading-snug group-hover:text-ice transition-colors">
                 {a.title}
               </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-4">{a.excerpt}</p>
-              <span className="text-xs text-muted-foreground">{a.date}</span>
+              <p className="text-muted-foreground text-sm leading-relaxed mb-4 font-light">{a.excerpt}</p>
+              <span className="text-[11px] text-muted-foreground/60 tracking-wide">{a.date}</span>
             </motion.article>
           ))}
         </div>

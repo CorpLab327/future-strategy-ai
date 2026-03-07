@@ -5,7 +5,7 @@ const services = [
   {
     icon: Brain,
     title: "AI Business Intelligence",
-    description: "Leverage proprietary AI models to analyze market positioning, competitive landscape, and growth opportunities in real-time.",
+    description: "Proprietary AI models analyze market positioning, competitive landscape, and growth opportunities in real-time.",
   },
   {
     icon: Landmark,
@@ -19,55 +19,55 @@ const services = [
   },
   {
     icon: Globe,
-    title: "Asia Expansion Strategy",
+    title: "Asia Expansion",
     description: "Navigate regulatory landscapes, market entry strategies, and partnership networks across 8+ Asian markets.",
   },
   {
     icon: Target,
     title: "Growth Strategy",
-    description: "Data-driven go-to-market strategies, unit economics optimization, and scaling frameworks for high-growth SMEs.",
+    description: "Data-driven go-to-market strategies, unit economics optimization, and scaling frameworks.",
   },
   {
     icon: Shield,
-    title: "Due Diligence Support",
-    description: "Comprehensive preparation for investor due diligence with automated compliance checks and documentation.",
+    title: "Due Diligence",
+    description: "Comprehensive investor due diligence preparation with automated compliance checks and documentation.",
   },
 ];
 
 const ServicesSection = () => {
   return (
-    <section id="services" className="py-24 bg-background">
+    <section id="services" className="py-28 bg-background">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto mb-16"
+          className="max-w-xl mb-16"
         >
-          <span className="text-gold text-xs font-semibold tracking-widest uppercase">Our Services</span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-3 mb-4">
+          <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">Services</span>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-2 mb-4 leading-tight">
             Intelligence-Driven Advisory
           </h2>
-          <p className="text-muted-foreground leading-relaxed">
+          <p className="text-muted-foreground leading-relaxed font-light">
             A full-spectrum platform combining AI analytics with human expertise to accelerate your business trajectory.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border rounded-xl overflow-hidden">
           {services.map((service, i) => (
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="group bg-card rounded-xl p-7 shadow-card hover:shadow-elevated border border-border/50 hover:border-gold/20 transition-all duration-300"
+              transition={{ delay: i * 0.06 }}
+              className="group bg-card p-8 hover:bg-background transition-colors duration-300"
             >
-              <div className="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center mb-5 group-hover:bg-gradient-gold group-hover:shadow-gold transition-all duration-300">
-                <service.icon size={22} className="text-gold group-hover:text-accent-foreground transition-colors duration-300" />
+              <div className="w-10 h-10 rounded-md bg-ice/8 flex items-center justify-center mb-5 group-hover:bg-gradient-accent group-hover:shadow-accent transition-all duration-300">
+                <service.icon size={18} className="text-ice group-hover:text-accent-foreground transition-colors duration-300" />
               </div>
-              <h3 className="font-display text-lg font-semibold text-card-foreground mb-2">{service.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{service.description}</p>
+              <h3 className="font-display text-base font-semibold text-card-foreground mb-2">{service.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed font-light">{service.description}</p>
             </motion.div>
           ))}
         </div>

@@ -2,61 +2,61 @@ import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <footer className="bg-primary py-12 border-t border-navy-light/30">
+    <footer className="bg-primary py-14 border-t border-navy-mid/30">
       <div className="container">
-        <div className="grid md:grid-cols-4 gap-8 mb-10">
-          <div className="md:col-span-1">
+        <div className="grid md:grid-cols-4 gap-10 mb-12">
+          <div>
             <Link to="/" className="font-display text-xl font-bold text-primary-foreground tracking-tight">
-              Corporate<span className="text-gradient-gold">Lab</span>
+              Corporate<span className="text-gradient-accent">Lab</span>
             </Link>
-            <p className="text-primary-foreground/40 text-sm mt-3 leading-relaxed">
-              AI-powered capital advisory platform helping SMEs optimize business strategy, funding, and growth across Asia.
+            <p className="text-primary-foreground/35 text-sm mt-3 leading-relaxed font-light">
+              AI-powered capital advisory helping SMEs optimize strategy, funding, and growth across Asia.
             </p>
           </div>
           <div>
-            <h4 className="font-display text-sm font-semibold text-primary-foreground mb-4">Services</h4>
-            <ul className="space-y-2">
+            <h4 className="font-display text-[13px] font-semibold text-primary-foreground mb-4 tracking-wide">Services</h4>
+            <ul className="space-y-2.5">
               {[
                 { label: "Capital Advisory", href: "/capital-advisory" },
                 { label: "AI Intelligence", href: "/ai-intelligence" },
                 { label: "AI Diagnostic", href: "/diagnostic" },
               ].map((l) => (
                 <li key={l.label}>
-                  <Link to={l.href} className="text-primary-foreground/40 text-sm hover:text-gold transition-colors">{l.label}</Link>
+                  <Link to={l.href} className="text-primary-foreground/35 text-sm hover:text-ice transition-colors font-light">{l.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h4 className="font-display text-sm font-semibold text-primary-foreground mb-4">Resources</h4>
-            <ul className="space-y-2">
+            <h4 className="font-display text-[13px] font-semibold text-primary-foreground mb-4 tracking-wide">Resources</h4>
+            <ul className="space-y-2.5">
               {[
                 { label: "Insights", href: "/insights" },
-                { label: "Case Studies", href: "/#case-studies" },
+                { label: "Case Studies", href: "/" },
                 { label: "Contact", href: "/contact" },
               ].map((l) => (
                 <li key={l.label}>
-                  <Link to={l.href} className="text-primary-foreground/40 text-sm hover:text-gold transition-colors">{l.label}</Link>
+                  <Link to={l.href} className="text-primary-foreground/35 text-sm hover:text-ice transition-colors font-light">{l.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h4 className="font-display text-sm font-semibold text-primary-foreground mb-4">Company</h4>
-            <ul className="space-y-2">
-              {["About", "Careers", "Privacy Policy", "Terms of Service"].map((l) => (
+            <h4 className="font-display text-[13px] font-semibold text-primary-foreground mb-4 tracking-wide">Company</h4>
+            <ul className="space-y-2.5">
+              {["About", "Careers", "Privacy", "Terms"].map((l) => (
                 <li key={l}>
-                  <a href="#" className="text-primary-foreground/40 text-sm hover:text-gold transition-colors">{l}</a>
+                  <a href="#" className="text-primary-foreground/35 text-sm hover:text-ice transition-colors font-light">{l}</a>
                 </li>
               ))}
             </ul>
           </div>
         </div>
-        <div className="pt-8 border-t border-primary-foreground/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-primary-foreground/30 text-xs">© 2026 CorporateLab. All rights reserved.</p>
+        <div className="pt-8 border-t border-primary-foreground/8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-primary-foreground/25 text-xs tracking-wide">© 2026 CorporateLab. All rights reserved.</p>
           <div className="flex gap-6">
             {["Privacy Policy", "Terms of Service"].map((l) => (
-              <a key={l} href="#" className="text-primary-foreground/30 text-xs hover:text-gold transition-colors">{l}</a>
+              <a key={l} href="#" className="text-primary-foreground/25 text-xs hover:text-ice transition-colors">{l}</a>
             ))}
           </div>
         </div>

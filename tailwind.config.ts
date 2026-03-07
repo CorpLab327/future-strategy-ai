@@ -53,12 +53,13 @@ export default {
         },
         navy: {
           DEFAULT: "hsl(var(--navy))",
+          mid: "hsl(var(--navy-mid))",
           light: "hsl(var(--navy-light))",
         },
-        gold: {
-          DEFAULT: "hsl(var(--gold))",
-          light: "hsl(var(--gold-light))",
-          dark: "hsl(var(--gold-dark))",
+        ice: {
+          DEFAULT: "hsl(var(--ice))",
+          light: "hsl(var(--ice-light))",
+          muted: "hsl(var(--ice-muted))",
         },
         slate: {
           custom: "hsl(var(--slate))",
@@ -93,7 +94,7 @@ export default {
           to: { height: "0" },
         },
         "fade-up": {
-          from: { opacity: "0", transform: "translateY(30px)" },
+          from: { opacity: "0", transform: "translateY(20px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
         "fade-in": {

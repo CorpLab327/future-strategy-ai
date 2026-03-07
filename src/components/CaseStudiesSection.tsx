@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FileText, BarChart3, Users } from "lucide-react";
+import { BarChart3, Users, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const cases = [
@@ -28,20 +28,20 @@ const cases = [
 
 const CaseStudiesSection = () => {
   return (
-    <section className="py-24 bg-background">
+    <section className="py-28 bg-gradient-subtle">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto mb-16"
+          className="max-w-xl mb-16"
         >
-          <span className="text-gold text-xs font-semibold tracking-widest uppercase">Case Studies</span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-3 mb-4">
-            Proven Results Across Industries
+          <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">Case Studies</span>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-2 mb-4 leading-tight">
+            Proven Results
           </h2>
-          <p className="text-muted-foreground leading-relaxed">
-            Real outcomes from SMEs that leveraged CorporateLab's AI-powered advisory platform.
+          <p className="text-muted-foreground leading-relaxed font-light">
+            Real outcomes from SMEs that leveraged CorporateLab's AI-powered advisory.
           </p>
         </motion.div>
 
@@ -49,22 +49,22 @@ const CaseStudiesSection = () => {
           {cases.map((c, i) => (
             <motion.div
               key={c.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
+              transition={{ delay: i * 0.08 }}
               className="group bg-card rounded-xl border border-border/50 overflow-hidden hover:shadow-elevated transition-all duration-300"
             >
-              <div className="bg-hero p-6">
-                <span className="inline-block bg-gold/20 text-gold text-xs font-semibold px-3 py-1 rounded-full mb-3">
+              <div className="bg-hero p-6 pb-5">
+                <span className="inline-block bg-ice/15 text-ice text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider mb-3">
                   {c.tag}
                 </span>
-                <h3 className="font-display text-lg font-semibold text-primary-foreground">{c.title}</h3>
+                <h3 className="font-display text-base font-semibold text-primary-foreground">{c.title}</h3>
               </div>
               <div className="p-6">
-                <p className="text-muted-foreground text-sm leading-relaxed mb-4">{c.description}</p>
-                <div className="flex items-center gap-2 text-gold font-semibold text-sm">
-                  <c.icon size={16} />
+                <p className="text-muted-foreground text-sm leading-relaxed mb-4 font-light">{c.description}</p>
+                <div className="flex items-center gap-2 text-ice font-semibold text-sm">
+                  <c.icon size={14} />
                   {c.metric}
                 </div>
               </div>
@@ -73,10 +73,7 @@ const CaseStudiesSection = () => {
         </div>
 
         <div className="text-center mt-12">
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 text-gold font-semibold text-sm hover:underline"
-          >
+          <Link to="/contact" className="text-ice font-medium text-sm hover:underline">
             Discuss your project with us →
           </Link>
         </div>
