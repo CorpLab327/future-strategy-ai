@@ -14,7 +14,126 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      blog_posts: {
+        Row: {
+          author: string | null
+          category: string
+          content: string
+          cover_image: string | null
+          created_at: string | null
+          excerpt: string | null
+          id: string
+          published: boolean | null
+          read_time: string | null
+          slug: string
+          title: string
+          updated_at: string | null
+        }
+        Insert: {
+          author?: string | null
+          category?: string
+          content: string
+          cover_image?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          id?: string
+          published?: boolean | null
+          read_time?: string | null
+          slug: string
+          title: string
+          updated_at?: string | null
+        }
+        Update: {
+          author?: string | null
+          category?: string
+          content?: string
+          cover_image?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          id?: string
+          published?: boolean | null
+          read_time?: string | null
+          slug?: string
+          title?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      diagnostic_leads: {
+        Row: {
+          annual_revenue: string | null
+          business_model: string | null
+          capital_needs: string | null
+          challenge: string | null
+          company_name: string
+          created_at: string | null
+          email: string
+          growth_stage: string | null
+          id: string
+          industry: string | null
+          team_size: string | null
+        }
+        Insert: {
+          annual_revenue?: string | null
+          business_model?: string | null
+          capital_needs?: string | null
+          challenge?: string | null
+          company_name: string
+          created_at?: string | null
+          email: string
+          growth_stage?: string | null
+          id?: string
+          industry?: string | null
+          team_size?: string | null
+        }
+        Update: {
+          annual_revenue?: string | null
+          business_model?: string | null
+          capital_needs?: string | null
+          challenge?: string | null
+          company_name?: string
+          created_at?: string | null
+          email?: string
+          growth_stage?: string | null
+          id?: string
+          industry?: string | null
+          team_size?: string | null
+        }
+        Relationships: []
+      }
+      leads: {
+        Row: {
+          challenge: string | null
+          company: string
+          created_at: string | null
+          details: string | null
+          email: string
+          full_name: string
+          id: string
+          source: string | null
+        }
+        Insert: {
+          challenge?: string | null
+          company: string
+          created_at?: string | null
+          details?: string | null
+          email: string
+          full_name: string
+          id?: string
+          source?: string | null
+        }
+        Update: {
+          challenge?: string | null
+          company?: string
+          created_at?: string | null
+          details?: string | null
+          email?: string
+          full_name?: string
+          id?: string
+          source?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
