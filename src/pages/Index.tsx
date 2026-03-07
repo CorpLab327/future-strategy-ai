@@ -1,9 +1,10 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import PlatformSection from "@/components/PlatformSection";
 import ServicesSection from "@/components/ServicesSection";
-import HowItWorksSection from "@/components/HowItWorksSection";
-import ContactSection from "@/components/ContactSection";
+import DiagnosticCTA from "@/components/DiagnosticCTA";
+import CaseStudiesSection from "@/components/CaseStudiesSection";
+import ThoughtLeadershipSection from "@/components/ThoughtLeadershipSection";
+import ContactCTASection from "@/components/ContactCTASection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -11,10 +12,11 @@ const Index = () => {
     <div className="min-h-screen">
       <Navbar />
       <HeroSection />
-      <PlatformSection />
       <ServicesSection />
-      <HowItWorksSection />
-      <ContactSection />
+      <DiagnosticCTA />
+      <CaseStudiesSection />
+      <ThoughtLeadershipSection />
+      <ContactCTASection />
       <Footer />
     </div>
   );
