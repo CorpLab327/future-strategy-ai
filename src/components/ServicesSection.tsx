@@ -1,36 +1,25 @@
 import { motion } from "framer-motion";
-import { Brain, BarChart3, Landmark, Globe, Target, Shield } from "lucide-react";
+import { Landmark, Wallet, Brain, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const services = [
   {
-    icon: Brain,
-    title: "AI Business Intelligence",
-    description: "Proprietary AI models analyze market positioning, competitive landscape, and growth opportunities in real-time.",
-  },
-  {
     icon: Landmark,
     title: "Capital Advisory",
-    description: "End-to-end fundraising support from pitch deck optimization to investor matching and deal structuring.",
+    description: "End-to-end fundraising preparation, capital structuring, and investor matching — helping SMEs secure the right funding at the right terms to fuel their next stage of growth.",
+    link: "/capital-advisory",
   },
   {
-    icon: BarChart3,
-    title: "Financial Modeling",
-    description: "AI-enhanced financial projections, valuation models, and scenario planning to strengthen your capital raise.",
+    icon: Wallet,
+    title: "Payment & Cashflow Optimization",
+    description: "Streamline payment operations, optimize working capital cycles, and unlock cashflow efficiency through data-driven analysis and modern financial infrastructure.",
+    link: "/contact",
   },
   {
-    icon: Globe,
-    title: "Asia Expansion",
-    description: "Navigate regulatory landscapes, market entry strategies, and partnership networks across 8+ Asian markets.",
-  },
-  {
-    icon: Target,
-    title: "Growth Strategy",
-    description: "Data-driven go-to-market strategies, unit economics optimization, and scaling frameworks.",
-  },
-  {
-    icon: Shield,
-    title: "Due Diligence",
-    description: "Comprehensive investor due diligence preparation with automated compliance checks and documentation.",
+    icon: Brain,
+    title: "AI Business Intelligence",
+    description: "Leverage proprietary AI models to analyze market positioning, uncover growth opportunities, and make smarter strategic decisions backed by real-time data.",
+    link: "/ai-intelligence",
   },
 ];
 
@@ -44,30 +33,36 @@ const ServicesSection = () => {
           viewport={{ once: true }}
           className="max-w-xl mb-16"
         >
-          <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">Services</span>
+          <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">What We Do</span>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-2 mb-4 leading-tight">
-            Intelligence-Driven Advisory
+            Three Pillars of Growth
           </h2>
           <p className="text-muted-foreground leading-relaxed font-light">
-            A full-spectrum platform combining AI analytics with human expertise to accelerate your business trajectory.
+            A full-spectrum platform combining capital expertise, financial optimization, and AI intelligence.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border rounded-xl overflow-hidden">
+        <div className="grid lg:grid-cols-3 gap-6">
           {services.map((service, i) => (
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.06 }}
-              className="group bg-card p-8 hover:bg-background transition-colors duration-300"
+              transition={{ delay: i * 0.08 }}
+              className="group bg-card rounded-xl border border-border/50 p-8 hover:shadow-elevated hover:border-ice/15 transition-all duration-300"
             >
-              <div className="w-10 h-10 rounded-md bg-ice/8 flex items-center justify-center mb-5 group-hover:bg-gradient-accent group-hover:shadow-accent transition-all duration-300">
-                <service.icon size={18} className="text-ice group-hover:text-accent-foreground transition-colors duration-300" />
+              <div className="w-11 h-11 rounded-lg bg-ice/8 flex items-center justify-center mb-6 group-hover:bg-gradient-accent group-hover:shadow-accent transition-all duration-300">
+                <service.icon size={20} className="text-ice group-hover:text-accent-foreground transition-colors duration-300" />
               </div>
-              <h3 className="font-display text-base font-semibold text-card-foreground mb-2">{service.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed font-light">{service.description}</p>
+              <h3 className="font-display text-lg font-semibold text-card-foreground mb-3">{service.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed font-light mb-6">{service.description}</p>
+              <Link
+                to={service.link}
+                className="inline-flex items-center gap-1.5 text-ice text-sm font-medium hover:underline"
+              >
+                Learn more <ArrowRight size={13} />
+              </Link>
             </motion.div>
           ))}
         </div>
