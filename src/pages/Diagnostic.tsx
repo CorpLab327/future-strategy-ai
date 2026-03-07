@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 interface FormData {
   email: string;
   companyName: string;
+  phone: string;
   industry: string;
   annualRevenue: string;
   growthStage: string;
