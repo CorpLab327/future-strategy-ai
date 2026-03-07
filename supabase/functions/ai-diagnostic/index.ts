@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const { industry, annualRevenue, growthStage, capitalNeeds, challenge, companyName } = await req.json();
+    const { industry, annualRevenue, growthStage, capitalNeeds, challenge, companyName, teamSize, businessModel } = await req.json();
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
@@ -21,24 +21,35 @@ serve(async (req) => {
 
     const systemPrompt = `You are a senior business strategy consultant at CorporateLab, an AI-powered capital advisory firm. You provide concise, professional diagnostic reports for SMEs.
 
-Given the business profile below, generate a diagnostic report with exactly these sections:
-1. **Executive Summary** (2-3 sentences about their business positioning)
-2. **Key Strengths** (3 bullet points identifying competitive advantages based on their profile)
-3. **Critical Challenges** (3 bullet points about risks and challenges they likely face)
-4. **Strategic Recommendations** (3 specific, actionable recommendations)
-5. **Capital Readiness Score** (rate 1-10 with a one-line explanation)
+Given the business profile below, generate a diagnostic report with EXACTLY these four sections in this order. Use ## headings for each:
 
-Be specific and insightful. Reference their industry, stage, and challenges directly. Keep the tone professional and authoritative. Use markdown formatting.`;
+## Business Growth Assessment
+Evaluate the company's growth trajectory based on their industry, revenue, stage, and business model. Include 3 specific insights about their growth potential, market position, and scalability. Be direct and data-informed.
+
+## Capital Strategy Recommendation
+Based on their capital needs, revenue, and growth stage, recommend the optimal capital strategy. Address: ideal funding instruments (equity, debt, RBF, grants), realistic valuation expectations, and timing. Include 3 actionable capital recommendations.
+
+## Operational Risk Areas
+Identify 3–4 specific operational risks this company likely faces given their profile. Consider their industry dynamics, team size, growth stage, and stated challenge. Be specific — avoid generic risk statements.
+
+## Suggested Next Steps
+Provide 4 concrete, prioritized next steps the company should take in the next 90 days. Each step should be specific and actionable with a clear outcome.
+
+End with a **Capital Readiness Score** (1–10) with a one-sentence justification.
+
+Be specific and insightful. Reference their industry, stage, team size, and challenges directly. Keep the tone professional and authoritative. Use markdown formatting with bold text for emphasis.`;
 
     const userPrompt = `Business Profile:
 - Company: ${companyName}
 - Industry: ${industry}
 - Annual Revenue: ${annualRevenue}
 - Growth Stage: ${growthStage}
+- Team Size: ${teamSize}
+- Business Model: ${businessModel}
 - Capital Needs: ${capitalNeeds}
 - Biggest Challenge: ${challenge}
 
-Generate a concise diagnostic report for this business.`;
+Generate a strategic diagnostic report for this business.`;
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
