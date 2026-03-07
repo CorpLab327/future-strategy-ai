@@ -12,11 +12,12 @@ const ContactCTASection = () => {
           viewport={{ once: true }}
           className="bg-card rounded-2xl border border-border/50 shadow-elevated p-12 md:p-20 text-center max-w-3xl mx-auto"
         >
+          <span className="inline-block text-ice text-[11px] font-semibold tracking-widest uppercase mb-4">Free 30-Minute Session</span>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-card-foreground mb-4 leading-tight">
-            Ready to Scale Your Business?
+            Book Your Capital Strategy Consultation
           </h2>
           <p className="text-muted-foreground leading-relaxed mb-8 max-w-lg mx-auto font-light">
-            Book a complimentary strategy session with our advisory team. We'll assess your business potential and outline a clear path forward.
+            Get a complimentary 30-minute session with our advisory team. We'll assess your capital readiness, identify growth opportunities, and outline a clear path to your next milestone.
           </p>
           <div className="flex flex-wrap justify-center gap-6 mb-10">
             {["Free consultation", "Custom diagnostic", "No obligation"].map((item) => (
