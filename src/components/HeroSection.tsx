@@ -38,10 +38,8 @@ const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4.25rem] font-bold text-primary-foreground leading-[1.08] mb-6"
           >
-            Smarter Strategy.{" "}
-            <span className="text-gradient-accent">Faster Capital.</span>
-            <br />
-            Scalable Growth.
+            AI-Powered Capital Intelligence for{" "}
+            <span className="text-gradient-accent">Modern Businesses</span>
           </motion.h1>
 
           <motion.p
@@ -50,7 +48,7 @@ const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-base sm:text-lg text-primary-foreground/50 max-w-xl mb-10 leading-relaxed font-light"
           >
-            CorporateLab combines AI intelligence with capital advisory expertise to help SMEs optimize funding, strategy, and expansion across Asia.
+            Helping SMEs optimize strategy, funding, and growth using data-driven insights and AI tools.
           </motion.p>
 
           <motion.div
@@ -63,7 +61,7 @@ const HeroSection = () => {
               to="/diagnostic"
               className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all"
             >
-              Free AI Diagnostic
+              Run Your Free AI Business Diagnostic
               <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
