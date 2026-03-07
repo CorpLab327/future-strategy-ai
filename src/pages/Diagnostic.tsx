@@ -310,12 +310,12 @@ const Diagnostic = () => {
                   </motion.div>
                 )}
 
-                {/* Step 2: Capital & Challenges */}
+                {/* Step 2: Capital, Market & Challenges */}
                 {currentStep === 2 && (
                   <motion.div key="s2" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
-                    <h2 className="font-display text-base font-semibold text-card-foreground">Capital & Challenges</h2>
+                    <h2 className="font-display text-base font-semibold text-card-foreground">Capital & Market</h2>
                     <div>
-                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">6. How much capital do you need? *</label>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">6. Capital needed in the next 12 months? *</label>
                       <div className="grid grid-cols-2 gap-2">
                         {capitalOptions.map((c) => (
                           <SelectButton key={c} selected={formData.capitalNeeds === c} label={c} onClick={() => updateField("capitalNeeds", c)} />
@@ -323,7 +323,15 @@ const Diagnostic = () => {
                       </div>
                     </div>
                     <div>
-                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">7. What is your biggest business challenge? *</label>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">7. Geographic market? *</label>
+                      <div className="grid grid-cols-2 gap-2">
+                        {markets.map((m) => (
+                          <SelectButton key={m} selected={formData.geographicMarket === m} label={m} onClick={() => updateField("geographicMarket", m)} />
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-card-foreground mb-2 block uppercase tracking-wider">8. Biggest current challenge? *</label>
                       <div className="grid grid-cols-2 gap-2">
                         {challenges.map((ch) => (
                           <SelectButton key={ch} selected={formData.challenge === ch} label={ch} onClick={() => updateField("challenge", ch)} />
