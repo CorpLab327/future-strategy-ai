@@ -118,6 +118,7 @@ const Diagnostic = () => {
         business_model: formData.businessModel,
         capital_needs: formData.capitalNeeds,
         challenge: formData.challenge,
+        geographic_market: formData.geographicMarket,
       });
     } catch (e) {
       console.error("Failed to save diagnostic lead:", e);
