@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { supabase } from "@/integrations/supabase/client";
 import { ArrowRight, ArrowLeft, Brain, CheckCircle, Sparkles, Loader2, TrendingUp, Landmark, AlertTriangle, ListChecks } from "lucide-react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
@@ -94,6 +95,23 @@ const Diagnostic = () => {
     setError("");
     setReport("");
     setCurrentStep(4);
+
+    // Save diagnostic lead to database
+    try {
+      await supabase.from("diagnostic_leads").insert({
+        email: formData.email,
+        company_name: formData.companyName,
+        industry: formData.industry,
+        annual_revenue: formData.annualRevenue,
+        growth_stage: formData.growthStage,
+        team_size: formData.teamSize,
+        business_model: formData.businessModel,
+        capital_needs: formData.capitalNeeds,
+        challenge: formData.challenge,
+      });
+    } catch (e) {
+      console.error("Failed to save diagnostic lead:", e);
+    }
 
     try {
       const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;

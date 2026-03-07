@@ -1,16 +1,44 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle, Phone, Mail, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowRight, CheckCircle, Phone, Mail, MapPin, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [form, setForm] = useState({
+    fullName: "", email: "", company: "", challenge: "", details: "",
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      const { error } = await supabase.from("leads").insert({
+        full_name: form.fullName,
+        email: form.email,
+        company: form.company,
+        challenge: form.challenge || null,
+        details: form.details || null,
+        source: "contact_form",
+      });
+
+      if (error) throw error;
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Lead submission error:", err);
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -33,7 +61,7 @@ const Contact = () => {
                 <span className="text-gradient-accent">Strategy Call</span>
               </h1>
               <p className="text-primary-foreground/50 text-lg leading-relaxed mb-10 font-light">
-                Schedule a complimentary 30-minute strategy session. We'll assess your business potential and outline a clear path to your next milestone.
+                Schedule a complimentary 30-minute capital strategy consultation. We'll assess your business potential and outline a clear path to your next milestone.
               </p>
 
               <div className="space-y-3 mb-10">
@@ -82,13 +110,13 @@ const Contact = () => {
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Full Name</label>
-                      <input required type="text"
+                      <input required type="text" name="fullName" value={form.fullName} onChange={handleChange}
                         className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring"
                         placeholder="John Smith" />
                     </div>
                     <div>
                       <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Work Email</label>
-                      <input required type="email"
+                      <input required type="email" name="email" value={form.email} onChange={handleChange}
                         className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring"
                         placeholder="john@company.com" />
                     </div>
@@ -96,14 +124,14 @@ const Contact = () => {
 
                   <div>
                     <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Company</label>
-                    <input required type="text"
+                    <input required type="text" name="company" value={form.company} onChange={handleChange}
                       className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring"
                       placeholder="Acme Inc" />
                   </div>
 
                   <div>
                     <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Your Challenge</label>
-                    <select required
+                    <select required name="challenge" value={form.challenge} onChange={handleChange}
                       className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
                       <option value="">Select your primary challenge</option>
                       <option>Raising capital / funding</option>
@@ -118,15 +146,18 @@ const Contact = () => {
 
                   <div>
                     <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Additional Details</label>
-                    <textarea rows={4}
+                    <textarea rows={4} name="details" value={form.details} onChange={handleChange}
                       className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring resize-none"
                       placeholder="Tell us about your business..." />
                   </div>
 
-                  <button type="submit"
-                    className="w-full bg-gradient-accent text-accent-foreground py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all flex items-center justify-center gap-2 group">
-                    Request Strategy Call
-                    <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                  <button type="submit" disabled={isSubmitting}
+                    className="w-full bg-gradient-accent text-accent-foreground py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all flex items-center justify-center gap-2 group disabled:opacity-50">
+                    {isSubmitting ? (
+                      <><Loader2 size={15} className="animate-spin" /> Submitting...</>
+                    ) : (
+                      <>Request Strategy Call <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" /></>
+                    )}
                   </button>
                   <p className="text-xs text-muted-foreground/60 text-center">We respect your privacy. No spam, ever.</p>
                 </form>
