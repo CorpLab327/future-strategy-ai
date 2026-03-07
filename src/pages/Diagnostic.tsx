@@ -95,6 +95,7 @@ const Diagnostic = () => {
     setIsGenerating(true);
     setError("");
     setReport("");
+    setCapitalScore(null);
     setCurrentStep(4);
 
     // Save diagnostic lead to database
@@ -132,6 +133,7 @@ const Diagnostic = () => {
       const decoder = new TextDecoder();
       let buffer = "";
       let fullText = "";
+      let scoreParsed = false;
 
       while (true) {
         const { done, value } = await reader.read();
@@ -151,7 +153,19 @@ const Diagnostic = () => {
             const content = parsed.choices?.[0]?.delta?.content;
             if (content) {
               fullText += content;
-              setReport(fullText);
+
+              // Parse capital readiness score from first line
+              if (!scoreParsed) {
+                const scoreMatch = fullText.match(/CAPITAL_READINESS_SCORE:\s*(\d+)/);
+                if (scoreMatch) {
+                  setCapitalScore(Math.min(100, Math.max(0, parseInt(scoreMatch[1]))));
+                  scoreParsed = true;
+                }
+              }
+
+              // Strip the score line from displayed report
+              const displayText = fullText.replace(/CAPITAL_READINESS_SCORE:\s*\d+\s*\n?/, "").trimStart();
+              setReport(displayText);
             }
           } catch {
             buffer = line + "\n" + buffer;
