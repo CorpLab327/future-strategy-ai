@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const { industry, annualRevenue, growthStage, capitalNeeds, challenge, companyName, teamSize, businessModel } = await req.json();
+    const { industry, annualRevenue, growthStage, capitalNeeds, challenge, companyName, teamSize, businessModel, geographicMarket } = await req.json();
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
