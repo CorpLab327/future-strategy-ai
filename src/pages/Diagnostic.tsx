@@ -345,9 +345,12 @@ const Diagnostic = () => {
                 {/* Step 3: Email gate */}
                 {currentStep === 3 && (
                   <motion.div key="s3" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
-                    <div>
-                      <h2 className="font-display text-base font-semibold text-card-foreground">Unlock Your Full Report</h2>
-                      <p className="text-muted-foreground text-sm font-light mt-1">Enter your details to generate your AI-powered diagnostic report.</p>
+                    <div className="text-center">
+                      <div className="w-12 h-12 rounded-full bg-ice/8 flex items-center justify-center mx-auto mb-3">
+                        <Sparkles size={20} className="text-ice" />
+                      </div>
+                      <h2 className="font-display text-lg font-bold text-card-foreground">Your AI Business Diagnostic is ready.</h2>
+                      <p className="text-muted-foreground text-sm font-light mt-1">Enter your details below to unlock your full personalized report.</p>
                     </div>
                     <div>
                       <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Work Email *</label>
