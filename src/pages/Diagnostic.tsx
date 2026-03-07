@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowRight, ArrowLeft, Brain, CheckCircle, Sparkles, Loader2, TrendingUp, Landmark, AlertTriangle, ListChecks } from "lucide-react";
+import { ArrowRight, ArrowLeft, Brain, CheckCircle, Sparkles, Loader2, TrendingUp, Landmark, AlertTriangle, ListChecks, Shield } from "lucide-react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import Navbar from "@/components/Navbar";
@@ -68,6 +68,7 @@ const Diagnostic = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isGenerating, setIsGenerating] = useState(false);
   const [report, setReport] = useState("");
+  const [capitalScore, setCapitalScore] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [formData, setFormData] = useState<FormData>({
     email: "", companyName: "", phone: "", industry: "", annualRevenue: "",
@@ -94,6 +95,7 @@ const Diagnostic = () => {
     setIsGenerating(true);
     setError("");
     setReport("");
+    setCapitalScore(null);
     setCurrentStep(4);
 
     // Save diagnostic lead to database
@@ -131,6 +133,7 @@ const Diagnostic = () => {
       const decoder = new TextDecoder();
       let buffer = "";
       let fullText = "";
+      let scoreParsed = false;
 
       while (true) {
         const { done, value } = await reader.read();
@@ -150,7 +153,19 @@ const Diagnostic = () => {
             const content = parsed.choices?.[0]?.delta?.content;
             if (content) {
               fullText += content;
-              setReport(fullText);
+
+              // Parse capital readiness score from first line
+              if (!scoreParsed) {
+                const scoreMatch = fullText.match(/CAPITAL_READINESS_SCORE:\s*(\d+)/);
+                if (scoreMatch) {
+                  setCapitalScore(Math.min(100, Math.max(0, parseInt(scoreMatch[1]))));
+                  scoreParsed = true;
+                }
+              }
+
+              // Strip the score line from displayed report
+              const displayText = fullText.replace(/CAPITAL_READINESS_SCORE:\s*\d+\s*\n?/, "").trimStart();
+              setReport(displayText);
             }
           } catch {
             buffer = line + "\n" + buffer;
@@ -416,6 +431,71 @@ const Diagnostic = () => {
                           Try again
                         </button>
                       </div>
+                    )}
+
+                    {/* Capital Readiness Score Gauge */}
+                    {capitalScore !== null && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.3 }}
+                        className="bg-background rounded-xl border border-border/50 p-6"
+                      >
+                        <div className="flex items-center gap-3 mb-4">
+                          <div className="w-8 h-8 rounded-lg bg-ice/8 flex items-center justify-center">
+                            <Shield size={16} className="text-ice" />
+                          </div>
+                          <div>
+                            <h3 className="font-display text-sm font-semibold text-card-foreground">Capital Readiness Score</h3>
+                            <p className="text-[11px] text-muted-foreground font-light">Based on your business profile analysis</p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-end gap-4">
+                          <div className="flex items-baseline gap-1">
+                            <motion.span
+                              className="font-display text-5xl font-bold text-ice"
+                              initial={{ opacity: 0, scale: 0.5 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
+                            >
+                              {capitalScore}
+                            </motion.span>
+                            <span className="text-muted-foreground/40 text-lg font-display font-medium">/ 100</span>
+                          </div>
+
+                          <div className="flex-1">
+                            <div className="h-3 bg-border/30 rounded-full overflow-hidden">
+                              <motion.div
+                                className="h-full rounded-full"
+                                style={{
+                                  background: capitalScore >= 70
+                                    ? "linear-gradient(90deg, hsl(210 100% 55%), hsl(170 80% 45%))"
+                                    : capitalScore >= 45
+                                    ? "linear-gradient(90deg, hsl(210 100% 55%), hsl(45 90% 55%))"
+                                    : "linear-gradient(90deg, hsl(0 70% 55%), hsl(30 90% 55%))",
+                                }}
+                                initial={{ width: 0 }}
+                                animate={{ width: `${capitalScore}%` }}
+                                transition={{ delay: 0.6, duration: 1, ease: "easeOut" }}
+                              />
+                            </div>
+                            <div className="flex justify-between mt-1.5">
+                              <span className="text-[9px] text-muted-foreground/40 uppercase tracking-wider">Low</span>
+                              <span className="text-[9px] text-muted-foreground/40 uppercase tracking-wider">Moderate</span>
+                              <span className="text-[9px] text-muted-foreground/40 uppercase tracking-wider">Strong</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <p className="text-xs text-muted-foreground font-light mt-4 border-t border-border/30 pt-3">
+                          {capitalScore >= 70
+                            ? "Your business shows strong capital readiness. You're well-positioned to approach investors with confidence."
+                            : capitalScore >= 45
+                            ? "Moderate readiness — with targeted preparation on financial documentation and unit economics, you can significantly improve your position."
+                            : "Early-stage readiness — focus on validating your business model and building key metrics before seeking external capital."}
+                        </p>
+                      </motion.div>
                     )}
 
                     {report && (

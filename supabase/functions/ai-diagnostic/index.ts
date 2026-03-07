@@ -23,6 +23,13 @@ serve(async (req) => {
 
 Given the business profile, generate a report following this EXACT structure:
 
+IMPORTANT: The VERY FIRST LINE of your response must be exactly this format (nothing before it):
+CAPITAL_READINESS_SCORE: [number between 0-100]
+
+This score reflects overall capital readiness based on revenue maturity, growth stage, business model scalability, and challenge severity. Be realistic — most early-stage companies score 30–55, growth-stage 50–75, scaling/mature 65–90.
+
+Then continue with the report:
+
 ---
 
 ## Quick Summary
@@ -32,7 +39,7 @@ Start with a brief overview table using this format:
 | Metric | Rating |
 |--------|--------|
 | **Growth Potential** | [Low / Medium / Medium–High / High] |
-| **Capital Readiness** | [Low / Moderate / Strong / Very Strong] |
+| **Capital Readiness** | [Score]/100 — [Low / Moderate / Strong / Very Strong] |
 | **Key Risk** | [One-line risk summary] |
 | **Overall Score** | [X/10] |
 
