@@ -129,11 +129,12 @@ RULES:
 - Company: ${companyName}
 - Industry: ${industry}
 - Annual Revenue: ${annualRevenue}
-- Growth Stage: ${growthStage}
+- Company Stage: ${growthStage}
 - Team Size: ${teamSize || "Not specified"}
 - Business Model: ${businessModel || "Not specified"}
-- Capital Needs: ${capitalNeeds}
 - Biggest Challenge: ${challenge}
+- Capital Needed (Next 12 Months): ${capitalNeeds}
+- Geographic Market: ${geographicMarket || "Not specified"}
 
 Generate a strategic diagnostic report for this business.`;
 
