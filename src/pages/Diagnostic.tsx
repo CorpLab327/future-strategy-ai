@@ -18,11 +18,13 @@ interface FormData {
   challenge: string;
   teamSize: string;
   businessModel: string;
+  geographicMarket: string;
 }
 
 const industries = [
-  "AI / Technology", "E-Commerce", "FinTech", "Healthcare",
-  "Travel & Hospitality", "Renewable Energy", "Manufacturing", "Other",
+  "AI / Technology", "Travel Technology", "E-Commerce", "FinTech",
+  "Healthcare", "Renewable Energy", "Manufacturing",
+  "Education", "Real Estate", "Other",
 ];
 
 const revenues = [
@@ -30,7 +32,7 @@ const revenues = [
 ];
 
 const stages = [
-  "Idea / Pre-launch", "Early traction", "Growth stage",
+  "Idea / Pre-launch", "Early-stage startup", "Growth stage",
   "Scaling", "Mature / Profitable",
 ];
 
@@ -40,19 +42,24 @@ const teamSizes = [
 ];
 
 const businessModels = [
-  "B2B SaaS", "B2C Product", "Marketplace", "Services / Agency",
-  "Hardware / Manufacturing", "Subscription", "Other",
+  "B2B SaaS", "B2C Product", "AI Platform", "Marketplace",
+  "Services / Agency", "Subscription", "Other",
 ];
 
 const capitalOptions = [
-  "Not seeking capital", "Under $500K", "$500K – $2M",
-  "$2M – $10M", "$10M+",
+  "Not seeking capital", "Under $500K", "$500K – $1M",
+  "$1M – $5M", "$5M – $10M", "$10M+",
 ];
 
 const challenges = [
   "Fundraising", "Cashflow management", "Scaling operations",
   "Market expansion", "Building the right team",
   "Adopting AI / technology", "Regulatory compliance",
+];
+
+const markets = [
+  "Asia", "Asia / Global", "North America", "Europe",
+  "Middle East / Africa", "Latin America", "Global",
 ];
 
 const stepLabels = ["Business", "Operations", "Capital", "Your Info"];
