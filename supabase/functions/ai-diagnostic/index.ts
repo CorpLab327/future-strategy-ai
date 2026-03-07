@@ -19,6 +19,44 @@ serve(async (req) => {
       throw new Error("LOVABLE_API_KEY is not configured");
     }
 
+    // ── Deterministic Capital Readiness Score Algorithm ──
+    // Weights: Revenue 20%, Team Size 15%, Market Growth 20%, Business Model Scalability 25%, Capital Structure 20%
+
+    const revenueScores: Record<string, number> = {
+      "Pre-revenue": 15, "Under $500K": 40, "$500K – $5M": 70, "$5M+": 95,
+    };
+
+    const teamScores: Record<string, number> = {
+      "Solo founder": 20, "2–5 people": 40, "6–15 people": 65,
+      "16–50 people": 80, "50+": 90,
+    };
+
+    const stageMarketGrowthScores: Record<string, number> = {
+      "Idea / Pre-launch": 15, "Early-stage startup": 35, "Growth stage": 65,
+      "Scaling": 80, "Mature / Profitable": 90,
+    };
+
+    const modelScalabilityScores: Record<string, number> = {
+      "B2B SaaS": 85, "AI Platform": 90, "Marketplace": 75, "Subscription": 80,
+      "B2C Product": 65, "Services / Agency": 35, "Other": 50,
+    };
+
+    const capitalStructureScores: Record<string, number> = {
+      "Not seeking capital": 70, "Under $500K": 60, "$500K – $1M": 55,
+      "$1M – $5M": 50, "$5M – $10M": 45, "$10M+": 40,
+    };
+
+    const revScore = revenueScores[annualRevenue] ?? 30;
+    const tmScore = teamScores[teamSize] ?? 40;
+    const mktScore = stageMarketGrowthScores[growthStage] ?? 35;
+    const mdlScore = modelScalabilityScores[businessModel] ?? 50;
+    const capScore = capitalStructureScores[capitalNeeds] ?? 50;
+
+    const capitalReadinessScore = Math.round(
+      revScore * 0.20 + tmScore * 0.15 + mktScore * 0.20 + mdlScore * 0.25 + capScore * 0.20
+    );
+
+    // ── System Prompt ──
     const systemPrompt = `You are a senior business strategist and capital advisory consultant with experience advising SMEs, startups, and high-growth companies across Asia and global markets.
 
 Your role is to analyze the user's business information and provide a structured strategic diagnostic similar to what a top consulting firm would produce.
@@ -34,10 +72,10 @@ Your tone should be professional, insightful, and concise.
 Do NOT provide generic advice. Tailor the analysis based on the user's inputs.
 Structure the response in clear sections and make the report actionable for founders and business owners.
 
-IMPORTANT: The VERY FIRST LINE of your response must be exactly this format (nothing before it):
-CAPITAL_READINESS_SCORE: [number between 0-100]
+IMPORTANT: The VERY FIRST LINE of your response must be exactly:
+CAPITAL_READINESS_SCORE: ${capitalReadinessScore}
 
-This score reflects overall capital readiness based on revenue maturity, growth stage, business model scalability, cashflow structure, and challenge severity. Be realistic — most early-stage companies score 30–55, growth-stage 50–75, scaling/mature 65–90.
+Do NOT calculate or change this number. Use exactly ${capitalReadinessScore} as the Capital Readiness Score throughout the report.
 
 Then continue with the report using this EXACT structure:
 
@@ -56,22 +94,19 @@ Reference their actual industry, revenue band, stage, team size, and geographic 
 
 ## 2. Capital Readiness Score
 
-Present the score as: **Score: [X] / 100**
+Present the score as: **Score: ${capitalReadinessScore} / 100**
 
-Then explain the score in 2-3 paragraphs:
-- What factors contributed to the score (positive and negative)
-- How this compares to typical companies at their stage
-- What would need to change to improve the score
+The score was calculated using these weighted factors:
 
-Include a quick summary table:
+| Factor | Weight | Score |
+|--------|--------|-------|
+| **Revenue Maturity** | 20% | ${revScore}/100 |
+| **Team Size & Readiness** | 15% | ${tmScore}/100 |
+| **Market Growth Potential** | 20% | ${mktScore}/100 |
+| **Business Model Scalability** | 25% | ${mdlScore}/100 |
+| **Capital Structure** | 20% | ${capScore}/100 |
 
-| Factor | Rating |
-|--------|--------|
-| **Revenue Maturity** | [Low / Moderate / Strong] |
-| **Business Model Scalability** | [Low / Moderate / High] |
-| **Team Readiness** | [Needs Work / Adequate / Strong] |
-| **Market Opportunity** | [Niche / Growing / Large] |
-| **Investor Attractiveness** | [Low / Moderate / High] |
+Explain what these scores mean for this specific company. Highlight which factors are strong and which need improvement. Be specific about what would move each score higher.
 
 ---
 
@@ -126,6 +161,7 @@ End with a single paragraph of direct, personalized advice. This is the key take
 ---
 
 RULES:
+- Use the Capital Readiness Score of ${capitalReadinessScore}/100 exactly as given. Do not recalculate it.
 - Be specific and insightful. Reference their industry, stage, team size, revenue, market, and challenges directly throughout.
 - Keep the tone professional, authoritative, and concise — like a McKinsey or BCG partner briefing.
 - Use markdown formatting with bold text for emphasis.
@@ -142,6 +178,7 @@ RULES:
 - Biggest Challenge: ${challenge}
 - Capital Needed (Next 12 Months): ${capitalNeeds}
 - Geographic Market: ${geographicMarket || "Not specified"}
+- Pre-calculated Capital Readiness Score: ${capitalReadinessScore}/100
 
 Generate a strategic diagnostic report for this business.`;
 
