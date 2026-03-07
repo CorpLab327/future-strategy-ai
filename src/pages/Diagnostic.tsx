@@ -80,7 +80,7 @@ const Diagnostic = () => {
   const [formData, setFormData] = useState<FormData>({
     email: "", companyName: "", phone: "", industry: "", annualRevenue: "",
     growthStage: "", capitalNeeds: "", challenge: "",
-    teamSize: "", businessModel: "",
+    teamSize: "", businessModel: "", geographicMarket: "",
   });
   const reportRef = useRef<HTMLDivElement>(null);
 
