@@ -70,7 +70,7 @@ const Diagnostic = () => {
   const [report, setReport] = useState("");
   const [error, setError] = useState("");
   const [formData, setFormData] = useState<FormData>({
-    email: "", companyName: "", industry: "", annualRevenue: "",
+    email: "", companyName: "", phone: "", industry: "", annualRevenue: "",
     growthStage: "", capitalNeeds: "", challenge: "",
     teamSize: "", businessModel: "",
   });
