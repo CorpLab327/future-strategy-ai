@@ -269,7 +269,7 @@ const Diagnostic = () => {
     }
   };
 
-  const SelectButton = ({ selected, label, onClick, icon: Icon }: { selected: boolean; label: string; onClick: () => void; icon?: React.ComponentType<{ size?: number; className?: string }> }) => (
+  const SelectButton = ({ selected, label, onClick, icon: Icon }: { selected: boolean; label: string; onClick: () => void; icon?: LucideIcon }) => (
     <button
       type="button"
       onClick={onClick}
