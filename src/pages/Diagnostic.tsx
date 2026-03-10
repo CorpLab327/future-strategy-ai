@@ -349,7 +349,7 @@ const Diagnostic = () => {
             )}
 
             {/* Form / Report card */}
-            <div className="bg-card rounded-xl shadow-elevated p-8 sm:p-10" ref={reportRef}>
+            <div className="bg-card rounded-xl shadow-elevated p-8 sm:p-10 glass-light" ref={reportRef}>
               <AnimatePresence mode="wait">
                 {/* Step 0: Business Basics */}
                 {currentStep === 0 && (
