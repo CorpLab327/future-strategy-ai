@@ -270,10 +270,10 @@ const Diagnostic = () => {
     <button
       type="button"
       onClick={onClick}
-      className={`text-left px-4 py-2.5 rounded-md border text-sm transition-all ${
+      className={`text-left px-4 py-2.5 rounded-md border text-sm transition-all duration-200 ${
         selected
-          ? "border-ice bg-ice/8 text-foreground font-medium"
-          : "border-border text-muted-foreground hover:border-ice/30"
+          ? "border-ice bg-ice/8 text-foreground font-medium glow-accent"
+          : "border-border text-muted-foreground hover:border-ice/30 hover:-translate-y-0.5"
       }`}
     >
       {label}
