@@ -64,46 +64,70 @@ export type Database = {
           annual_revenue: string | null
           business_model: string | null
           capital_needs: string | null
+          capital_use_plan: string[] | null
           challenge: string | null
+          challenges: string[] | null
           company_name: string
           created_at: string | null
+          decision_role: string | null
           email: string
+          full_name: string | null
           geographic_market: string | null
           growth_stage: string | null
           id: string
           industry: string | null
+          long_term_ambition: string | null
           phone: string | null
+          startup_category: string | null
           team_size: string | null
+          technologies: string[] | null
+          website: string | null
         }
         Insert: {
           annual_revenue?: string | null
           business_model?: string | null
           capital_needs?: string | null
+          capital_use_plan?: string[] | null
           challenge?: string | null
+          challenges?: string[] | null
           company_name: string
           created_at?: string | null
+          decision_role?: string | null
           email: string
+          full_name?: string | null
           geographic_market?: string | null
           growth_stage?: string | null
           id?: string
           industry?: string | null
+          long_term_ambition?: string | null
           phone?: string | null
+          startup_category?: string | null
           team_size?: string | null
+          technologies?: string[] | null
+          website?: string | null
         }
         Update: {
           annual_revenue?: string | null
           business_model?: string | null
           capital_needs?: string | null
+          capital_use_plan?: string[] | null
           challenge?: string | null
+          challenges?: string[] | null
           company_name?: string
           created_at?: string | null
+          decision_role?: string | null
           email?: string
+          full_name?: string | null
           geographic_market?: string | null
           growth_stage?: string | null
           id?: string
           industry?: string | null
+          long_term_ambition?: string | null
           phone?: string | null
+          startup_category?: string | null
           team_size?: string | null
+          technologies?: string[] | null
+          website?: string | null
         }
         Relationships: []
       }

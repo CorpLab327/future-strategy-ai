@@ -12,7 +12,11 @@ serve(async (req) => {
   }
 
   try {
-    const { industry, annualRevenue, growthStage, capitalNeeds, challenge, companyName, teamSize, businessModel, geographicMarket } = await req.json();
+    const {
+      industry, annualRevenue, growthStage, capitalNeeds, challenges, companyName,
+      teamSize, businessModel, geographicMarket, startupCategory, technologies,
+      capitalUsePlan, longTermAmbition, decisionRole,
+    } = await req.json();
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
@@ -20,10 +24,8 @@ serve(async (req) => {
     }
 
     // ── Deterministic Capital Readiness Score Algorithm ──
-    // Weights: Revenue 20%, Team Size 15%, Market Growth 20%, Business Model Scalability 25%, Capital Structure 20%
-
     const revenueScores: Record<string, number> = {
-      "Pre-revenue": 15, "Under $500K": 40, "$500K – $5M": 70, "$5M+": 95,
+      "Pre-revenue": 15, "Under $500K": 40, "$500K – $5M": 70, "$5M – $50M": 85, "$50M+": 95,
     };
 
     const teamScores: Record<string, number> = {
@@ -32,8 +34,8 @@ serve(async (req) => {
     };
 
     const stageMarketGrowthScores: Record<string, number> = {
-      "Idea / Pre-launch": 15, "Early-stage startup": 35, "Growth stage": 65,
-      "Scaling": 80, "Mature / Profitable": 90,
+      "Idea stage": 15, "MVP built": 35, "Early traction": 60,
+      "Scaling": 80, "Mature business": 90,
     };
 
     const modelScalabilityScores: Record<string, number> = {
@@ -56,7 +58,11 @@ serve(async (req) => {
       revScore * 0.20 + tmScore * 0.15 + mktScore * 0.20 + mdlScore * 0.25 + capScore * 0.20
     );
 
-    // ── System Prompt ──
+    // Format multi-select arrays
+    const challengesList = Array.isArray(challenges) ? challenges.join(", ") : challenges || "Not specified";
+    const techList = Array.isArray(technologies) ? technologies.join(", ") : technologies || "Not specified";
+    const capitalUseList = Array.isArray(capitalUsePlan) ? capitalUsePlan.join(", ") : capitalUsePlan || "Not specified";
+
     const systemPrompt = `You are a senior business strategist and capital advisory consultant with experience advising SMEs, startups, and high-growth companies across Asia and global markets.
 
 Your role is to analyze the user's business information and provide a structured strategic diagnostic similar to what a top consulting firm would produce.
@@ -67,9 +73,10 @@ Focus on:
 - Cashflow and financial structure
 - Operational risks
 - Strategic opportunities
+- Technology adoption and competitive positioning
 
 Your tone should be professional, insightful, and concise.
-Do NOT provide generic advice. Tailor the analysis based on the user's inputs.
+Do NOT provide generic advice. Tailor the analysis based on the user's inputs including their challenges, technologies, capital use plans, and long-term ambition.
 Structure the response in clear sections and make the report actionable for founders and business owners.
 
 IMPORTANT: The VERY FIRST LINE of your response must be exactly:
@@ -83,12 +90,13 @@ Then continue with the report using this EXACT structure:
 
 ## 1. Business Growth Assessment
 
-Evaluate the growth potential of the company based on its industry, stage, and business model. Write 2-3 concise paragraphs covering:
+Evaluate the growth potential based on industry, stage, business model, startup category, and technologies used. Write 2-3 concise paragraphs covering:
 - Current positioning in their industry and market opportunity
 - Growth potential based on revenue, stage, and business model
+- Technology advantage or gap based on their tech stack
 - Scalability factors and competitive advantages
 
-Reference their actual industry, revenue band, stage, team size, and geographic market. Be specific — cite market dynamics, competitive positioning, and growth levers relevant to their sector.
+Reference their actual industry, startup category, revenue band, stage, team size, technologies, and geographic market. Be specific.
 
 ---
 
@@ -106,39 +114,35 @@ The score was calculated using these weighted factors:
 | **Business Model Scalability** | 25% | ${mdlScore}/100 |
 | **Capital Structure** | 20% | ${capScore}/100 |
 
-Explain what these scores mean for this specific company. Highlight which factors are strong and which need improvement. Be specific about what would move each score higher.
+Explain what these scores mean for this specific company. Highlight which factors are strong and which need improvement.
 
 ---
 
 ## 3. Key Strategic Risks
 
-Identify exactly 3 major risks that could limit growth or fundraising success. Each should:
+Identify exactly 3 major risks based on their specific challenges and profile. Each should:
 - **Name the risk clearly in bold**
-- Explain why it applies to THIS specific company profile (reference their industry, team size, stage, market)
+- Explain why it applies to THIS specific company (reference their challenges, technologies, stage)
 - Suggest a concrete mitigation approach
-
-Consider: cashflow burn rate, team gaps, regulatory exposure, market timing, competitive threats, technology dependencies, and geographic challenges.
 
 ---
 
 ## 4. Growth Opportunities
 
-Identify exactly 3 realistic opportunities for expansion or improvement:
+Identify exactly 3 realistic opportunities based on their technology stack, market, and ambition:
 - **Name each opportunity in bold**
-- Explain the opportunity with specific context to their business
-- Provide a practical first step to pursue it
-
-Focus on: market expansion, technology/AI leverage, partnerships, revenue diversification, product development, and geographic expansion relevant to their profile.
+- Connect it to their stated challenges and technologies
+- Provide a practical first step
 
 ---
 
 ## 5. Capital Strategy Recommendation
 
-Suggest practical steps to improve the company's capital position and attractiveness to investors:
+Suggest practical steps based on their capital needs, planned use of funding, and long-term ambition:
 - **Recommended capital instrument:** [equity / debt / revenue-based financing / hybrid / bootstrapping] — explain why
-- **Timing:** When to raise and what milestones to hit first
-- **Valuation context:** Realistic expectations for their stage
-- **Investor readiness:** What materials and metrics they need
+- **Funding allocation insight:** Comment on their planned capital use priorities
+- **Timing and milestones**
+- **Investor readiness based on their ambition**
 
 Include 3-4 bullet-point actionable recommendations.
 
@@ -146,7 +150,7 @@ Include 3-4 bullet-point actionable recommendations.
 
 ## 6. Immediate Action Plan
 
-Provide exactly 3 specific actions the founder should take within the next 90 days:
+Provide exactly 3 specific actions for the next 90 days:
 
 1. **[Action title]** — One sentence describing the action, expected outcome, and timeline.
 2. **[Action title]** — ...
@@ -156,27 +160,31 @@ Provide exactly 3 specific actions the founder should take within the next 90 da
 
 ## Advisory Note
 
-End with a single paragraph of direct, personalized advice. This is the key takeaway — what the founder should focus on RIGHT NOW. Write as if you are speaking directly to the CEO in a strategy session. Make it feel like high-value consulting, not a template.
+End with personalized advice based on their long-term ambition. If they want to raise VC or scale globally, tailor accordingly. Write as if speaking directly to the CEO.
 
 ---
 
 RULES:
 - Use the Capital Readiness Score of ${capitalReadinessScore}/100 exactly as given. Do not recalculate it.
-- Be specific and insightful. Reference their industry, stage, team size, revenue, market, and challenges directly throughout.
-- Keep the tone professional, authoritative, and concise — like a McKinsey or BCG partner briefing.
+- Be specific. Reference their industry, stage, team, revenue, market, challenges, technologies, and ambition directly.
+- Keep the tone professional and concise — like a McKinsey or BCG partner briefing.
 - Use markdown formatting with bold text for emphasis.
-- Do NOT use generic filler. Every sentence must be tailored to their specific business profile.
-- Avoid generic advice. Prioritize actionable insight over broad observations.`;
+- Do NOT use generic filler. Every sentence must be tailored to their specific business profile.`;
 
     const userPrompt = `Business Profile:
 - Company: ${companyName}
 - Industry: ${industry}
+- Startup Category: ${startupCategory || "Not specified"}
 - Annual Revenue: ${annualRevenue}
 - Company Stage: ${growthStage}
 - Team Size: ${teamSize || "Not specified"}
 - Business Model: ${businessModel || "Not specified"}
-- Biggest Challenge: ${challenge}
+- Decision Role: ${decisionRole || "Not specified"}
+- Biggest Challenges: ${challengesList}
+- Technologies Used: ${techList}
 - Capital Needed (Next 12 Months): ${capitalNeeds}
+- Capital Use Plan: ${capitalUseList}
+- Long-Term Ambition: ${longTermAmbition || "Not specified"}
 - Geographic Market: ${geographicMarket || "Not specified"}
 - Pre-calculated Capital Readiness Score: ${capitalReadinessScore}/100
 
