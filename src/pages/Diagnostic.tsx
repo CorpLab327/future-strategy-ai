@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AnimatedCounter from "@/components/AnimatedCounter";
 
 interface FormData {
   // Step 1: Business Basics
