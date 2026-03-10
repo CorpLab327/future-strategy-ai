@@ -40,15 +40,23 @@
     --navy: 220 40% 13%;
     --navy-mid: 218 35% 20%;
     --navy-light: 216 28% 28%;
-    --ice: 210 100% 55%;
+    --ice: 217 91% 60%;
     --ice-light: 210 100% 70%;
     --ice-muted: 210 50% 85%;
+    --purple: 258 77% 52%;
+    --purple-light: 258 77% 65%;
     --slate: 215 14% 50%;
     --surface: 210 20% 98%;
     --surface-elevated: 0 0% 100%;
 
-    --gradient-hero: linear-gradient(160deg, hsl(220 40% 10%) 0%, hsl(218 35% 18%) 40%, hsl(220 40% 13%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(210 100% 55%) 0%, hsl(210 100% 70%) 100%);
+    /* Dark diagnostic palette */
+    --diag-bg: 222 47% 11%;
+    --diag-card: 217 33% 17%;
+    --diag-border: 215 19% 35%;
+    --diag-text: 214 32% 91%;
+
+    --gradient-hero: linear-gradient(160deg, hsl(222 47% 8%) 0%, hsl(217 33% 15%) 40%, hsl(222 47% 11%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(258 77% 52%) 100%);
     --gradient-subtle: linear-gradient(180deg, hsl(210 20% 98%) 0%, hsl(215 20% 95%) 100%);
     --gradient-glow: radial-gradient(ellipse at 50% 0%, hsl(210 100% 55% / 0.08) 0%, transparent 60%);
 
