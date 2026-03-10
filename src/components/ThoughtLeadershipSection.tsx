@@ -1,35 +1,28 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, TrendingUp, Landmark, Brain, Rocket } from "lucide-react";
+import { ArrowRight, TrendingDown, AlertCircle, Brain } from "lucide-react";
 
 const articles = [
   {
-    category: "SME Growth",
-    icon: TrendingUp,
-    title: "Scaling Beyond $5M ARR: The Playbook for Asian SMEs",
-    excerpt: "How high-growth SMEs in Southeast Asia are structuring operations, talent, and market entry to break through revenue plateaus.",
+    category: "Capital Strategy",
+    icon: TrendingDown,
+    title: "The Capital Mistakes Killing SMEs",
+    excerpt: "Poor capital structure silently destroys growth. Learn the three most common fundraising errors and how to avoid them.",
     date: "Mar 5, 2026",
   },
   {
-    category: "Capital Strategy",
-    icon: Landmark,
-    title: "Equity vs. Debt: Choosing the Right Capital Stack in 2026",
-    excerpt: "A framework for founders weighing dilution against leverage — and why hybrid instruments are gaining traction among growth-stage companies.",
+    category: "Fundraising",
+    icon: AlertCircle,
+    title: "Why Most Startups Fail to Raise Funding",
+    excerpt: "Data-driven insights on what investors actually look for — and why 70% of pitches never make it past the first meeting.",
     date: "Feb 24, 2026",
   },
   {
-    category: "AI Tools",
+    category: "AI Strategy",
     icon: Brain,
-    title: "5 AI Tools Transforming SME Financial Operations",
-    excerpt: "From automated cash-flow forecasting to AI-powered due diligence, these tools are giving lean teams enterprise-grade capabilities.",
+    title: "How AI Will Transform Business Strategy",
+    excerpt: "From automated diagnostics to predictive capital modeling, AI is reshaping how founders make strategic decisions.",
     date: "Feb 12, 2026",
-  },
-  {
-    category: "Fundraising",
-    icon: Rocket,
-    title: "Why 70% of Startup Pitches Fail — And How AI Can Help",
-    excerpt: "Data-driven insights on what investors actually look for, and how AI pitch analysis tools are improving founder success rates by 3x.",
-    date: "Jan 30, 2026",
   },
 ];
 
@@ -44,12 +37,12 @@ const ThoughtLeadershipSection = () => {
           className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-12"
         >
           <div>
-            <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">Insights</span>
+            <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">CorporateLab Insights</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-2 leading-tight">
-              Latest Analysis
+              Market Intelligence
             </h2>
             <p className="text-muted-foreground text-sm font-light mt-2 max-w-lg">
-              Expert perspectives on SME growth, capital strategy, AI business tools, and startup fundraising.
+              AI strategy analysis, SME capital trends, and investment intelligence from the CorporateLab platform.
             </p>
           </div>
           <Link to="/insights" className="text-ice font-medium text-sm hover:underline flex items-center gap-1 shrink-0">
@@ -57,7 +50,7 @@ const ThoughtLeadershipSection = () => {
           </Link>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-3 gap-6">
           {articles.map((a, i) => (
             <motion.article
               key={a.title}

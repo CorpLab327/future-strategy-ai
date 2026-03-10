@@ -10,16 +10,16 @@ const Footer = () => {
               Corporate<span className="text-gradient-accent">Lab</span>
             </Link>
             <p className="text-primary-foreground/35 text-sm mt-3 leading-relaxed font-light">
-              AI-powered capital advisory helping SMEs optimize strategy, funding, and growth across Asia.
+              AI-powered capital intelligence platform for founders and SMEs across Asia.
             </p>
           </div>
           <div>
-            <h4 className="font-display text-[13px] font-semibold text-primary-foreground mb-4 tracking-wide">Services</h4>
+            <h4 className="font-display text-[13px] font-semibold text-primary-foreground mb-4 tracking-wide">Platform</h4>
             <ul className="space-y-2.5">
               {[
-                { label: "Capital Advisory", href: "/capital-advisory" },
-                { label: "AI Intelligence", href: "/ai-intelligence" },
                 { label: "AI Diagnostic", href: "/diagnostic" },
+                { label: "Capital Intelligence", href: "/capital-advisory" },
+                { label: "Strategic Advisory", href: "/contact" },
               ].map((l) => (
                 <li key={l.label}>
                   <Link to={l.href} className="text-primary-foreground/35 text-sm hover:text-ice transition-colors font-light">{l.label}</Link>
@@ -32,7 +32,7 @@ const Footer = () => {
             <ul className="space-y-2.5">
               {[
                 { label: "Insights", href: "/insights" },
-                { label: "Case Studies", href: "/" },
+                { label: "AI Intelligence", href: "/ai-intelligence" },
                 { label: "Contact", href: "/contact" },
               ].map((l) => (
                 <li key={l.label}>
