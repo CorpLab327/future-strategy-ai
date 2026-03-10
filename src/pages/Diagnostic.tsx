@@ -654,14 +654,12 @@ const Diagnostic = () => {
 
                         <div className="flex items-end gap-4">
                           <div className="flex items-baseline gap-1">
-                            <motion.span
+                            <AnimatedCounter
+                              target={capitalScore}
                               className="font-display text-5xl font-bold text-ice"
-                              initial={{ opacity: 0, scale: 0.5 }}
-                              animate={{ opacity: 1, scale: 1 }}
-                              transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
-                            >
-                              {capitalScore}
-                            </motion.span>
+                              delay={0.5}
+                              duration={1.5}
+                            />
                             <span className="text-muted-foreground/40 text-lg font-display font-medium">/ 100</span>
                           </div>
 
