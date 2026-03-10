@@ -134,7 +134,10 @@
     border: 1px solid rgba(255, 255, 255, 0.2);
   }
   .glow-accent {
-    box-shadow: 0 0 20px -4px hsl(210 100% 55% / 0.3), 0 0 60px -8px hsl(210 100% 55% / 0.15);
+    box-shadow: 0 0 20px -4px hsl(217 91% 60% / 0.3), 0 0 60px -8px hsl(217 91% 60% / 0.15);
+  }
+  .glow-selected {
+    box-shadow: 0 0 12px hsl(217 91% 60% / 0.5), 0 0 30px hsl(258 77% 52% / 0.2);
   }
   .hover-lift {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
