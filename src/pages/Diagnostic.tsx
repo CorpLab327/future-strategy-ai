@@ -601,19 +601,29 @@ const Diagnostic = () => {
                     </div>
 
                     {isGenerating && !report && (
-                      <div className="grid grid-cols-2 gap-3">
-                        {reportSections.map((s, i) => (
+                      <div className="space-y-4">
+                        {/* Scanning bar */}
+                        <div className="relative h-1 bg-border/30 rounded-full overflow-hidden">
                           <motion.div
-                            key={s.label}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: i * 0.15 }}
-                            className="flex items-center gap-2 bg-background rounded-lg p-3 border border-border/50"
-                          >
-                            <s.icon size={14} className="text-ice shrink-0" />
-                            <span className="text-xs text-muted-foreground font-medium">{s.label}</span>
-                          </motion.div>
-                        ))}
+                            className="absolute inset-y-0 left-0 w-1/3 bg-gradient-accent rounded-full glow-accent"
+                            animate={{ x: ["0%", "200%", "0%"] }}
+                            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                          />
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          {reportSections.map((s, i) => (
+                            <motion.div
+                              key={s.label}
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: [0.4, 1, 0.4] }}
+                              transition={{ delay: i * 0.15, duration: 2, repeat: Infinity }}
+                              className="flex items-center gap-2 bg-background rounded-lg p-3 border border-ice/10"
+                            >
+                              <s.icon size={14} className="text-ice shrink-0" />
+                              <span className="text-xs text-muted-foreground font-medium">{s.label}</span>
+                            </motion.div>
+                          ))}
+                        </div>
                       </div>
                     )}
 

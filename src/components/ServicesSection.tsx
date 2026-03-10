@@ -56,7 +56,7 @@ const ServicesSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
-              className="group bg-card rounded-xl border border-border/50 p-8 hover:shadow-elevated hover:border-ice/15 transition-all duration-300 flex flex-col"
+              className="group bg-card rounded-xl border border-border/50 p-8 hover:shadow-elevated hover:border-ice/15 hover-lift flex flex-col"
             >
               <span className="text-[10px] text-muted-foreground/60 uppercase tracking-widest font-medium mb-4">{mod.tag}</span>
               <div className="w-11 h-11 rounded-lg bg-ice/8 flex items-center justify-center mb-6 group-hover:bg-gradient-accent group-hover:shadow-accent transition-all duration-300">
