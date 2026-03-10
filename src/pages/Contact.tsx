@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle, Phone, Mail, MapPin, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle, Phone, Mail, MapPin, Globe, Loader2, Rocket } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -79,18 +80,40 @@ const Contact = () => {
               </div>
 
               <div className="space-y-4 pt-8 border-t border-primary-foreground/8">
+                <h3 className="font-display text-sm font-semibold text-primary-foreground">CorporateLab</h3>
                 <div className="flex items-center gap-3">
                   <Mail size={14} className="text-ice" />
-                  <span className="text-primary-foreground/40 text-sm font-light">hello@corporatelab.ai</span>
+                  <span className="text-primary-foreground/40 text-sm font-light">info@corporatelab.io</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Phone size={14} className="text-ice" />
-                  <span className="text-primary-foreground/40 text-sm font-light">+65 8000 0000</span>
+                  <span className="text-primary-foreground/40 text-sm font-light">+852 9873 8988</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <MapPin size={14} className="text-ice" />
-                  <span className="text-primary-foreground/40 text-sm font-light">Singapore · Hong Kong · Jakarta</span>
+                  <Globe size={14} className="text-ice" />
+                  <span className="text-primary-foreground/40 text-sm font-light">Service coverage: Global</span>
                 </div>
+                <p className="text-primary-foreground/25 text-xs font-light mt-2">
+                  CorporateLab works with founders and businesses worldwide.
+                </p>
+              </div>
+
+              {/* Incubation CTA */}
+              <div className="mt-10 bg-ice/5 border border-ice/15 rounded-xl p-6">
+                <div className="flex items-center gap-2 mb-2">
+                  <Rocket size={16} className="text-ice" />
+                  <span className="font-display text-sm font-semibold text-primary-foreground">CorporateLab Incubation Program</span>
+                  <span className="text-[9px] bg-ice/15 text-ice px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider">Coming Soon</span>
+                </div>
+                <p className="text-primary-foreground/35 text-sm font-light mb-4">
+                  We're building an incubation program for AI, Web3, and high-growth startups. Apply to get early access and strategic support.
+                </p>
+                <Link
+                  to="/diagnostic"
+                  className="inline-flex items-center gap-2 text-ice text-sm font-medium hover:underline"
+                >
+                  Apply via AI Diagnostic <ArrowRight size={13} />
+                </Link>
               </div>
             </motion.div>
 
