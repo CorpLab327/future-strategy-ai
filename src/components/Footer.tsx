@@ -20,6 +20,7 @@ const Footer = () => {
                 { label: "AI Diagnostic", href: "/diagnostic" },
                 { label: "Capital Intelligence", href: "/capital-advisory" },
                 { label: "Strategic Advisory", href: "/contact" },
+                { label: "Incubator", href: "/apply" },
               ].map((l) => (
                 <li key={l.label}>
                   <Link to={l.href} className="text-primary-foreground/35 text-sm hover:text-ice transition-colors font-light">{l.label}</Link>
