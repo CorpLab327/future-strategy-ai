@@ -164,6 +164,45 @@ export type Database = {
         }
         Relationships: []
       }
+      startup_applications: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          email: string
+          founder_name: string
+          funding_stage: string | null
+          id: string
+          industry: string
+          pitch_deck_url: string | null
+          startup_name: string
+          website: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          email: string
+          founder_name: string
+          funding_stage?: string | null
+          id?: string
+          industry: string
+          pitch_deck_url?: string | null
+          startup_name: string
+          website?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          email?: string
+          founder_name?: string
+          funding_stage?: string | null
+          id?: string
+          industry?: string
+          pitch_deck_url?: string | null
+          startup_name?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
