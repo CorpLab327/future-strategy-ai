@@ -288,7 +288,7 @@ const Diagnostic = () => {
     </button>
   );
 
-  const MultiSelectButton = ({ selected, label, onClick, disabled, icon: Icon }: { selected: boolean; label: string; onClick: () => void; disabled?: boolean; icon?: React.ComponentType<{ size?: number; className?: string }> }) => (
+  const MultiSelectButton = ({ selected, label, onClick, disabled, icon: Icon }: { selected: boolean; label: string; onClick: () => void; disabled?: boolean; icon?: LucideIcon }) => (
     <button
       type="button"
       onClick={onClick}
