@@ -10,7 +10,10 @@ const Footer = () => {
               Corporate<span className="text-gradient-accent">Lab</span>
             </Link>
             <p className="text-primary-foreground/35 text-sm mt-3 leading-relaxed font-light">
-              AI-powered capital intelligence platform for founders and SMEs across Asia.
+              AI-powered capital intelligence platform for founders and SMEs worldwide.
+            </p>
+            <p className="text-primary-foreground/20 text-[11px] mt-4 leading-relaxed">
+              A product of <span className="text-primary-foreground/30 font-medium">Suenos Group Ltd</span>
             </p>
           </div>
           <div>
@@ -19,7 +22,7 @@ const Footer = () => {
               {[
                 { label: "AI Diagnostic", href: "/diagnostic" },
                 { label: "Capital Intelligence", href: "/capital-advisory" },
-                { label: "Strategic Advisory", href: "/contact" },
+                { label: "Strategic Advisory", href: "/ai-intelligence" },
                 { label: "Incubator", href: "/apply" },
               ].map((l) => (
                 <li key={l.label}>
@@ -43,18 +46,19 @@ const Footer = () => {
             </ul>
           </div>
           <div>
-            <h4 className="font-display text-[13px] font-semibold text-primary-foreground mb-4 tracking-wide">Company</h4>
+            <h4 className="font-display text-[13px] font-semibold text-primary-foreground mb-4 tracking-wide">Contact</h4>
             <ul className="space-y-2.5">
-              {["About", "Careers", "Privacy", "Terms"].map((l) => (
-                <li key={l}>
-                  <a href="#" className="text-primary-foreground/35 text-sm hover:text-ice transition-colors font-light">{l}</a>
-                </li>
-              ))}
+              <li><a href="mailto:info@corporatelab.io" className="text-primary-foreground/35 text-sm hover:text-ice transition-colors font-light">info@corporatelab.io</a></li>
+              <li><a href="tel:+85298738988" className="text-primary-foreground/35 text-sm hover:text-ice transition-colors font-light">+852 9873 8988</a></li>
+              <li><span className="text-primary-foreground/35 text-sm font-light">Global coverage</span></li>
             </ul>
           </div>
         </div>
         <div className="pt-8 border-t border-primary-foreground/8 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-primary-foreground/25 text-xs tracking-wide">© 2026 CorporateLab. All rights reserved.</p>
+          <div className="text-center sm:text-left">
+            <p className="text-primary-foreground/25 text-xs tracking-wide">© 2026 Suenos Group Ltd. All rights reserved.</p>
+            <p className="text-primary-foreground/15 text-[10px] mt-1 tracking-wide">CorporateLab is an AI Capital Intelligence Platform by Suenos Group</p>
+          </div>
           <div className="flex gap-6">
             {["Privacy Policy", "Terms of Service"].map((l) => (
               <a key={l} href="#" className="text-primary-foreground/25 text-xs hover:text-ice transition-colors">{l}</a>

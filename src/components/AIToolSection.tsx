@@ -13,7 +13,6 @@ const steps = [
     number: "02",
     title: "AI Analyzes Your Business",
     description: "Our AI engine evaluates your data against capital readiness models and market benchmarks.",
-    loading: true,
   },
   {
     icon: FileText,
@@ -55,9 +54,9 @@ const AIToolSection = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex gap-5"
+                  className="flex gap-5 group hover-lift rounded-xl p-4 -ml-4"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-ice/8 flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-ice/8 flex items-center justify-center shrink-0 group-hover:glow-accent transition-all">
                     <step.icon size={20} className="text-ice" />
                   </div>
                   <div>
@@ -72,18 +71,21 @@ const AIToolSection = () => {
             </div>
           </motion.div>
 
-          {/* Right: Simulated UI */}
+          {/* Right: Simulated UI with glassmorphism */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <div className="bg-card rounded-xl shadow-elevated border border-border/50 overflow-hidden">
+            <div className="bg-card rounded-xl shadow-elevated border border-border/50 overflow-hidden hover-lift">
               {/* Header bar */}
               <div className="px-6 py-4 border-b border-border/50 flex items-center gap-2">
                 <Sparkles size={14} className="text-ice" />
                 <span className="font-display text-sm font-semibold text-card-foreground">CorporateLab AI Engine</span>
-                <span className="ml-auto text-[10px] text-ice bg-ice/8 px-2 py-0.5 rounded-full font-medium">Live</span>
+                <span className="ml-auto text-[10px] text-ice bg-ice/8 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-ice animate-pulse" />
+                  Live
+                </span>
               </div>
 
               {/* Analysis animation */}
@@ -114,7 +116,15 @@ const AIToolSection = () => {
                 >
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-display text-sm font-semibold text-foreground">Capital Readiness Score</span>
-                    <span className="font-display text-2xl font-bold text-ice">72</span>
+                    <motion.span
+                      className="font-display text-2xl font-bold text-ice"
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 1.6 }}
+                    >
+                      72
+                    </motion.span>
                   </div>
                   <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
                     <motion.div
@@ -122,7 +132,7 @@ const AIToolSection = () => {
                       whileInView={{ width: "72%" }}
                       viewport={{ once: true }}
                       transition={{ delay: 1.4, duration: 0.8 }}
-                      className="h-full bg-gradient-accent rounded-full"
+                      className="h-full bg-gradient-accent rounded-full glow-accent"
                     />
                   </div>
                   <div className="flex justify-between mt-2">
