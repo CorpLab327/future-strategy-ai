@@ -6,8 +6,9 @@ import {
   TrendingUp, Landmark, AlertTriangle, ListChecks, Shield, Globe,
   Cpu, Plane, ShoppingCart, Coins, HeartPulse, Zap, Factory,
   GraduationCap, Building2, HelpCircle, Link2, BarChart3, Store,
-  Leaf, Rocket, Users, DollarSign, Target, Briefcase, Search,
-  Code, Database, LineChart, CircleDot
+  Leaf, Rocket, Users, DollarSign, Target, Briefcase,
+  Code, Database, CircleDot,
+  type LucideIcon
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
