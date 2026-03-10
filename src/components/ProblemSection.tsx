@@ -49,7 +49,7 @@ const ProblemSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
-              className="bg-card rounded-xl border border-border/50 p-8"
+              className="bg-card rounded-xl border border-border/50 p-8 hover-lift"
             >
               <div className="w-11 h-11 rounded-lg bg-destructive/8 flex items-center justify-center mb-5">
                 <problem.icon size={20} className="text-destructive" />

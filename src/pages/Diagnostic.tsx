@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AnimatedCounter from "@/components/AnimatedCounter";
 
 interface FormData {
   // Step 1: Business Basics
@@ -270,10 +271,10 @@ const Diagnostic = () => {
     <button
       type="button"
       onClick={onClick}
-      className={`text-left px-4 py-2.5 rounded-md border text-sm transition-all ${
+      className={`text-left px-4 py-2.5 rounded-md border text-sm transition-all duration-200 ${
         selected
-          ? "border-ice bg-ice/8 text-foreground font-medium"
-          : "border-border text-muted-foreground hover:border-ice/30"
+          ? "border-ice bg-ice/8 text-foreground font-medium glow-accent"
+          : "border-border text-muted-foreground hover:border-ice/30 hover:-translate-y-0.5"
       }`}
     >
       {label}
@@ -349,7 +350,7 @@ const Diagnostic = () => {
             )}
 
             {/* Form / Report card */}
-            <div className="bg-card rounded-xl shadow-elevated p-8 sm:p-10" ref={reportRef}>
+            <div className="bg-card rounded-xl shadow-elevated p-8 sm:p-10 glass-light" ref={reportRef}>
               <AnimatePresence mode="wait">
                 {/* Step 0: Business Basics */}
                 {currentStep === 0 && (
@@ -601,19 +602,29 @@ const Diagnostic = () => {
                     </div>
 
                     {isGenerating && !report && (
-                      <div className="grid grid-cols-2 gap-3">
-                        {reportSections.map((s, i) => (
+                      <div className="space-y-4">
+                        {/* Scanning bar */}
+                        <div className="relative h-1 bg-border/30 rounded-full overflow-hidden">
                           <motion.div
-                            key={s.label}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: i * 0.15 }}
-                            className="flex items-center gap-2 bg-background rounded-lg p-3 border border-border/50"
-                          >
-                            <s.icon size={14} className="text-ice shrink-0" />
-                            <span className="text-xs text-muted-foreground font-medium">{s.label}</span>
-                          </motion.div>
-                        ))}
+                            className="absolute inset-y-0 left-0 w-1/3 bg-gradient-accent rounded-full glow-accent"
+                            animate={{ x: ["0%", "200%", "0%"] }}
+                            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                          />
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          {reportSections.map((s, i) => (
+                            <motion.div
+                              key={s.label}
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: [0.4, 1, 0.4] }}
+                              transition={{ delay: i * 0.15, duration: 2, repeat: Infinity }}
+                              className="flex items-center gap-2 bg-background rounded-lg p-3 border border-ice/10"
+                            >
+                              <s.icon size={14} className="text-ice shrink-0" />
+                              <span className="text-xs text-muted-foreground font-medium">{s.label}</span>
+                            </motion.div>
+                          ))}
+                        </div>
                       </div>
                     )}
 
@@ -643,14 +654,12 @@ const Diagnostic = () => {
 
                         <div className="flex items-end gap-4">
                           <div className="flex items-baseline gap-1">
-                            <motion.span
+                            <AnimatedCounter
+                              target={capitalScore}
                               className="font-display text-5xl font-bold text-ice"
-                              initial={{ opacity: 0, scale: 0.5 }}
-                              animate={{ opacity: 1, scale: 1 }}
-                              transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
-                            >
-                              {capitalScore}
-                            </motion.span>
+                              delay={0.5}
+                              duration={1.5}
+                            />
                             <span className="text-muted-foreground/40 text-lg font-display font-medium">/ 100</span>
                           </div>
 
