@@ -64,9 +64,19 @@ export default {
         slate: {
           custom: "hsl(var(--slate))",
         },
+        purple: {
+          DEFAULT: "hsl(var(--purple))",
+          light: "hsl(var(--purple-light))",
+        },
         surface: {
           DEFAULT: "hsl(var(--surface))",
           elevated: "hsl(var(--surface-elevated))",
+        },
+        diag: {
+          bg: "hsl(var(--diag-bg))",
+          card: "hsl(var(--diag-card))",
+          border: "hsl(var(--diag-border))",
+          text: "hsl(var(--diag-text))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
