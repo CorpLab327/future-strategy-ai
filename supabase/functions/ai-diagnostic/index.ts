@@ -558,8 +558,17 @@ Generate a strategic diagnostic report.`;
     );
   } catch (e) {
     console.error("Diagnostic error:", e);
+    // Only expose safe, known error messages to clients
+    const safeMessages = [
+      "Service configuration error",
+      "AI service unavailable",
+      "Empty report generated",
+    ];
+    const message = e instanceof Error && safeMessages.includes(e.message)
+      ? e.message
+      : "Internal server error";
     return new Response(
-      JSON.stringify({ error: e instanceof Error ? e.message : "Unknown error" }),
+      JSON.stringify({ error: message }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
