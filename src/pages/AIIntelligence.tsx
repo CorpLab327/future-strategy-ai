@@ -47,7 +47,7 @@ const AIIntelligence = () => {
               Harness the power of artificial intelligence to uncover insights, optimize strategy, and accelerate growth — purpose-built for SMEs.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link to="/diagnostic" className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
+              <Link to="/diagnostic" className="group btn-glow inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
                 Try AI Diagnostic <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link to="/contact" className="inline-flex items-center gap-2 border border-primary-foreground/15 text-primary-foreground/70 px-7 py-3 rounded-md font-medium text-sm hover:border-ice/30 hover:text-ice transition-all">
