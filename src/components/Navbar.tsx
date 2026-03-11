@@ -4,11 +4,11 @@ import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
 const navLinks = [
-  { label: "AI Diagnostic", href: "/diagnostic" },
-  { label: "Capital Intelligence", href: "/capital-advisory" },
-  { label: "Strategic Advisory", href: "/ai-intelligence" },
+  { label: "AI Innovation", href: "/ai-intelligence" },
+  { label: "Capital Strategy", href: "/capital-advisory" },
+  { label: "Infrastructure", href: "/infrastructure" },
   { label: "Insights", href: "/insights" },
-  { label: "Incubator", href: "/apply" },
+  { label: "AI Diagnostic", href: "/diagnostic" },
   { label: "Contact", href: "/contact" },
 ];
 
