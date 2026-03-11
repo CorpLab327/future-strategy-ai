@@ -108,17 +108,18 @@ const teamSizes = ["Solo founder", "2–5 people", "6–15 people", "16–50 peo
 const stepLabels = ["Business", "Challenges", "Tech & Market", "Capital", "Your Info"];
 
 const reportSections = [
-  { icon: TrendingUp, label: "Business Growth Assessment" },
-  { icon: Landmark, label: "Capital Strategy Recommendation" },
-  { icon: AlertTriangle, label: "Operational Risk Areas" },
-  { icon: ListChecks, label: "Suggested Next Steps" },
+  { icon: Brain, label: "Analyzing business model" },
+  { icon: BarChart3, label: "Scanning industry benchmarks" },
+  { icon: Shield, label: "Evaluating capital readiness" },
+  { icon: Sparkles, label: "Generating strategic insights" },
 ];
 
-const loadingMessages = [
-  "Analyzing your business profile…",
-  "Evaluating capital structure…",
-  "Assessing growth potential…",
+const loadingSteps = [
+  "Analyzing your business model…",
+  "Scanning industry benchmarks…",
+  "Evaluating capital readiness…",
   "Generating strategic insights…",
+  "Building your PDF report…",
 ];
 
 const Diagnostic = () => {

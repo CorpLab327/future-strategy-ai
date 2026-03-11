@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { PDFDocument, rgb, StandardFonts } from "npm:pdf-lib@1.17.1";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -6,73 +7,233 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-function buildScoreTable(revScore: number, tmScore: number, mktScore: number, mdlScore: number, capScore: number, capitalReadinessScore: number) {
-  return `
-| Factor | Weight | Score |
-|--------|--------|-------|
-| **Revenue Maturity** | 20% | ${revScore}/100 |
-| **Team Size & Readiness** | 15% | ${tmScore}/100 |
-| **Market Growth Potential** | 20% | ${mktScore}/100 |
-| **Business Model Scalability** | 25% | ${mdlScore}/100 |
-| **Capital Structure** | 20% | ${capScore}/100 |
+// ── Color palette ──
+const DARK_BG = rgb(11 / 255, 15 / 255, 25 / 255);       // #0B0F19
+const CARD_BG = rgb(31 / 255, 41 / 255, 55 / 255);        // #1F2937
+const ACCENT_BLUE = rgb(59 / 255, 130 / 255, 246 / 255);   // #3B82F6
+const ACCENT_PURPLE = rgb(139 / 255, 92 / 255, 246 / 255); // #8B5CF6
+const ACCENT_CYAN = rgb(34 / 255, 211 / 255, 238 / 255);   // #22D3EE
+const WHITE = rgb(1, 1, 1);
+const LIGHT_TEXT = rgb(229 / 255, 231 / 255, 235 / 255);   // #E5E7EB
+const MID_TEXT = rgb(156 / 255, 163 / 255, 175 / 255);     // #9CA3AF
+const DIM_TEXT = rgb(107 / 255, 114 / 255, 128 / 255);     // #6B7280
 
-**Overall Score: ${capitalReadinessScore} / 100**`;
+function wrapText(text: string, maxWidth: number, font: any, fontSize: number): string[] {
+  const words = text.split(' ');
+  const lines: string[] = [];
+  let currentLine = '';
+  for (const word of words) {
+    const test = currentLine ? `${currentLine} ${word}` : word;
+    if (font.widthOfTextAtSize(test, fontSize) > maxWidth) {
+      if (currentLine) lines.push(currentLine);
+      currentLine = word;
+    } else {
+      currentLine = test;
+    }
+  }
+  if (currentLine) lines.push(currentLine);
+  return lines;
 }
 
-function buildEmailHtml(report: string, companyName: string, capitalReadinessScore: number) {
-  // Convert markdown to basic HTML
-  let html = report
-    .replace(/^## (.+)$/gm, '<h2 style="color:#3B82F6;border-bottom:1px solid #1F2937;padding-bottom:8px;margin-top:28px;">$1</h2>')
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/^\- (.+)$/gm, '<li style="margin:4px 0;color:#D1D5DB;">$1</li>')
-    .replace(/^\d+\. (.+)$/gm, '<li style="margin:4px 0;color:#D1D5DB;">$1</li>')
-    .replace(/\|(.+)\|/g, (match) => {
-      const cells = match.split('|').filter(c => c.trim());
-      if (cells.every(c => c.trim().match(/^-+$/))) return '';
-      const tag = cells.some(c => c.includes('**')) ? 'td' : 'td';
-      return '<tr>' + cells.map(c => `<${tag} style="padding:6px 12px;border:1px solid #374151;color:#D1D5DB;">${c.trim()}</${tag}>`).join('') + '</tr>';
-    })
-    .replace(/\n{2,}/g, '</p><p style="color:#D1D5DB;line-height:1.7;">')
-    .replace(/\n/g, '<br>');
+function drawBar(page: any, x: number, y: number, width: number, height: number, value: number, maxVal: number, color: any) {
+  // Background bar
+  page.drawRectangle({ x, y, width, height, color: rgb(255 / 255, 255 / 255, 255 / 255), opacity: 0.08 });
+  // Value bar
+  const barWidth = (value / maxVal) * width;
+  page.drawRectangle({ x, y, width: barWidth, height, color, opacity: 0.85 });
+}
 
-  return `<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#0B0F19;font-family:Arial,Helvetica,sans-serif;">
-  <div style="max-width:680px;margin:0 auto;padding:40px 24px;">
-    <!-- Header -->
-    <div style="text-align:center;padding:32px 0;border-bottom:1px solid #1F2937;">
-      <h1 style="margin:0;font-size:28px;color:#FFFFFF;letter-spacing:1px;">CorporateLab</h1>
-      <p style="margin:8px 0 0;color:#6B7280;font-size:13px;letter-spacing:2px;text-transform:uppercase;">AI Business Diagnostic Report</p>
-    </div>
+async function generatePDF(
+  reportContent: string,
+  companyName: string,
+  fullName: string,
+  capitalReadinessScore: number,
+  revScore: number,
+  tmScore: number,
+  mktScore: number,
+  mdlScore: number,
+  capScore: number,
+  formData: any
+) {
+  const pdf = PDFDocument.create();
+  const doc = await pdf;
+  const helvetica = await doc.embedFont(StandardFonts.Helvetica);
+  const helveticaBold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const pageWidth = 595;
+  const pageHeight = 842;
+  const margin = 50;
+  const contentWidth = pageWidth - margin * 2;
 
-    <!-- Score Banner -->
-    <div style="margin:28px 0;padding:24px;background:linear-gradient(135deg,#1E3A5F,#2D1B69);border-radius:12px;text-align:center;">
-      <p style="margin:0 0 4px;color:#9CA3AF;font-size:12px;text-transform:uppercase;letter-spacing:2px;">Capital Readiness Score</p>
-      <p style="margin:0;font-size:48px;font-weight:bold;color:#3B82F6;">${capitalReadinessScore}<span style="font-size:20px;color:#6B7280;">/100</span></p>
-      <p style="margin:8px 0 0;color:#9CA3AF;font-size:13px;">Prepared for ${companyName}</p>
-    </div>
+  // ── COVER PAGE ──
+  const cover = doc.addPage([pageWidth, pageHeight]);
+  cover.drawRectangle({ x: 0, y: 0, width: pageWidth, height: pageHeight, color: DARK_BG });
 
-    <!-- Report Content -->
-    <div style="padding:20px 0;color:#D1D5DB;line-height:1.7;font-size:14px;">
-      <p style="color:#D1D5DB;line-height:1.7;">${html}</p>
-    </div>
+  // Decorative accent line
+  cover.drawRectangle({ x: margin, y: pageHeight - 120, width: 60, height: 4, color: ACCENT_BLUE });
+  cover.drawRectangle({ x: margin + 65, y: pageHeight - 120, width: 30, height: 4, color: ACCENT_PURPLE });
 
-    <!-- CTA -->
-    <div style="text-align:center;padding:32px 0;border-top:1px solid #1F2937;">
-      <p style="color:#9CA3AF;font-size:14px;margin:0 0 16px;">Ready to accelerate your growth?</p>
-      <a href="https://corporatelab.io/contact" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#3B82F6,#8B5CF6);color:#FFFFFF;text-decoration:none;border-radius:8px;font-weight:bold;font-size:14px;">Book Strategy Call</a>
-    </div>
+  cover.drawText("CorporateLab", { x: margin, y: pageHeight - 170, size: 32, font: helveticaBold, color: WHITE });
+  cover.drawText("AI Business Diagnostic Report", { x: margin, y: pageHeight - 200, size: 16, font: helvetica, color: ACCENT_BLUE });
 
-    <!-- Footer -->
-    <div style="text-align:center;padding:24px 0;border-top:1px solid #1F2937;">
-      <p style="margin:0;color:#6B7280;font-size:12px;">CorporateLab · AI Capital Intelligence Platform</p>
-      <p style="margin:4px 0 0;color:#4B5563;font-size:11px;">A product of Suenos Group Ltd</p>
-      <p style="margin:8px 0 0;color:#4B5563;font-size:11px;">info@corporatelab.io · +852 9873 8988</p>
-    </div>
-  </div>
-</body>
-</html>`;
+  // Divider
+  cover.drawRectangle({ x: margin, y: pageHeight - 230, width: contentWidth, height: 1, color: rgb(1, 1, 1), opacity: 0.1 });
+
+  cover.drawText("Prepared for:", { x: margin, y: pageHeight - 270, size: 11, font: helvetica, color: DIM_TEXT });
+  cover.drawText(companyName, { x: margin, y: pageHeight - 295, size: 22, font: helveticaBold, color: WHITE });
+  if (fullName) {
+    cover.drawText(fullName, { x: margin, y: pageHeight - 320, size: 13, font: helvetica, color: MID_TEXT });
+  }
+
+  cover.drawText("Date:", { x: margin, y: pageHeight - 370, size: 11, font: helvetica, color: DIM_TEXT });
+  cover.drawText(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), {
+    x: margin, y: pageHeight - 390, size: 13, font: helvetica, color: LIGHT_TEXT,
+  });
+
+  // Capital Readiness Score on cover
+  const scoreBoxY = pageHeight - 520;
+  cover.drawRectangle({ x: margin, y: scoreBoxY, width: contentWidth, height: 100, color: CARD_BG, opacity: 0.6 });
+  cover.drawText("CAPITAL READINESS SCORE", { x: margin + 20, y: scoreBoxY + 70, size: 10, font: helveticaBold, color: DIM_TEXT });
+  cover.drawText(`${capitalReadinessScore}`, { x: margin + 20, y: scoreBoxY + 25, size: 40, font: helveticaBold, color: ACCENT_BLUE });
+  cover.drawText("/ 100", { x: margin + 20 + helveticaBold.widthOfTextAtSize(`${capitalReadinessScore}`, 40) + 5, y: scoreBoxY + 35, size: 16, font: helvetica, color: DIM_TEXT });
+
+  // Score bar on cover
+  drawBar(cover, margin + 200, scoreBoxY + 30, contentWidth - 220, 16, capitalReadinessScore, 100, ACCENT_BLUE);
+
+  // Footer on cover
+  cover.drawRectangle({ x: margin, y: 60, width: contentWidth, height: 1, color: rgb(1, 1, 1), opacity: 0.1 });
+  cover.drawText("CorporateLab · AI Capital Intelligence Platform", { x: margin, y: 40, size: 9, font: helvetica, color: DIM_TEXT });
+  cover.drawText("A product of Suenos Group Ltd", { x: margin, y: 26, size: 8, font: helvetica, color: DIM_TEXT });
+
+  // ── SCORE BREAKDOWN PAGE ──
+  const scorePage = doc.addPage([pageWidth, pageHeight]);
+  scorePage.drawRectangle({ x: 0, y: 0, width: pageWidth, height: pageHeight, color: DARK_BG });
+
+  let sy = pageHeight - 70;
+  scorePage.drawText("Capital Readiness Score Breakdown", { x: margin, y: sy, size: 18, font: helveticaBold, color: WHITE });
+  sy -= 10;
+  scorePage.drawRectangle({ x: margin, y: sy, width: 80, height: 3, color: ACCENT_BLUE });
+  sy -= 35;
+
+  const factors = [
+    { label: "Revenue Maturity", score: revScore, weight: "20%" },
+    { label: "Team Size & Readiness", score: tmScore, weight: "15%" },
+    { label: "Market Growth Potential", score: mktScore, weight: "20%" },
+    { label: "Business Model Scalability", score: mdlScore, weight: "25%" },
+    { label: "Capital Structure", score: capScore, weight: "20%" },
+  ];
+
+  for (const f of factors) {
+    scorePage.drawText(f.label, { x: margin, y: sy, size: 11, font: helveticaBold, color: LIGHT_TEXT });
+    scorePage.drawText(`${f.score}/100 (${f.weight})`, { x: margin + 280, y: sy, size: 10, font: helvetica, color: MID_TEXT });
+    sy -= 8;
+    drawBar(scorePage, margin, sy - 12, contentWidth, 12, f.score, 100,
+      f.score >= 70 ? ACCENT_CYAN : f.score >= 40 ? ACCENT_BLUE : ACCENT_PURPLE);
+    sy -= 30;
+  }
+
+  // ── FOUNDER BENCHMARK COMPARISON ──
+  sy -= 20;
+  scorePage.drawText("Founder Benchmark Comparison", { x: margin, y: sy, size: 16, font: helveticaBold, color: WHITE });
+  sy -= 10;
+  scorePage.drawRectangle({ x: margin, y: sy, width: 60, height: 3, color: ACCENT_PURPLE });
+  sy -= 35;
+
+  const benchmarks = [
+    { label: "Your Score", value: capitalReadinessScore, color: ACCENT_BLUE },
+    { label: "Average Founder Score", value: 52, color: MID_TEXT },
+    { label: "Top 20% Founder Score", value: 78, color: ACCENT_CYAN },
+  ];
+
+  for (const b of benchmarks) {
+    scorePage.drawText(b.label, { x: margin, y: sy, size: 11, font: helveticaBold, color: LIGHT_TEXT });
+    scorePage.drawText(`${b.value}/100`, { x: margin + 320, y: sy, size: 11, font: helveticaBold, color: b.color });
+    sy -= 8;
+    drawBar(scorePage, margin, sy - 14, contentWidth, 14, b.value, 100, b.color);
+    sy -= 35;
+  }
+
+  // Page footer
+  scorePage.drawRectangle({ x: margin, y: 60, width: contentWidth, height: 1, color: rgb(1, 1, 1), opacity: 0.1 });
+  scorePage.drawText("CorporateLab · Confidential", { x: margin, y: 40, size: 8, font: helvetica, color: DIM_TEXT });
+  scorePage.drawText("Page 2", { x: pageWidth - margin - 30, y: 40, size: 8, font: helvetica, color: DIM_TEXT });
+
+  // ── REPORT CONTENT PAGES ──
+  // Parse the markdown report into sections
+  const sections = reportContent.split(/^## /m).filter(Boolean);
+  let pageNum = 3;
+
+  let currentPage = doc.addPage([pageWidth, pageHeight]);
+  currentPage.drawRectangle({ x: 0, y: 0, width: pageWidth, height: pageHeight, color: DARK_BG });
+  let cy = pageHeight - 70;
+
+  for (const section of sections) {
+    const lines = section.split('\n');
+    const title = lines[0].replace(/[#*]/g, '').trim();
+    const body = lines.slice(1).join('\n').trim();
+
+    // Check if we need a new page
+    if (cy < 200) {
+      // Footer on current page
+      currentPage.drawRectangle({ x: margin, y: 60, width: contentWidth, height: 1, color: rgb(1, 1, 1), opacity: 0.1 });
+      currentPage.drawText(`Page ${pageNum}`, { x: pageWidth - margin - 30, y: 40, size: 8, font: helvetica, color: DIM_TEXT });
+      pageNum++;
+
+      currentPage = doc.addPage([pageWidth, pageHeight]);
+      currentPage.drawRectangle({ x: 0, y: 0, width: pageWidth, height: pageHeight, color: DARK_BG });
+      cy = pageHeight - 70;
+    }
+
+    // Section title
+    currentPage.drawText(title, { x: margin, y: cy, size: 15, font: helveticaBold, color: ACCENT_BLUE });
+    cy -= 6;
+    currentPage.drawRectangle({ x: margin, y: cy, width: 50, height: 2, color: ACCENT_BLUE, opacity: 0.5 });
+    cy -= 18;
+
+    // Body text
+    const cleanBody = body
+      .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/\|[^\n]+\|/g, '')
+      .replace(/^[-*] /gm, '• ')
+      .replace(/^\d+\. /gm, '→ ')
+      .replace(/---/g, '')
+      .trim();
+
+    const paragraphs = cleanBody.split('\n').filter(l => l.trim());
+
+    for (const para of paragraphs) {
+      const wrapped = wrapText(para.trim(), contentWidth, helvetica, 10);
+      for (const line of wrapped) {
+        if (cy < 80) {
+          currentPage.drawRectangle({ x: margin, y: 60, width: contentWidth, height: 1, color: rgb(1, 1, 1), opacity: 0.1 });
+          currentPage.drawText(`Page ${pageNum}`, { x: pageWidth - margin - 30, y: 40, size: 8, font: helvetica, color: DIM_TEXT });
+          pageNum++;
+
+          currentPage = doc.addPage([pageWidth, pageHeight]);
+          currentPage.drawRectangle({ x: 0, y: 0, width: pageWidth, height: pageHeight, color: DARK_BG });
+          cy = pageHeight - 70;
+        }
+
+        const isBullet = line.startsWith('•') || line.startsWith('→');
+        currentPage.drawText(line, {
+          x: isBullet ? margin + 10 : margin,
+          y: cy,
+          size: 10,
+          font: isBullet ? helvetica : helvetica,
+          color: LIGHT_TEXT,
+        });
+        cy -= 15;
+      }
+      cy -= 5;
+    }
+    cy -= 15;
+  }
+
+  // Final page footer
+  currentPage.drawRectangle({ x: margin, y: 60, width: contentWidth, height: 1, color: rgb(1, 1, 1), opacity: 0.1 });
+  currentPage.drawText("CorporateLab · info@corporatelab.io · +852 9873 8988", { x: margin, y: 40, size: 8, font: helvetica, color: DIM_TEXT });
+  currentPage.drawText(`Page ${pageNum}`, { x: pageWidth - margin - 30, y: 40, size: 8, font: helvetica, color: DIM_TEXT });
+
+  return await doc.save();
 }
 
 serve(async (req) => {
@@ -93,30 +254,30 @@ serve(async (req) => {
     const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
     if (!RESEND_API_KEY) throw new Error("RESEND_API_KEY is not configured");
 
-    // ── Deterministic Capital Readiness Score Algorithm ──
+    // ── Deterministic Capital Readiness Score ──
     const revenueScores: Record<string, number> = {
       "Pre-revenue": 15, "Under $500K": 40, "$500K – $5M": 70, "$5M – $50M": 85, "$50M+": 95,
     };
     const teamScores: Record<string, number> = {
       "Solo founder": 20, "2–5 people": 40, "6–15 people": 65, "16–50 people": 80, "50+": 90,
     };
-    const stageMarketGrowthScores: Record<string, number> = {
+    const stageScores: Record<string, number> = {
       "Idea stage": 15, "MVP built": 35, "Early traction": 60, "Scaling": 80, "Mature business": 90,
     };
-    const modelScalabilityScores: Record<string, number> = {
+    const modelScores: Record<string, number> = {
       "B2B SaaS": 85, "AI Platform": 90, "Marketplace": 75, "Subscription": 80,
       "B2C Product": 65, "Services / Agency": 35, "Other": 50,
     };
-    const capitalStructureScores: Record<string, number> = {
+    const capitalScores: Record<string, number> = {
       "Not seeking capital": 70, "Under $500K": 60, "$500K – $1M": 55,
       "$1M – $5M": 50, "$5M – $10M": 45, "$10M+": 40,
     };
 
     const revScore = revenueScores[annualRevenue] ?? 30;
     const tmScore = teamScores[teamSize] ?? 40;
-    const mktScore = stageMarketGrowthScores[growthStage] ?? 35;
-    const mdlScore = modelScalabilityScores[businessModel] ?? 50;
-    const capScore = capitalStructureScores[capitalNeeds] ?? 50;
+    const mktScore = stageScores[growthStage] ?? 35;
+    const mdlScore = modelScores[businessModel] ?? 50;
+    const capScore = capitalScores[capitalNeeds] ?? 50;
 
     const capitalReadinessScore = Math.round(
       revScore * 0.20 + tmScore * 0.15 + mktScore * 0.20 + mdlScore * 0.25 + capScore * 0.20
@@ -128,38 +289,44 @@ serve(async (req) => {
 
     const systemPrompt = `You are a senior business strategist and capital advisory consultant. Analyze the business and produce a structured diagnostic report.
 
-IMPORTANT: Structure the report with these EXACT section headers:
+Structure the report with these EXACT section headers:
 
 ## Introduction
-A brief personalized introduction addressing the founder/CEO by name if available, explaining the purpose of this diagnostic.
+Brief personalized introduction addressing ${fullName || "the founder"}, explaining the purpose of this diagnostic.
 
 ## Business Overview
-Analyze the company's current positioning based on industry, stage, model, team, and market. 2-3 paragraphs.
+Analyze the company's positioning based on industry, stage, model, team, and market. 2-3 paragraphs.
 
 ## Capital Readiness Score
-Present the score as **${capitalReadinessScore} / 100** and include this breakdown:
-${buildScoreTable(revScore, tmScore, mktScore, mdlScore, capScore, capitalReadinessScore)}
+Present the score as **${capitalReadinessScore} / 100**. Explain what the score means.
 
-Explain what these scores mean for this specific company.
+Factor breakdown:
+- Revenue Maturity: ${revScore}/100 (20%)
+- Team Readiness: ${tmScore}/100 (15%)
+- Market Growth: ${mktScore}/100 (20%)
+- Model Scalability: ${mdlScore}/100 (25%)
+- Capital Structure: ${capScore}/100 (20%)
 
-## Key Challenges Identified
-Based on their stated challenges (${challengesList}), identify 3 specific risks with mitigation strategies. Bold each risk name.
+Explain which factors are strong and which need work.
+
+## Key Challenges
+Based on their challenges (${challengesList}), identify 3 specific risks with bold names and mitigation strategies.
 
 ## Growth Opportunities
-Identify 3 realistic opportunities based on their tech stack, market, and ambition. Bold each opportunity. Provide practical first steps.
+3 realistic opportunities based on tech stack, market, and ambition. Bold each. Provide first steps.
 
-## Strategic Recommendations
-Provide 4-5 actionable recommendations covering capital strategy, technology, operations, and growth. Include recommended capital instrument and timing.
+## CorporateLab Strategic Insight
+Provide 4-5 tailored recommendations covering capital strategy, technology, operations, and growth. Include recommended capital instrument and timing.
 
-## Next Steps with CorporateLab
-3 specific next steps for engaging with CorporateLab's services. Reference the strategy call, AI innovation services, and capital advisory.
+## Next Steps
+3 specific next steps for engaging with CorporateLab's services. Reference the strategy call, AI innovation, and capital advisory.
 
 RULES:
-- Use the Capital Readiness Score of ${capitalReadinessScore}/100 exactly as given.
-- Be specific — reference their industry, stage, team, revenue, market, challenges, technologies, and ambition.
-- Professional tone like McKinsey or BCG.
-- Use markdown formatting.
-- Do NOT include generic filler.`;
+- Use Capital Readiness Score of ${capitalReadinessScore}/100 exactly.
+- Reference their industry, stage, team, revenue, market, challenges, tech, and ambition specifically.
+- Professional tone like McKinsey/BCG.
+- Markdown formatting with bold text.
+- No generic filler.`;
 
     const userPrompt = `Business Profile:
 - Company: ${companyName}
@@ -167,20 +334,19 @@ RULES:
 - Industry: ${industry}
 - Startup Category: ${startupCategory || "Not specified"}
 - Annual Revenue: ${annualRevenue}
-- Company Stage: ${growthStage}
+- Stage: ${growthStage}
 - Team Size: ${teamSize || "Not specified"}
 - Business Model: ${businessModel || "Not specified"}
-- Decision Role: ${decisionRole || "Not specified"}
-- Biggest Challenges: ${challengesList}
-- Technologies Used: ${techList}
-- Capital Needed (Next 12 Months): ${capitalNeeds}
-- Capital Use Plan: ${capitalUseList}
-- Long-Term Ambition: ${longTermAmbition || "Not specified"}
-- Geographic Market: ${geographicMarket || "Not specified"}
+- Role: ${decisionRole || "Not specified"}
+- Challenges: ${challengesList}
+- Technologies: ${techList}
+- Capital Needed: ${capitalNeeds}
+- Capital Use: ${capitalUseList}
+- Ambition: ${longTermAmbition || "Not specified"}
+- Market: ${geographicMarket || "Not specified"}
 
 Generate a strategic diagnostic report.`;
 
-    // Generate report (non-streaming)
     console.log("Generating AI report for", companyName);
     const aiResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -207,13 +373,51 @@ Generate a strategic diagnostic report.`;
     const reportContent = aiData.choices?.[0]?.message?.content || "";
     if (!reportContent) throw new Error("Empty report generated");
 
-    console.log("Report generated, sending emails...");
+    console.log("Report generated, creating PDF...");
 
-    // Build email HTML
-    const emailHtml = buildEmailHtml(reportContent, companyName, capitalReadinessScore);
+    // Generate PDF
+    const pdfBytes = await generatePDF(
+      reportContent, companyName, fullName || "",
+      capitalReadinessScore, revScore, tmScore, mktScore, mdlScore, capScore,
+      { industry, growthStage, businessModel, teamSize, capitalNeeds }
+    );
+
+    const pdfBase64 = btoa(String.fromCharCode(...pdfBytes));
+
+    console.log("PDF created, sending emails...");
+
     const subject = `Your CorporateLab AI Diagnostic Report — ${companyName}`;
 
-    // Send email to user
+    // Build a simple email body (not full report, just summary + PDF attached)
+    const emailHtml = `<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head>
+<body style="margin:0;padding:0;background:#0B0F19;font-family:Arial,sans-serif;">
+<div style="max-width:600px;margin:0 auto;padding:40px 24px;">
+  <div style="text-align:center;padding:24px 0;border-bottom:1px solid #1F2937;">
+    <h1 style="margin:0;font-size:24px;color:#FFFFFF;">CorporateLab</h1>
+    <p style="margin:6px 0 0;color:#6B7280;font-size:12px;letter-spacing:2px;text-transform:uppercase;">AI Business Diagnostic Report</p>
+  </div>
+  <div style="padding:32px 0;text-align:center;">
+    <div style="display:inline-block;padding:16px 32px;background:linear-gradient(135deg,#1E3A5F,#2D1B69);border-radius:12px;margin-bottom:24px;">
+      <p style="margin:0;color:#9CA3AF;font-size:11px;text-transform:uppercase;letter-spacing:2px;">Capital Readiness Score</p>
+      <p style="margin:4px 0 0;font-size:42px;font-weight:bold;color:#3B82F6;">${capitalReadinessScore}<span style="font-size:18px;color:#6B7280;">/100</span></p>
+    </div>
+    <p style="color:#D1D5DB;font-size:14px;line-height:1.7;margin:0 0 8px;">
+      Hi ${fullName || "there"},
+    </p>
+    <p style="color:#9CA3AF;font-size:14px;line-height:1.7;margin:0 0 24px;">
+      Your personalized AI Business Diagnostic report for <strong style="color:#FFFFFF;">${companyName}</strong> is attached as a PDF. The report includes your capital readiness analysis, key challenges, growth opportunities, and strategic recommendations.
+    </p>
+    <a href="https://corporatelab.io/contact" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#3B82F6,#8B5CF6);color:#FFFFFF;text-decoration:none;border-radius:8px;font-weight:bold;font-size:14px;">Book a Strategy Call</a>
+  </div>
+  <div style="text-align:center;padding:20px 0;border-top:1px solid #1F2937;">
+    <p style="margin:0;color:#6B7280;font-size:11px;">CorporateLab · AI Capital Intelligence Platform</p>
+    <p style="margin:4px 0;color:#4B5563;font-size:10px;">A product of Suenos Group Ltd · info@corporatelab.io · +852 9873 8988</p>
+  </div>
+</div>
+</body></html>`;
+
+    // Send to user with PDF attachment
     const userEmailRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -225,15 +429,17 @@ Generate a strategic diagnostic report.`;
         to: [email],
         subject,
         html: emailHtml,
+        attachments: [{
+          filename: `CorporateLab_Diagnostic_${companyName.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
+          content: pdfBase64,
+        }],
       }),
     });
 
     if (!userEmailRes.ok) {
-      const errText = await userEmailRes.text();
-      console.error("Resend error (user):", userEmailRes.status, errText);
-      // Don't throw — still try to send admin copy
+      console.error("Resend error (user):", userEmailRes.status, await userEmailRes.text());
     } else {
-      console.log("Email sent to user:", email);
+      console.log("Email with PDF sent to:", email);
     }
 
     // Send copy to admin
@@ -248,13 +454,17 @@ Generate a strategic diagnostic report.`;
         to: ["info@corporatelab.io"],
         subject: `[New Diagnostic] ${companyName} — ${fullName || email}`,
         html: emailHtml,
+        attachments: [{
+          filename: `CorporateLab_Diagnostic_${companyName.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
+          content: pdfBase64,
+        }],
       }),
     });
 
     if (!adminEmailRes.ok) {
       console.error("Resend error (admin):", adminEmailRes.status, await adminEmailRes.text());
     } else {
-      console.log("Email sent to admin");
+      console.log("Email with PDF sent to admin");
     }
 
     return new Response(
