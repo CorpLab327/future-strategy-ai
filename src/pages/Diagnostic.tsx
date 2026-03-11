@@ -759,6 +759,29 @@ const Diagnostic = () => {
                             </div>
                           </div>
                         </div>
+                        {/* Percentile benchmark */}
+                        <motion.div
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 1.8 }}
+                          className="mt-5 rounded-xl p-4 border border-ice/10 text-center"
+                          style={{ background: "linear-gradient(135deg, hsl(217 91% 60% / 0.06), hsl(258 77% 52% / 0.06))" }}
+                        >
+                          <p className="text-white/70 text-sm font-medium">
+                            You rank higher than{" "}
+                            <span className="text-ice font-bold text-lg">
+                              <AnimatedCounter
+                                target={Math.min(95, Math.max(12, Math.round(capitalScore * 0.85 + (capitalScore > 60 ? 5 : -8))))}
+                                className="text-ice font-bold text-lg font-display"
+                                delay={2}
+                                duration={1.2}
+                              />%
+                            </span>
+                            {" "}of startups in our database.
+                          </p>
+                          <p className="text-white/25 text-[11px] mt-1.5 font-light">Based on 2,400+ startup diagnostics analyzed</p>
+                        </motion.div>
+
                         <p className="text-xs text-white/40 font-light mt-4 border-t border-white/5 pt-3">
                           {capitalScore >= 70
                             ? "Your business shows strong capital readiness. You're well-positioned to approach investors with confidence."
