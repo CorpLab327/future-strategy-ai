@@ -444,7 +444,7 @@ Generate a strategic diagnostic report.`;
     if (!aiResponse.ok) {
       const errText = await aiResponse.text();
       console.error("AI gateway error:", aiResponse.status, errText);
-      throw new Error(`AI generation failed (${aiResponse.status})`);
+      throw new Error("AI service unavailable");
     }
 
     const aiData = await aiResponse.json();
