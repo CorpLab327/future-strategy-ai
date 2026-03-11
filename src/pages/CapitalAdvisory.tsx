@@ -38,7 +38,7 @@ const CapitalAdvisory = () => {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-glow opacity-30" />
         <div className="container relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl">
-            <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">Capital Advisory</span>
+            <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">Capital Strategy</span>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-primary-foreground mt-3 mb-6 leading-[1.08]">
               Strategic Capital for{" "}
               <span className="text-gradient-accent">Ambitious SMEs</span>
