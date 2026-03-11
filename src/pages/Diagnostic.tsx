@@ -208,51 +208,16 @@ const Diagnostic = () => {
         body: JSON.stringify(formData),
       });
 
-      if (!resp.ok || !resp.body) {
-        const errData = await resp.json().catch(() => ({}));
-        throw new Error(errData.error || "Failed to generate report");
+      const data = await resp.json();
+
+      if (!resp.ok) {
+        throw new Error(data.error || "Failed to generate report");
       }
 
-      const reader = resp.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      let fullText = "";
-      let scoreParsed = false;
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-
-        let newlineIndex: number;
-        while ((newlineIndex = buffer.indexOf("\n")) !== -1) {
-          let line = buffer.slice(0, newlineIndex);
-          buffer = buffer.slice(newlineIndex + 1);
-          if (line.endsWith("\r")) line = line.slice(0, -1);
-          if (!line.startsWith("data: ")) continue;
-          const jsonStr = line.slice(6).trim();
-          if (jsonStr === "[DONE]") break;
-          try {
-            const parsed = JSON.parse(jsonStr);
-            const content = parsed.choices?.[0]?.delta?.content;
-            if (content) {
-              fullText += content;
-              if (!scoreParsed) {
-                const scoreMatch = fullText.match(/CAPITAL_READINESS_SCORE:\s*(\d+)/);
-                if (scoreMatch) {
-                  setCapitalScore(Math.min(100, Math.max(0, parseInt(scoreMatch[1]))));
-                  scoreParsed = true;
-                }
-              }
-              const displayText = fullText.replace(/CAPITAL_READINESS_SCORE:\s*\d+\s*\n?/, "").trimStart();
-              setReport(displayText);
-            }
-          } catch {
-            buffer = line + "\n" + buffer;
-            break;
-          }
-        }
+      if (data.capitalReadinessScore != null) {
+        setCapitalScore(data.capitalReadinessScore);
       }
+      setReport("sent");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
     } finally {
@@ -661,83 +626,96 @@ const Diagnostic = () => {
               <AnimatePresence mode="wait">
                 {currentStep < 5 ? stepContent() : (
                   <motion.div key="report" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="space-y-6">
-                    <div className="text-center">
-                      <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-[0_0_25px_rgba(59,130,246,0.3)]" style={{ background: "linear-gradient(135deg, hsl(217 91% 60% / 0.2), hsl(258 77% 52% / 0.2))" }}>
-                        {isGenerating ? (
-                          <Loader2 size={28} className="text-ice animate-spin" />
-                        ) : (
-                          <Sparkles size={28} className="text-ice" />
-                        )}
-                      </div>
-                      <h2 className="font-display text-xl font-bold text-white mb-1">
-                        {isGenerating ? "Generating Your Diagnostic..." : "Your AI Diagnostic Report"}
-                      </h2>
-                      <p className="text-white/35 text-sm font-light">
-                        {isGenerating
-                          ? loadingMessages[loadingMsgIndex]
-                          : `Personalized strategic insights for ${formData.companyName}`}
-                      </p>
-                    </div>
-
-                    {isGenerating && !report && (
-                      <div className="space-y-4">
-                        <div className="relative h-1.5 bg-white/5 rounded-full overflow-hidden">
-                          <motion.div
-                            className="absolute inset-y-0 left-0 w-1/3 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.5)]"
-                            style={{ background: "linear-gradient(90deg, hsl(217 91% 60%), hsl(258 77% 52%))" }}
-                            animate={{ x: ["0%", "200%", "0%"] }}
-                            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                          />
+                    {/* Loading State */}
+                    {isGenerating && (
+                      <>
+                        <div className="text-center">
+                          <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-[0_0_25px_rgba(59,130,246,0.3)]" style={{ background: "linear-gradient(135deg, hsl(217 91% 60% / 0.2), hsl(258 77% 52% / 0.2))" }}>
+                            <Loader2 size={28} className="text-ice animate-spin" />
+                          </div>
+                          <h2 className="font-display text-xl font-bold text-white mb-1">Generating Your Diagnostic...</h2>
+                          <p className="text-white/35 text-sm font-light">{loadingMessages[loadingMsgIndex]}</p>
                         </div>
-                        <div className="grid grid-cols-2 gap-3">
-                          {reportSections.map((s, i) => (
+                        <div className="space-y-4">
+                          <div className="relative h-1.5 bg-white/5 rounded-full overflow-hidden">
                             <motion.div
-                              key={s.label}
-                              initial={{ opacity: 0, y: 10 }}
-                              animate={{ opacity: [0.3, 0.8, 0.3] }}
-                              transition={{ delay: i * 0.15, duration: 2, repeat: Infinity }}
-                              className="flex items-center gap-2 rounded-xl p-3.5 border border-ice/10"
-                              style={{ background: "hsl(222 47% 11% / 0.6)" }}
-                            >
-                              <s.icon size={14} className="text-ice shrink-0" />
-                              <span className="text-xs text-white/50 font-medium">{s.label}</span>
-                            </motion.div>
-                          ))}
+                              className="absolute inset-y-0 left-0 w-1/3 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.5)]"
+                              style={{ background: "linear-gradient(90deg, hsl(217 91% 60%), hsl(258 77% 52%))" }}
+                              animate={{ x: ["0%", "200%", "0%"] }}
+                              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                            />
+                          </div>
+                          <div className="grid grid-cols-2 gap-3">
+                            {reportSections.map((s, i) => (
+                              <motion.div
+                                key={s.label}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: [0.3, 0.8, 0.3] }}
+                                transition={{ delay: i * 0.15, duration: 2, repeat: Infinity }}
+                                className="flex items-center gap-2 rounded-xl p-3.5 border border-ice/10"
+                                style={{ background: "hsl(222 47% 11% / 0.6)" }}
+                              >
+                                <s.icon size={14} className="text-ice shrink-0" />
+                                <span className="text-xs text-white/50 font-medium">{s.label}</span>
+                              </motion.div>
+                            ))}
+                          </div>
                         </div>
+                      </>
+                    )}
+
+                    {/* Error State */}
+                    {error && !isGenerating && (
+                      <div className="text-center space-y-4">
+                        <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4" style={{ background: "hsl(0 70% 55% / 0.15)" }}>
+                          <AlertTriangle size={28} className="text-red-400" />
+                        </div>
+                        <h2 className="font-display text-xl font-bold text-white">Something went wrong</h2>
+                        <p className="text-white/40 text-sm">{error}</p>
+                        <button
+                          onClick={generateReport}
+                          className="inline-flex items-center gap-2 text-sm font-medium text-ice hover:underline"
+                        >
+                          Try again
+                        </button>
                       </div>
                     )}
 
-                    {error && (
-                      <div className="bg-destructive/10 border border-destructive/20 rounded-xl p-4 text-center">
-                        <p className="text-destructive text-sm">{error}</p>
-                        <button onClick={generateReport} className="mt-3 text-sm font-medium text-ice hover:underline">Try again</button>
-                      </div>
-                    )}
+                    {/* Confirmation State */}
+                    {!isGenerating && !error && report === "sent" && (
+                      <div className="text-center space-y-6">
+                        <motion.div
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.2 }}
+                          className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto shadow-[0_0_40px_rgba(59,130,246,0.4)]"
+                          style={{ background: "linear-gradient(135deg, hsl(217 91% 60% / 0.25), hsl(258 77% 52% / 0.25))" }}
+                        >
+                          <CheckCircle size={40} className="text-ice" />
+                        </motion.div>
 
-                    {capitalScore !== null && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 }}
-                        className="rounded-2xl border p-6"
-                        style={{ background: "hsl(222 47% 11% / 0.8)", borderColor: "hsl(215 19% 35% / 0.3)" }}
-                      >
-                        <div className="flex items-center gap-3 mb-4">
-                          <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-[0_0_12px_rgba(59,130,246,0.2)]" style={{ background: "linear-gradient(135deg, hsl(217 91% 60% / 0.15), hsl(258 77% 52% / 0.15))" }}>
-                            <Shield size={18} className="text-ice" />
-                          </div>
-                          <div>
-                            <h3 className="font-display text-sm font-semibold text-white">Capital Readiness Score</h3>
-                            <p className="text-[11px] text-white/30 font-light">Based on your business profile analysis</p>
-                          </div>
-                        </div>
-                        <div className="flex items-end gap-4">
-                          <div className="flex items-baseline gap-1">
-                            <AnimatedCounter target={capitalScore} className="font-display text-5xl font-bold text-ice" delay={0.5} duration={1.5} />
-                            <span className="text-white/15 text-lg font-display font-medium">/ 100</span>
-                          </div>
-                          <div className="flex-1">
-                            <div className="h-3 bg-white/5 rounded-full overflow-hidden">
+                        <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+                          <h2 className="font-display text-2xl font-bold text-white mb-2">Analysis Complete</h2>
+                          <p className="text-white/50 text-sm font-light max-w-md mx-auto leading-relaxed">
+                            Your CorporateLab AI Business Diagnostic report has been generated and sent to your email.
+                          </p>
+                          <p className="text-ice/60 text-xs mt-3 font-medium">{formData.email}</p>
+                        </motion.div>
+
+                        {capitalScore !== null && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 15 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.6 }}
+                            className="rounded-xl border p-5"
+                            style={{ background: "hsl(222 47% 11% / 0.8)", borderColor: "hsl(215 19% 35% / 0.3)" }}
+                          >
+                            <p className="text-[11px] text-white/30 uppercase tracking-widest mb-2">Capital Readiness Score</p>
+                            <div className="flex items-baseline justify-center gap-1">
+                              <AnimatedCounter target={capitalScore} className="font-display text-4xl font-bold text-ice" delay={0.8} duration={1.5} />
+                              <span className="text-white/15 text-lg font-display font-medium">/ 100</span>
+                            </div>
+                            <div className="mt-3 h-2.5 bg-white/5 rounded-full overflow-hidden max-w-xs mx-auto">
                               <motion.div
                                 className="h-full rounded-full"
                                 style={{
@@ -749,77 +727,48 @@ const Diagnostic = () => {
                                 }}
                                 initial={{ width: 0 }}
                                 animate={{ width: `${capitalScore}%` }}
-                                transition={{ delay: 0.6, duration: 1, ease: "easeOut" }}
+                                transition={{ delay: 1, duration: 1, ease: "easeOut" }}
                               />
                             </div>
-                            <div className="flex justify-between mt-1.5">
-                              <span className="text-[9px] text-white/20 uppercase tracking-wider">Low</span>
-                              <span className="text-[9px] text-white/20 uppercase tracking-wider">Moderate</span>
-                              <span className="text-[9px] text-white/20 uppercase tracking-wider">Strong</span>
-                            </div>
-                          </div>
-                        </div>
-                        {/* Percentile benchmark */}
+                          </motion.div>
+                        )}
+
                         <motion.div
-                          initial={{ opacity: 0, y: 10 }}
+                          initial={{ opacity: 0, y: 15 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 1.8 }}
-                          className="mt-5 rounded-xl p-4 border border-ice/10 text-center"
-                          style={{ background: "linear-gradient(135deg, hsl(217 91% 60% / 0.06), hsl(258 77% 52% / 0.06))" }}
+                          transition={{ delay: 0.8 }}
+                          className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4"
                         >
-                          <p className="text-white/70 text-sm font-medium">
-                            You rank higher than{" "}
-                            <span className="text-ice font-bold text-lg">
-                              <AnimatedCounter
-                                target={Math.min(95, Math.max(12, Math.round(capitalScore * 0.85 + (capitalScore > 60 ? 5 : -8))))}
-                                className="text-ice font-bold text-lg font-display"
-                                delay={2}
-                                duration={1.2}
-                              />%
-                            </span>
-                            {" "}of startups in our database.
-                          </p>
-                          <p className="text-white/25 text-[11px] mt-1.5 font-light">Based on 2,400+ startup diagnostics analyzed</p>
-                        </motion.div>
-
-                        <p className="text-xs text-white/40 font-light mt-4 border-t border-white/5 pt-3">
-                          {capitalScore >= 70
-                            ? "Your business shows strong capital readiness. You're well-positioned to approach investors with confidence."
-                            : capitalScore >= 45
-                            ? "Moderate readiness — with targeted preparation on financial documentation and unit economics, you can significantly improve your position."
-                            : "Early-stage readiness — focus on validating your business model and building key metrics before seeking external capital."}
-                        </p>
-                      </motion.div>
-                    )}
-
-                    {report && (
-                      <div className="prose prose-sm max-w-none prose-invert prose-headings:font-display prose-headings:text-white prose-strong:text-white prose-p:text-white/55 prose-p:font-light prose-li:text-white/55 prose-li:font-light prose-h2:text-lg prose-h2:mt-8 prose-h2:mb-3 prose-h2:pb-2 prose-h2:border-b prose-h2:border-white/5">
-                        <ReactMarkdown>{report}</ReactMarkdown>
-                      </div>
-                    )}
-
-                    {!isGenerating && report && (
-                      <div className="pt-6 border-t border-white/5 space-y-4">
-                        <div className="text-center space-y-3">
-                          <p className="text-sm text-white/40 font-light">
-                            Want a deeper analysis? Schedule a free 30-minute strategy call with our advisory team.
-                          </p>
+                          <Link
+                            to="/"
+                            className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium border transition-all duration-300 hover:bg-white/5"
+                            style={{ borderColor: "hsl(215 19% 35% / 0.4)", color: "hsl(215 20% 65%)" }}
+                          >
+                            Return to Homepage
+                          </Link>
                           <Link
                             to="/contact"
-                            className="group inline-flex items-center gap-2 text-white px-8 py-3.5 rounded-xl font-semibold text-sm shadow-[0_0_20px_rgba(59,130,246,0.35)] hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] hover:scale-[1.03] transition-all duration-300"
+                            className="group flex items-center gap-2 text-white px-6 py-3 rounded-xl font-semibold text-sm shadow-[0_0_20px_rgba(59,130,246,0.35)] hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] hover:scale-[1.03] transition-all duration-300"
                             style={{ background: "linear-gradient(135deg, hsl(217 91% 60%), hsl(258 77% 52%))" }}
                           >
                             Book Strategy Call
                             <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
                           </Link>
-                        </div>
-                        <div className="rounded-xl border p-4 text-center" style={{ background: "hsl(222 47% 11% / 0.6)", borderColor: "hsl(215 19% 35% / 0.2)" }}>
+                        </motion.div>
+
+                        <motion.div
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: 1 }}
+                          className="rounded-xl border p-4 text-center"
+                          style={{ background: "hsl(222 47% 11% / 0.6)", borderColor: "hsl(215 19% 35% / 0.2)" }}
+                        >
                           <div className="flex items-center justify-center gap-2 mb-1">
                             <Globe size={13} className="text-ice" />
                             <span className="font-display text-xs font-semibold text-white">CorporateLab</span>
                           </div>
                           <p className="text-[11px] text-white/30">info@corporatelab.io · +852 9873 8988 · Global coverage</p>
-                        </div>
+                        </motion.div>
                       </div>
                     )}
                   </motion.div>
