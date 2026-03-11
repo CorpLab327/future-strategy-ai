@@ -461,6 +461,9 @@ Generate a strategic diagnostic report.`;
     const subject = `Your CorporateLab AI Diagnostic Report — ${companyName}`;
 
     // Build a simple email body (not full report, just summary + PDF attached)
+    const safeFullName = escHtml(fullName || "there");
+    const safeCompanyName = escHtml(companyName);
+
     const emailHtml = `<!DOCTYPE html>
 <html><head><meta charset="utf-8"></head>
 <body style="margin:0;padding:0;background:#0B0F19;font-family:Arial,sans-serif;">
@@ -475,10 +478,10 @@ Generate a strategic diagnostic report.`;
       <p style="margin:4px 0 0;font-size:42px;font-weight:bold;color:#3B82F6;">${capitalReadinessScore}<span style="font-size:18px;color:#6B7280;">/100</span></p>
     </div>
     <p style="color:#D1D5DB;font-size:14px;line-height:1.7;margin:0 0 8px;">
-      Hi ${fullName || "there"},
+      Hi ${safeFullName},
     </p>
     <p style="color:#9CA3AF;font-size:14px;line-height:1.7;margin:0 0 24px;">
-      Your personalized AI Business Diagnostic report for <strong style="color:#FFFFFF;">${companyName}</strong> is attached as a PDF. The report includes your capital readiness analysis, key challenges, growth opportunities, and strategic recommendations.
+      Your personalized AI Business Diagnostic report for <strong style="color:#FFFFFF;">${safeCompanyName}</strong> is attached as a PDF. The report includes your capital readiness analysis, key challenges, growth opportunities, and strategic recommendations.
     </p>
     <a href="https://corporatelab.io/contact" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#3B82F6,#8B5CF6);color:#FFFFFF;text-decoration:none;border-radius:8px;font-weight:bold;font-size:14px;">Book a Strategy Call</a>
   </div>
