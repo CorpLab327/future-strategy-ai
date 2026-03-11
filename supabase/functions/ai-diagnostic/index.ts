@@ -321,10 +321,16 @@ serve(async (req) => {
     }
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+    if (!LOVABLE_API_KEY) {
+      console.error("Missing secret: LOVABLE_API_KEY");
+      throw new Error("Service configuration error");
+    }
 
     const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-    if (!RESEND_API_KEY) throw new Error("RESEND_API_KEY is not configured");
+    if (!RESEND_API_KEY) {
+      console.error("Missing secret: RESEND_API_KEY");
+      throw new Error("Service configuration error");
+    }
 
     // ── Deterministic Capital Readiness Score ──
     const revenueScores: Record<string, number> = {
@@ -438,7 +444,7 @@ Generate a strategic diagnostic report.`;
     if (!aiResponse.ok) {
       const errText = await aiResponse.text();
       console.error("AI gateway error:", aiResponse.status, errText);
-      throw new Error(`AI generation failed (${aiResponse.status})`);
+      throw new Error("AI service unavailable");
     }
 
     const aiData = await aiResponse.json();
@@ -552,8 +558,17 @@ Generate a strategic diagnostic report.`;
     );
   } catch (e) {
     console.error("Diagnostic error:", e);
+    // Only expose safe, known error messages to clients
+    const safeMessages = [
+      "Service configuration error",
+      "AI service unavailable",
+      "Empty report generated",
+    ];
+    const message = e instanceof Error && safeMessages.includes(e.message)
+      ? e.message
+      : "Internal server error";
     return new Response(
-      JSON.stringify({ error: e instanceof Error ? e.message : "Unknown error" }),
+      JSON.stringify({ error: message }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
