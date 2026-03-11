@@ -20,9 +20,10 @@ const Footer = () => {
             <h4 className="font-display text-[13px] font-semibold text-primary-foreground mb-4 tracking-wide">Platform</h4>
             <ul className="space-y-2.5">
               {[
-                { label: "AI Diagnostic", href: "/diagnostic" },
+                { label: "AI Innovation", href: "/ai-intelligence" },
                 { label: "Capital Intelligence", href: "/capital-advisory" },
-                { label: "Strategic Advisory", href: "/ai-intelligence" },
+                { label: "Infrastructure", href: "/infrastructure" },
+                { label: "AI Diagnostic", href: "/diagnostic" },
                 { label: "Incubator", href: "/apply" },
               ].map((l) => (
                 <li key={l.label}>

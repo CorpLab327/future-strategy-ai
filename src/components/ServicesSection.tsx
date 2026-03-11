@@ -1,33 +1,42 @@
 import { motion } from "framer-motion";
-import { Brain, BarChart3, Users, ArrowRight } from "lucide-react";
+import { Brain, BarChart3, Building2, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const modules = [
   {
     icon: Brain,
-    tag: "Module 01",
-    title: "AI Business Diagnostic",
-    description: "Interactive AI strategy engine for founders. Answer key questions and receive an instant, data-driven report on your capital readiness, growth potential, and strategic risks.",
-    link: "/diagnostic",
-    cta: "Run Diagnostic",
+    tag: "AI Innovation",
+    title: "AI Innovation",
+    description: "AI architecture, machine learning systems, AI chatbot deployment, and vibe coding applications. We build and integrate intelligent systems for modern businesses.",
+    link: "/ai-intelligence",
+    cta: "Explore AI",
+    animation: "rotate" as const,
   },
   {
     icon: BarChart3,
-    tag: "Module 02",
+    tag: "Capital Intelligence",
     title: "Capital Intelligence",
-    description: "Deep insights into funding readiness, financial structure, and investor alignment. Understand your capital position with scoring models and benchmarking data.",
+    description: "Fundraising strategy, payment optimization, capital structuring, and IPO opportunities. Navigate capital markets with data-driven insights.",
     link: "/capital-advisory",
-    cta: "Explore Intelligence",
+    cta: "Capital Strategy",
+    animation: "pulse" as const,
   },
   {
-    icon: Users,
-    tag: "Module 03",
-    title: "Strategic Advisory",
-    description: "Human expertise for complex decisions. Our advisory layer connects founders with experienced strategists for capital raises, market entry, and operational scaling.",
-    link: "/contact",
-    cta: "Talk to an Advisor",
+    icon: Building2,
+    tag: "Infrastructure",
+    title: "Infrastructure Development",
+    description: "Property transactions, renovation projects, solar energy infrastructure, and large-scale renewable energy developments across global markets.",
+    link: "/infrastructure",
+    cta: "View Projects",
+    animation: "glow" as const,
   },
 ];
+
+const iconAnimations = {
+  rotate: { rotate: [0, 360], transition: { duration: 8, repeat: Infinity, ease: "linear" as const } },
+  pulse: { scale: [1, 1.15, 1], transition: { duration: 2, repeat: Infinity, ease: "easeInOut" as const } },
+  glow: { opacity: [0.7, 1, 0.7], transition: { duration: 2.5, repeat: Infinity, ease: "easeInOut" as const } },
+};
 
 const ServicesSection = () => {
   return (
@@ -39,12 +48,12 @@ const ServicesSection = () => {
           viewport={{ once: true }}
           className="max-w-xl mb-16"
         >
-          <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">The Platform</span>
+          <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">The Platform</span>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-2 mb-4 leading-tight">
-            Three Modules. One Platform.
+            Three Pillars. One Ecosystem.
           </h2>
           <p className="text-muted-foreground leading-relaxed font-light">
-            CorporateLab combines AI diagnostics, capital intelligence, and strategic advisory into a single platform built for founders.
+            CorporateLab connects AI innovation, capital intelligence, and infrastructure development into a unified platform for founders and enterprises.
           </p>
         </motion.div>
 
@@ -55,12 +64,14 @@ const ServicesSection = () => {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className="group bg-card rounded-xl border border-border/50 p-8 hover:shadow-elevated hover:border-ice/15 hover-lift flex flex-col"
+              transition={{ delay: i * 0.1 }}
+              className="group bg-card rounded-xl border border-border/50 p-8 hover:shadow-elevated hover:border-ice/20 hover-lift flex flex-col"
             >
               <span className="text-[10px] text-muted-foreground/60 uppercase tracking-widest font-medium mb-4">{mod.tag}</span>
-              <div className="w-11 h-11 rounded-lg bg-ice/8 flex items-center justify-center mb-6 group-hover:bg-gradient-accent group-hover:shadow-accent transition-all duration-300">
-                <mod.icon size={20} className="text-ice group-hover:text-accent-foreground transition-colors duration-300" />
+              <div className="w-12 h-12 rounded-lg bg-ice/10 flex items-center justify-center mb-6 group-hover:bg-gradient-accent group-hover:shadow-accent transition-all duration-300">
+                <motion.div animate={iconAnimations[mod.animation]}>
+                  <mod.icon size={22} className="text-ice group-hover:text-accent-foreground transition-colors duration-300" />
+                </motion.div>
               </div>
               <h3 className="font-display text-lg font-semibold text-card-foreground mb-3">{mod.title}</h3>
               <p className="text-muted-foreground text-sm leading-relaxed font-light mb-6 flex-1">{mod.description}</p>

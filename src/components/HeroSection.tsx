@@ -33,8 +33,8 @@ const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4.25rem] font-bold text-primary-foreground leading-[1.08] mb-6"
           >
-            AI-Powered Capital Intelligence for{" "}
-            <span className="text-gradient-accent">Modern Businesses</span>
+            AI-Powered Platform Connecting{" "}
+            <span className="text-gradient-accent">Technology, Capital, and Infrastructure.</span>
           </motion.h1>
 
           <motion.p
@@ -43,7 +43,7 @@ const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-base sm:text-lg text-primary-foreground/50 max-w-xl mb-10 leading-relaxed font-light"
           >
-            Helping startups and SMEs optimize strategy, capital structure, and growth using AI-driven diagnostics and expert insights.
+            Building the next generation ecosystem for startups, innovators, and real-world assets.
           </motion.p>
 
           <motion.div
@@ -57,15 +57,15 @@ const HeroSection = () => {
               className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm shadow-accent hover:shadow-[0_4px_30px_-4px_hsl(210_100%_55%_/_0.45)] transition-all"
             >
               <Sparkles size={15} />
-              Run Free AI Business Diagnostic
+              Run AI Business Diagnostic
               <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
             </Link>
-            <Link
-              to="/contact"
+            <a
+              href="#services"
               className="inline-flex items-center gap-2 border border-primary-foreground/15 text-primary-foreground/70 px-7 py-3 rounded-md font-medium text-sm hover:border-ice/30 hover:text-ice backdrop-blur-sm transition-all"
             >
-              Book Strategy Call
-            </Link>
+              Explore the Platform
+            </a>
           </motion.div>
 
           <motion.div
