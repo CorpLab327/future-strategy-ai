@@ -102,7 +102,7 @@ const AIIntelligence = () => {
             <LineChart size={28} className="text-ice mx-auto mb-4" />
             <h2 className="font-display text-3xl font-bold text-primary-foreground mb-4 leading-tight">The Future of SME Intelligence</h2>
             <p className="text-primary-foreground/40 mb-8 font-light">We're building the AI platform that will redefine how SMEs make strategic decisions.</p>
-            <Link to="/diagnostic" className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-8 py-3.5 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
+            <Link to="/diagnostic" className="group btn-glow inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-8 py-3.5 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
               Start Free Diagnostic <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>

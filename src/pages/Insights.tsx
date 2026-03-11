@@ -189,7 +189,7 @@ const Insights = () => {
       <section className="py-16 bg-hero">
         <div className="container text-center">
           <h2 className="font-display text-2xl font-bold text-primary-foreground mb-4 leading-tight">Get Personalized Insights</h2>
-          <Link to="/diagnostic" className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-8 py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
+          <Link to="/diagnostic" className="group btn-glow inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-8 py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
             Try Free AI Diagnostic <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>

@@ -99,7 +99,7 @@ const CapitalAdvisory = () => {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-xl mx-auto">
             <h2 className="font-display text-3xl font-bold text-primary-foreground mb-4 leading-tight">Ready to Raise Capital?</h2>
             <p className="text-primary-foreground/40 mb-8 font-light">Let's discuss your funding goals and create a strategy to get you there.</p>
-            <Link to="/contact" className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-8 py-3.5 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
+            <Link to="/contact" className="group btn-glow inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-8 py-3.5 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
               Book a Call <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>
