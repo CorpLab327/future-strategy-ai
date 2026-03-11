@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import CapitalAdvisory from "./pages/CapitalAdvisory";
 import AIIntelligence from "./pages/AIIntelligence";
+import Infrastructure from "./pages/Infrastructure";
 import Diagnostic from "./pages/Diagnostic";
 import Insights from "./pages/Insights";
 import BlogPost from "./pages/BlogPost";
