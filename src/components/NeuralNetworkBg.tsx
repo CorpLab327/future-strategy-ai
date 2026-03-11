@@ -9,6 +9,17 @@ interface Node {
   opacity: number;
 }
 
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  opacity: number;
+  life: number;
+  maxLife: number;
+}
+
 const NeuralNetworkBg = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animFrameRef = useRef<number>(0);
@@ -22,8 +33,10 @@ const NeuralNetworkBg = () => {
     let w = 0;
     let h = 0;
     const nodes: Node[] = [];
-    const NODE_COUNT = 60;
-    const CONNECTION_DIST = 180;
+    const particles: Particle[] = [];
+    const NODE_COUNT = 70;
+    const PARTICLE_COUNT = 30;
+    const CONNECTION_DIST = 200;
 
     const resize = () => {
       w = canvas.parentElement?.clientWidth || window.innerWidth;
@@ -35,18 +48,33 @@ const NeuralNetworkBg = () => {
       ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
     };
 
+    const spawnParticle = (): Particle => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: -Math.random() * 0.3 - 0.1,
+      size: Math.random() * 1.5 + 0.5,
+      opacity: 0,
+      life: 0,
+      maxLife: Math.random() * 300 + 150,
+    });
+
     const init = () => {
       resize();
       nodes.length = 0;
+      particles.length = 0;
       for (let i = 0; i < NODE_COUNT; i++) {
         nodes.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
           radius: Math.random() * 2 + 1,
           opacity: Math.random() * 0.5 + 0.2,
         });
+      }
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push(spawnParticle());
       }
     };
 
@@ -60,7 +88,7 @@ const NeuralNetworkBg = () => {
           const dy = nodes[i].y - nodes[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < CONNECTION_DIST) {
-            const alpha = (1 - dist / CONNECTION_DIST) * 0.12;
+            const alpha = (1 - dist / CONNECTION_DIST) * 0.1;
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
@@ -73,28 +101,45 @@ const NeuralNetworkBg = () => {
 
       // Draw nodes
       for (const node of nodes) {
-        // Glow
-        const gradient = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, node.radius * 4);
-        gradient.addColorStop(0, `rgba(96, 165, 250, ${node.opacity * 0.4})`);
+        const gradient = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, node.radius * 5);
+        gradient.addColorStop(0, `rgba(96, 165, 250, ${node.opacity * 0.35})`);
+        gradient.addColorStop(0.5, `rgba(139, 92, 246, ${node.opacity * 0.1})`);
         gradient.addColorStop(1, "rgba(96, 165, 250, 0)");
         ctx.beginPath();
-        ctx.arc(node.x, node.y, node.radius * 4, 0, Math.PI * 2);
+        ctx.arc(node.x, node.y, node.radius * 5, 0, Math.PI * 2);
         ctx.fillStyle = gradient;
         ctx.fill();
 
-        // Core
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(96, 165, 250, ${node.opacity})`;
         ctx.fill();
-      }
 
-      // Update positions
-      for (const node of nodes) {
         node.x += node.vx;
         node.y += node.vy;
         if (node.x < 0 || node.x > w) node.vx *= -1;
         if (node.y < 0 || node.y > h) node.vy *= -1;
+      }
+
+      // Draw floating particles
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.life++;
+        const lifeRatio = p.life / p.maxLife;
+        p.opacity = lifeRatio < 0.2 ? lifeRatio / 0.2 : lifeRatio > 0.8 ? (1 - lifeRatio) / 0.2 : 1;
+        p.opacity *= 0.4;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(34, 211, 238, ${p.opacity})`;
+        ctx.fill();
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.life >= p.maxLife) {
+          particles[i] = spawnParticle();
+        }
       }
 
       animFrameRef.current = requestAnimationFrame(draw);
@@ -114,7 +159,7 @@ const NeuralNetworkBg = () => {
     <canvas
       ref={canvasRef}
       className="absolute inset-0 pointer-events-none"
-      style={{ opacity: 0.6 }}
+      style={{ opacity: 0.7 }}
     />
   );
 };

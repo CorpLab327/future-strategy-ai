@@ -1,11 +1,25 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle, Phone, Mail, MapPin, Globe, Loader2, Rocket } from "lucide-react";
+import { ArrowRight, CheckCircle, Phone, Mail, Globe, Loader2, Rocket } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
+
+const mapDots = [
+  { top: "30%", left: "15%" },
+  { top: "35%", left: "48%" },
+  { top: "22%", left: "52%" },
+  { top: "45%", left: "72%" },
+  { top: "28%", left: "80%" },
+  { top: "55%", left: "28%" },
+  { top: "60%", left: "58%" },
+  { top: "40%", left: "10%" },
+  { top: "25%", left: "68%" },
+  { top: "50%", left: "42%" },
+];
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -44,11 +58,16 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="Contact CorporateLab | Book a Strategy Call"
+        description="Schedule a complimentary strategy consultation with CorporateLab. Capital readiness, AI strategy, and infrastructure advisory for founders globally."
+        path="/contact"
+      />
       <Navbar />
 
       <section className="bg-hero pt-36 pb-24 relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03]" style={{
-          backgroundImage: "radial-gradient(hsl(210 100% 55%) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(hsl(217 91% 60%) 1px, transparent 1px)",
           backgroundSize: "40px 40px",
         }} />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-glow opacity-30" />
@@ -56,7 +75,7 @@ const Contact = () => {
         <div className="container relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }}>
-              <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">Contact</span>
+              <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">Contact</span>
               <h1 className="font-display text-4xl sm:text-5xl font-bold text-primary-foreground mt-3 mb-6 leading-[1.08]">
                 Book a{" "}
                 <span className="text-gradient-accent">Strategy Call</span>
@@ -83,19 +102,16 @@ const Contact = () => {
                 <h3 className="font-display text-sm font-semibold text-primary-foreground">CorporateLab</h3>
                 <div className="flex items-center gap-3">
                   <Mail size={14} className="text-ice" />
-                  <span className="text-primary-foreground/40 text-sm font-light">info@corporatelab.io</span>
+                  <a href="mailto:info@corporatelab.io" className="text-primary-foreground/40 text-sm font-light hover:text-ice transition-colors">info@corporatelab.io</a>
                 </div>
                 <div className="flex items-center gap-3">
                   <Phone size={14} className="text-ice" />
-                  <span className="text-primary-foreground/40 text-sm font-light">+852 9873 8988</span>
+                  <a href="tel:+85298738988" className="text-primary-foreground/40 text-sm font-light hover:text-ice transition-colors">+852 9873 8988</a>
                 </div>
                 <div className="flex items-center gap-3">
                   <Globe size={14} className="text-ice" />
                   <span className="text-primary-foreground/40 text-sm font-light">Service coverage: Global</span>
                 </div>
-                <p className="text-primary-foreground/25 text-xs font-light mt-2">
-                  CorporateLab works with founders and businesses worldwide.
-                </p>
               </div>
 
               {/* Incubation CTA */}
@@ -168,14 +184,14 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Additional Details</label>
+                    <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Message</label>
                     <textarea rows={4} name="details" value={form.details} onChange={handleChange}
                       className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring resize-none"
                       placeholder="Tell us about your business..." />
                   </div>
 
                   <button type="submit" disabled={isSubmitting}
-                    className="w-full bg-gradient-accent text-accent-foreground py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all flex items-center justify-center gap-2 group disabled:opacity-50">
+                    className="w-full btn-glow bg-gradient-accent text-accent-foreground py-3 rounded-md font-semibold text-sm transition-all flex items-center justify-center gap-2 group disabled:opacity-50">
                     {isSubmitting ? (
                       <><Loader2 size={15} className="animate-spin" /> Submitting...</>
                     ) : (
@@ -187,6 +203,53 @@ const Contact = () => {
               )}
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* World Map Section */}
+      <section className="py-20 bg-background">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-10"
+          >
+            <h2 className="font-display text-2xl font-bold text-foreground mb-2">Global Service Coverage</h2>
+            <p className="text-muted-foreground text-sm font-light">CorporateLab works with founders and companies worldwide.</p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="relative h-52 md:h-64 rounded-2xl bg-card border border-border/50 overflow-hidden"
+          >
+            <div className="absolute inset-0 opacity-10" style={{
+              backgroundImage: "linear-gradient(hsl(217 91% 60% / 0.3) 1px, transparent 1px), linear-gradient(90deg, hsl(217 91% 60% / 0.3) 1px, transparent 1px)",
+              backgroundSize: "50px 50px",
+            }} />
+            {mapDots.map((dot, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 + i * 0.06, type: "spring" }}
+                className="absolute"
+                style={{ top: dot.top, left: dot.left }}
+              >
+                <div className="w-2.5 h-2.5 rounded-full bg-ice shadow-[0_0_10px_hsl(217_91%_60%_/_0.5)]" />
+                <motion.div
+                  animate={{ scale: [1, 2.5], opacity: [0.3, 0] }}
+                  transition={{ duration: 2, repeat: Infinity, delay: i * 0.2 }}
+                  className="absolute inset-0 rounded-full bg-ice/30"
+                />
+              </motion.div>
+            ))}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <Globe size={40} className="text-ice/8" />
+            </div>
+          </motion.div>
         </div>
       </section>
 

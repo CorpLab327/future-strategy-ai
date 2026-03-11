@@ -37,7 +37,7 @@ const ThoughtLeadershipSection = () => {
           className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-12"
         >
           <div>
-            <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">CorporateLab Insights</span>
+            <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">CorporateLab Insights</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-2 leading-tight">
               Market Intelligence
             </h2>

@@ -27,7 +27,7 @@ const ContactCTASection = () => {
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               to="/diagnostic"
-              className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-8 py-3.5 rounded-md font-semibold text-sm hover:shadow-accent transition-all"
+              className="group btn-glow inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-8 py-3.5 rounded-md font-semibold text-sm hover:shadow-accent transition-all"
             >
               <Sparkles size={15} />
               Run AI Diagnostic
