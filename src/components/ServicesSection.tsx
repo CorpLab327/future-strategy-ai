@@ -33,9 +33,9 @@ const modules = [
 ];
 
 const iconAnimations = {
-  rotate: { rotate: [0, 360], transition: { duration: 8, repeat: Infinity, ease: "linear" } },
-  pulse: { scale: [1, 1.15, 1], transition: { duration: 2, repeat: Infinity, ease: "easeInOut" } },
-  glow: { opacity: [0.7, 1, 0.7], transition: { duration: 2.5, repeat: Infinity, ease: "easeInOut" } },
+  rotate: { rotate: [0, 360], transition: { duration: 8, repeat: Infinity, ease: "linear" as const } },
+  pulse: { scale: [1, 1.15, 1], transition: { duration: 2, repeat: Infinity, ease: "easeInOut" as const } },
+  glow: { opacity: [0.7, 1, 0.7], transition: { duration: 2.5, repeat: Infinity, ease: "easeInOut" as const } },
 };
 
 const ServicesSection = () => {
