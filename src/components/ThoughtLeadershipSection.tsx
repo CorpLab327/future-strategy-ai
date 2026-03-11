@@ -4,24 +4,24 @@ import { ArrowRight, TrendingDown, AlertCircle, Brain } from "lucide-react";
 
 const articles = [
   {
-    category: "Capital Strategy",
-    icon: TrendingDown,
-    title: "The Capital Mistakes Killing SMEs",
-    excerpt: "Poor capital structure silently destroys growth. Learn the three most common fundraising errors and how to avoid them.",
-    date: "Mar 5, 2026",
+    category: "AI Infrastructure",
+    icon: Brain,
+    title: "Future of AI Infrastructure",
+    excerpt: "How AI-powered systems are reshaping enterprise infrastructure, from intelligent automation to predictive maintenance at global scale.",
+    date: "Mar 8, 2026",
   },
   {
-    category: "Fundraising",
-    icon: AlertCircle,
-    title: "Why Most Startups Fail to Raise Funding",
-    excerpt: "Data-driven insights on what investors actually look for — and why 70% of pitches never make it past the first meeting.",
+    category: "Capital Strategy",
+    icon: TrendingDown,
+    title: "Capital Strategy for Startups",
+    excerpt: "A data-driven framework for early-stage founders navigating fundraising, capital structuring, and investor alignment in 2026.",
     date: "Feb 24, 2026",
   },
   {
-    category: "AI Strategy",
-    icon: Brain,
-    title: "How AI Will Transform Business Strategy",
-    excerpt: "From automated diagnostics to predictive capital modeling, AI is reshaping how founders make strategic decisions.",
+    category: "Web3",
+    icon: AlertCircle,
+    title: "Web3 and Real Asset Tokenization",
+    excerpt: "How blockchain technology is unlocking liquidity in real-world assets — from property to solar infrastructure — and what it means for founders.",
     date: "Feb 12, 2026",
   },
 ];
