@@ -38,7 +38,7 @@ const CapitalAdvisory = () => {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-glow opacity-30" />
         <div className="container relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl">
-            <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">Capital Advisory</span>
+            <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">Capital Strategy</span>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-primary-foreground mt-3 mb-6 leading-[1.08]">
               Strategic Capital for{" "}
               <span className="text-gradient-accent">Ambitious SMEs</span>
@@ -47,7 +47,7 @@ const CapitalAdvisory = () => {
               From fundraising preparation to capital structuring, we provide end-to-end advisory services that help SMEs secure the right funding at the right terms.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link to="/contact" className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
+              <Link to="/contact" className="group btn-glow inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
                 Discuss Your Raise <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link to="/diagnostic" className="inline-flex items-center gap-2 border border-primary-foreground/15 text-primary-foreground/70 px-7 py-3 rounded-md font-medium text-sm hover:border-ice/30 hover:text-ice transition-all">
@@ -99,7 +99,7 @@ const CapitalAdvisory = () => {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-xl mx-auto">
             <h2 className="font-display text-3xl font-bold text-primary-foreground mb-4 leading-tight">Ready to Raise Capital?</h2>
             <p className="text-primary-foreground/40 mb-8 font-light">Let's discuss your funding goals and create a strategy to get you there.</p>
-            <Link to="/contact" className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-8 py-3.5 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
+            <Link to="/contact" className="group btn-glow inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-8 py-3.5 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
               Book a Call <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>

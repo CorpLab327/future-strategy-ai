@@ -54,7 +54,7 @@ const HeroSection = () => {
           >
             <Link
               to="/diagnostic"
-              className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm shadow-accent hover:shadow-[0_4px_30px_-4px_hsl(210_100%_55%_/_0.45)] transition-all"
+              className="group btn-glow inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm shadow-accent transition-all"
             >
               <Sparkles size={15} />
               Run AI Business Diagnostic

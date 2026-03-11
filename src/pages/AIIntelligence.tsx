@@ -38,7 +38,7 @@ const AIIntelligence = () => {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-glow opacity-30" />
         <div className="container relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl">
-            <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">AI Business Intelligence</span>
+            <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">AI Innovation</span>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-primary-foreground mt-3 mb-6 leading-[1.08]">
               Intelligence That{" "}
               <span className="text-gradient-accent">Drives Decisions</span>
@@ -47,7 +47,7 @@ const AIIntelligence = () => {
               Harness the power of artificial intelligence to uncover insights, optimize strategy, and accelerate growth — purpose-built for SMEs.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link to="/diagnostic" className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
+              <Link to="/diagnostic" className="group btn-glow inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
                 Try AI Diagnostic <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link to="/contact" className="inline-flex items-center gap-2 border border-primary-foreground/15 text-primary-foreground/70 px-7 py-3 rounded-md font-medium text-sm hover:border-ice/30 hover:text-ice transition-all">
@@ -102,7 +102,7 @@ const AIIntelligence = () => {
             <LineChart size={28} className="text-ice mx-auto mb-4" />
             <h2 className="font-display text-3xl font-bold text-primary-foreground mb-4 leading-tight">The Future of SME Intelligence</h2>
             <p className="text-primary-foreground/40 mb-8 font-light">We're building the AI platform that will redefine how SMEs make strategic decisions.</p>
-            <Link to="/diagnostic" className="group inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-8 py-3.5 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
+            <Link to="/diagnostic" className="group btn-glow inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-8 py-3.5 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
               Start Free Diagnostic <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>
