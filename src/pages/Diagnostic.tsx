@@ -172,8 +172,8 @@ const Diagnostic = () => {
     setLoadingMsgIndex(0);
 
     const msgInterval = setInterval(() => {
-      setLoadingMsgIndex((prev) => (prev + 1) % loadingMessages.length);
-    }, 2500);
+      setLoadingMsgIndex((prev) => (prev + 1) % loadingSteps.length);
+    }, 3000);
 
     try {
       await supabase.from("diagnostic_leads").insert({
