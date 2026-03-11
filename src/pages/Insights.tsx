@@ -82,7 +82,7 @@ const Insights = () => {
       <section className="bg-hero pt-36 pb-16">
         <div className="container">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl">
-            <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">Insights</span>
+            <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">Insights</span>
             <h1 className="font-display text-4xl sm:text-5xl font-bold text-primary-foreground mt-3 mb-4 leading-[1.08]">
               Analysis &{" "}
               <span className="text-gradient-accent">Thought Leadership</span>
