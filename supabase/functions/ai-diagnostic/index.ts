@@ -236,17 +236,89 @@ async function generatePDF(
   return await doc.save();
 }
 
+// ── HTML escape helper ──
+function escHtml(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// ── Input sanitization helper ──
+function sanitizeField(val: unknown, maxLen = 200): string {
+  if (typeof val !== 'string') return '';
+  return val.slice(0, maxLen).replace(/[<>]/g, '');
+}
+
+function sanitizeArray(val: unknown, maxLen = 10, itemMaxLen = 100): string[] {
+  if (!Array.isArray(val)) return [];
+  return val.slice(0, maxLen).map(v => sanitizeField(v, itemMaxLen)).filter(Boolean);
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const {
-      industry, annualRevenue, growthStage, capitalNeeds, challenges, companyName,
-      teamSize, businessModel, geographicMarket, startupCategory, technologies,
-      capitalUsePlan, longTermAmbition, decisionRole, fullName, email,
-    } = await req.json();
+    const body = await req.json();
+
+    // ── Sanitize all inputs ──
+    const email = sanitizeField(body.email, 255).toLowerCase().trim();
+    const companyName = sanitizeField(body.companyName, 200);
+    const fullName = sanitizeField(body.fullName, 100);
+    const industry = sanitizeField(body.industry, 100);
+    const annualRevenue = sanitizeField(body.annualRevenue, 50);
+    const growthStage = sanitizeField(body.growthStage, 50);
+    const capitalNeeds = sanitizeField(body.capitalNeeds, 50);
+    const teamSize = sanitizeField(body.teamSize, 50);
+    const businessModel = sanitizeField(body.businessModel, 50);
+    const geographicMarket = sanitizeField(body.geographicMarket, 100);
+    const startupCategory = sanitizeField(body.startupCategory, 100);
+    const decisionRole = sanitizeField(body.decisionRole, 100);
+    const longTermAmbition = sanitizeField(body.longTermAmbition, 500);
+    const capitalUsePlan = sanitizeArray(body.capitalUsePlan);
+    const challenges = sanitizeArray(body.challenges);
+    const technologies = sanitizeArray(body.technologies);
+
+    // ── Validate required fields ──
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email)) {
+      return new Response(JSON.stringify({ error: "A valid email is required" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (!companyName) {
+      return new Response(JSON.stringify({ error: "Company name is required" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // ── Rate limiting: verify this email was recently submitted to diagnostic_leads ──
+    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+    const supabaseAdmin = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+
+    // Check: email must exist in diagnostic_leads (inserted by frontend before calling this function)
+    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const { data: recentLeads, error: leadErr } = await supabaseAdmin
+      .from("diagnostic_leads")
+      .select("id, created_at")
+      .eq("email", email)
+      .gte("created_at", oneHourAgo)
+      .order("created_at", { ascending: false });
+
+    if (leadErr || !recentLeads || recentLeads.length === 0) {
+      return new Response(JSON.stringify({ error: "Please submit the diagnostic form first." }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Rate limit: max 3 reports per email per hour
+    if (recentLeads.length > 3) {
+      return new Response(JSON.stringify({ error: "Rate limit exceeded. Please try again later." }), {
+        status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
@@ -389,6 +461,9 @@ Generate a strategic diagnostic report.`;
     const subject = `Your CorporateLab AI Diagnostic Report — ${companyName}`;
 
     // Build a simple email body (not full report, just summary + PDF attached)
+    const safeFullName = escHtml(fullName || "there");
+    const safeCompanyName = escHtml(companyName);
+
     const emailHtml = `<!DOCTYPE html>
 <html><head><meta charset="utf-8"></head>
 <body style="margin:0;padding:0;background:#0B0F19;font-family:Arial,sans-serif;">
@@ -403,10 +478,10 @@ Generate a strategic diagnostic report.`;
       <p style="margin:4px 0 0;font-size:42px;font-weight:bold;color:#3B82F6;">${capitalReadinessScore}<span style="font-size:18px;color:#6B7280;">/100</span></p>
     </div>
     <p style="color:#D1D5DB;font-size:14px;line-height:1.7;margin:0 0 8px;">
-      Hi ${fullName || "there"},
+      Hi ${safeFullName},
     </p>
     <p style="color:#9CA3AF;font-size:14px;line-height:1.7;margin:0 0 24px;">
-      Your personalized AI Business Diagnostic report for <strong style="color:#FFFFFF;">${companyName}</strong> is attached as a PDF. The report includes your capital readiness analysis, key challenges, growth opportunities, and strategic recommendations.
+      Your personalized AI Business Diagnostic report for <strong style="color:#FFFFFF;">${safeCompanyName}</strong> is attached as a PDF. The report includes your capital readiness analysis, key challenges, growth opportunities, and strategic recommendations.
     </p>
     <a href="https://corporatelab.io/contact" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#3B82F6,#8B5CF6);color:#FFFFFF;text-decoration:none;border-radius:8px;font-weight:bold;font-size:14px;">Book a Strategy Call</a>
   </div>
