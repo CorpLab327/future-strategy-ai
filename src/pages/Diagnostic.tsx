@@ -108,17 +108,18 @@ const teamSizes = ["Solo founder", "2–5 people", "6–15 people", "16–50 peo
 const stepLabels = ["Business", "Challenges", "Tech & Market", "Capital", "Your Info"];
 
 const reportSections = [
-  { icon: TrendingUp, label: "Business Growth Assessment" },
-  { icon: Landmark, label: "Capital Strategy Recommendation" },
-  { icon: AlertTriangle, label: "Operational Risk Areas" },
-  { icon: ListChecks, label: "Suggested Next Steps" },
+  { icon: Brain, label: "Analyzing business model" },
+  { icon: BarChart3, label: "Scanning industry benchmarks" },
+  { icon: Shield, label: "Evaluating capital readiness" },
+  { icon: Sparkles, label: "Generating strategic insights" },
 ];
 
-const loadingMessages = [
-  "Analyzing your business profile…",
-  "Evaluating capital structure…",
-  "Assessing growth potential…",
+const loadingSteps = [
+  "Analyzing your business model…",
+  "Scanning industry benchmarks…",
+  "Evaluating capital readiness…",
   "Generating strategic insights…",
+  "Building your PDF report…",
 ];
 
 const Diagnostic = () => {
@@ -171,8 +172,8 @@ const Diagnostic = () => {
     setLoadingMsgIndex(0);
 
     const msgInterval = setInterval(() => {
-      setLoadingMsgIndex((prev) => (prev + 1) % loadingMessages.length);
-    }, 2500);
+      setLoadingMsgIndex((prev) => (prev + 1) % loadingSteps.length);
+    }, 3000);
 
     try {
       await supabase.from("diagnostic_leads").insert({
@@ -633,33 +634,54 @@ const Diagnostic = () => {
                           <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-[0_0_25px_rgba(59,130,246,0.3)]" style={{ background: "linear-gradient(135deg, hsl(217 91% 60% / 0.2), hsl(258 77% 52% / 0.2))" }}>
                             <Loader2 size={28} className="text-ice animate-spin" />
                           </div>
-                          <h2 className="font-display text-xl font-bold text-white mb-1">Generating Your Diagnostic...</h2>
-                          <p className="text-white/35 text-sm font-light">{loadingMessages[loadingMsgIndex]}</p>
+                          <h2 className="font-display text-xl font-bold text-white mb-1">AI Analysis in Progress</h2>
+                          <p className="text-white/35 text-sm font-light">{loadingSteps[loadingMsgIndex]}</p>
                         </div>
-                        <div className="space-y-4">
-                          <div className="relative h-1.5 bg-white/5 rounded-full overflow-hidden">
-                            <motion.div
-                              className="absolute inset-y-0 left-0 w-1/3 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.5)]"
-                              style={{ background: "linear-gradient(90deg, hsl(217 91% 60%), hsl(258 77% 52%))" }}
-                              animate={{ x: ["0%", "200%", "0%"] }}
-                              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                            />
-                          </div>
-                          <div className="grid grid-cols-2 gap-3">
-                            {reportSections.map((s, i) => (
+                        <div className="space-y-3 mt-4">
+                          {reportSections.map((s, i) => {
+                            const isActive = i === loadingMsgIndex;
+                            const isDone = i < loadingMsgIndex;
+                            return (
                               <motion.div
                                 key={s.label}
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: [0.3, 0.8, 0.3] }}
-                                transition={{ delay: i * 0.15, duration: 2, repeat: Infinity }}
-                                className="flex items-center gap-2 rounded-xl p-3.5 border border-ice/10"
-                                style={{ background: "hsl(222 47% 11% / 0.6)" }}
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{
+                                  opacity: isDone ? 0.5 : isActive ? 1 : 0.25,
+                                  x: 0,
+                                  scale: isActive ? 1.02 : 1,
+                                }}
+                                transition={{ delay: i * 0.15, duration: 0.4 }}
+                                className={`flex items-center gap-3 rounded-xl p-4 border transition-all duration-500 ${
+                                  isActive
+                                    ? "border-ice/30 shadow-[0_0_15px_rgba(59,130,246,0.15)]"
+                                    : isDone
+                                    ? "border-ice/10"
+                                    : "border-white/5"
+                                }`}
+                                style={{ background: isActive ? "hsl(222 47% 14% / 0.9)" : "hsl(222 47% 11% / 0.6)" }}
                               >
-                                <s.icon size={14} className="text-ice shrink-0" />
-                                <span className="text-xs text-white/50 font-medium">{s.label}</span>
+                                <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-500 ${
+                                  isDone ? "bg-green-500/20" : isActive ? "bg-ice/15" : "bg-white/5"
+                                }`}>
+                                  {isDone ? (
+                                    <CheckCircle size={16} className="text-green-400" />
+                                  ) : isActive ? (
+                                    <s.icon size={16} className="text-ice animate-pulse" />
+                                  ) : (
+                                    <s.icon size={16} className="text-white/20" />
+                                  )}
+                                </div>
+                                <span className={`text-sm font-medium transition-colors duration-500 ${
+                                  isDone ? "text-green-400/70" : isActive ? "text-white" : "text-white/20"
+                                }`}>{s.label}</span>
+                                {isActive && (
+                                  <motion.div
+                                    className="ml-auto w-4 h-4 rounded-full border-2 border-ice border-t-transparent animate-spin"
+                                  />
+                                )}
                               </motion.div>
-                            ))}
-                          </div>
+                            );
+                          })}
                         </div>
                       </>
                     )}
