@@ -1,43 +1,148 @@
-import { motion } from "framer-motion";
-import { User } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useIsMobile } from "@/hooks/use-mobile";
+
+const content = {
+  en: {
+    label: "The Vision",
+    quote:
+      "We didn't start CorporateLab because the world needed another consulting firm. We started it because too many brilliant founders are told to wait their turn — and we think that's bullshit.",
+    body: "Capital shouldn't be a privilege. Intelligence shouldn't be gatekept. We're here to arm the underdogs, the misfits, the ones crazy enough to build something real — with AI that actually works, capital strategies that don't require a Goldman handshake, and infrastructure that scales before permission is granted.",
+    closing: "This isn't a platform. It's a movement.",
+    signature: "— The Founding Team",
+  },
+  zh: {
+    label: "願景宣言",
+    quote:
+      "我哋創立 CorporateLab，唔係因為世界需要多一間顧問公司。係因為太多有才華嘅創辦人，被人話「等吓先」——我哋覺得呢句嘢，講嚟多餘。",
+    body: "資本唔應該係特權。智慧唔應該被壟斷。我哋要武裝嗰啲 underdog、嗰啲唔認命嘅人、嗰啲夠膽去建造真實嘢嘅人——用真正有用嘅 AI、唔使靠關係嘅資本策略、同埋喺批准之前就已經準備好 scale 嘅基礎設施。",
+    closing: "呢個唔係一個平台。呢個係一場運動。",
+    signature: "— Goofly 創辦團隊",
+  },
+};
 
 const FounderSection = () => {
+  const [lang, setLang] = useState<"en" | "zh">("en");
+  const isMobile = useIsMobile();
+  const showBoth = !isMobile;
+
   return (
-    <section className="py-28 bg-gradient-subtle">
-      <div className="container">
-        <div className="max-w-3xl mx-auto text-center">
+    <section className="py-28 bg-gradient-subtle relative overflow-hidden">
+      {/* Subtle glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-glow opacity-30 pointer-events-none" />
+
+      <div className="container relative z-10">
+        <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            className="text-center mb-12"
           >
-            <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">Leadership</span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-2 mb-10 leading-tight">
-              Founder
-            </h2>
+            <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">
+              {lang === "en" ? content.en.label : content.zh.label}
+            </span>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="bg-card border border-border/50 rounded-2xl p-10 md:p-14"
-          >
-            <div className="w-20 h-20 rounded-full bg-ice/10 border border-ice/20 flex items-center justify-center mx-auto mb-6">
-              <User size={32} className="text-ice" />
+          {/* Language toggle — only on mobile */}
+          {!showBoth && (
+            <div className="flex justify-center mb-10">
+              <div className="inline-flex items-center gap-0 rounded-full border border-border/50 bg-card/60 backdrop-blur-sm p-1">
+                <button
+                  onClick={() => setLang("en")}
+                  className={`px-5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${
+                    lang === "en"
+                      ? "bg-accent text-accent-foreground shadow-accent"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  EN
+                </button>
+                <button
+                  onClick={() => setLang("zh")}
+                  className={`px-5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${
+                    lang === "zh"
+                      ? "bg-accent text-accent-foreground shadow-accent"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  中
+                </button>
+              </div>
             </div>
-            <h3 className="font-display text-xl font-semibold text-card-foreground mb-2">Founder & CEO</h3>
-            <p className="text-ice text-sm mb-6">CorporateLab / Suenos Group</p>
-            <p className="text-muted-foreground leading-relaxed font-light max-w-xl mx-auto">
-              Driven by a vision to democratize access to capital intelligence and AI-powered strategy for founders globally. 
-              With experience spanning technology, finance, and infrastructure, CorporateLab was built to bridge the gap between 
-              innovation and the capital required to scale it.
-            </p>
-          </motion.div>
+          )}
+
+          {showBoth ? (
+            /* Desktop: side-by-side */
+            <div className="grid grid-cols-2 gap-10">
+              <VisionCard lang="en" data={content.en} signatureExtra="Goofly 創辦團隊" />
+              <VisionCard lang="zh" data={content.zh} />
+            </div>
+          ) : (
+            /* Mobile: animated toggle */
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={lang}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.3 }}
+              >
+                <VisionCard
+                  lang={lang}
+                  data={content[lang]}
+                  signatureExtra={lang === "en" ? "Goofly 創辦團隊" : undefined}
+                />
+              </motion.div>
+            </AnimatePresence>
+          )}
         </div>
       </div>
     </section>
+  );
+};
+
+interface VisionCardProps {
+  lang: "en" | "zh";
+  data: (typeof content)["en"];
+  signatureExtra?: string;
+}
+
+const VisionCard = ({ data, signatureExtra }: VisionCardProps) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.97 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ delay: 0.1 }}
+      className="bg-card/40 border border-border/30 rounded-2xl p-8 md:p-12 backdrop-blur-sm"
+    >
+      {/* Main quote — oversized serif */}
+      <blockquote className="font-serif text-2xl sm:text-3xl lg:text-[2rem] font-bold text-foreground leading-snug mb-8 italic">
+        "{data.quote}"
+      </blockquote>
+
+      {/* Body */}
+      <p className="text-muted-foreground leading-relaxed font-light mb-6 text-sm sm:text-base">
+        {data.body}
+      </p>
+
+      {/* Closing */}
+      <p className="font-serif text-lg sm:text-xl font-bold text-gradient-accent italic mb-8">
+        {data.closing}
+      </p>
+
+      {/* Signature */}
+      <div className="flex items-center gap-3 pt-6 border-t border-border/30">
+        <div className="w-8 h-[2px] bg-accent rounded-full" />
+        <span className="text-foreground/70 text-sm font-medium tracking-wide">
+          {data.signature}
+          {signatureExtra && (
+            <span className="text-muted-foreground ml-2">/ {signatureExtra}</span>
+          )}
+        </span>
+      </div>
+    </motion.div>
   );
 };
 
