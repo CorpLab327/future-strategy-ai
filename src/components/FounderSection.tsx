@@ -123,9 +123,11 @@ const VisionCard = ({ data, signatureExtra }: VisionCardProps) => {
       </blockquote>
 
       {/* Body */}
-      <p className="text-muted-foreground leading-relaxed font-light mb-6 text-sm sm:text-base">
-        {data.body}
-      </p>
+      <div className="text-muted-foreground leading-relaxed font-light mb-6 text-sm sm:text-base space-y-4">
+        {data.body.split("\n\n").map((paragraph, i) => (
+          <p key={i}>{paragraph}</p>
+        ))}
+      </div>
 
       {/* Closing */}
       <p className="font-serif text-lg sm:text-xl font-bold text-gradient-accent italic mb-8">
