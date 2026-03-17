@@ -102,9 +102,9 @@ const NeuralNetworkBg = () => {
       // Draw nodes
       for (const node of nodes) {
         const gradient = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, node.radius * 5);
-        gradient.addColorStop(0, `rgba(96, 165, 250, ${node.opacity * 0.35})`);
-        gradient.addColorStop(0.5, `rgba(139, 92, 246, ${node.opacity * 0.1})`);
-        gradient.addColorStop(1, "rgba(96, 165, 250, 0)");
+        gradient.addColorStop(0, `rgba(59, 130, 246, ${node.opacity * 0.25})`);
+        gradient.addColorStop(0.5, `rgba(139, 92, 246, ${node.opacity * 0.08})`);
+        gradient.addColorStop(1, "rgba(59, 130, 246, 0)");
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius * 5, 0, Math.PI * 2);
         ctx.fillStyle = gradient;
