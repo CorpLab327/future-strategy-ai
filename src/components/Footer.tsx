@@ -6,7 +6,7 @@ const Footer = () => {
       <div className="container">
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           <div>
-            <Link to="/" className="font-display text-xl font-bold text-primary-foreground tracking-tight">
+            <Link to="/" className="font-display text-xl font-bold text-foreground tracking-tight">
               Corporate<span className="text-gradient-accent">Lab</span>
             </Link>
             <p className="text-primary-foreground/35 text-sm mt-3 leading-relaxed font-light">
