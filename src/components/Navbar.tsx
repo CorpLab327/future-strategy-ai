@@ -17,7 +17,7 @@ const Navbar = () => {
   const location = useLocation();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-md border-b border-navy-mid/30">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-md border-b border-border">
       <div className="container flex items-center justify-between h-16 md:h-[72px]">
         <Link to="/" className="font-display text-xl md:text-2xl font-bold text-primary-foreground tracking-tight">
           Corporate<span className="text-gradient-accent">Lab</span>
