@@ -252,12 +252,38 @@ function sanitizeArray(val: unknown, maxLen = 10, itemMaxLen = 100): string[] {
   return val.slice(0, maxLen).map(v => sanitizeField(v, itemMaxLen)).filter(Boolean);
 }
 
+// ── IP-based rate limiting (in-memory, per isolate) ──
+const ipRateLimit = new Map<string, { count: number; resetAt: number }>();
+const IP_MAX_REQUESTS = 5;
+const IP_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+
+function checkIpRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = ipRateLimit.get(ip);
+  if (!entry || now > entry.resetAt) {
+    ipRateLimit.set(ip, { count: 1, resetAt: now + IP_WINDOW_MS });
+    return true;
+  }
+  entry.count++;
+  return entry.count <= IP_MAX_REQUESTS;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
+    // ── IP rate limit check (before any processing) ──
+    const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || 
+                     req.headers.get("x-real-ip") || 
+                     "unknown";
+    if (!checkIpRateLimit(clientIp)) {
+      return new Response(JSON.stringify({ error: "Too many requests. Please try again later." }), {
+        status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const body = await req.json();
 
     // ── Sanitize all inputs ──
