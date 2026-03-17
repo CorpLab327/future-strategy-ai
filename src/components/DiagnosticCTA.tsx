@@ -30,7 +30,7 @@ const DiagnosticCTA = () => {
             <div className="w-12 h-12 rounded-xl bg-ice/8 flex items-center justify-center mb-6">
               <Brain size={22} className="text-ice" />
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-primary-foreground mb-4 leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-4 leading-tight">
               Get Your Free AI Business{" "}
               <span className="text-gradient-accent">Diagnostic</span>
             </h2>
