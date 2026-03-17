@@ -55,10 +55,10 @@ const Footer = () => {
             </ul>
           </div>
         </div>
-        <div className="pt-8 border-t border-primary-foreground/8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="text-center sm:text-left">
-            <p className="text-primary-foreground/25 text-xs tracking-wide">© 2026 Suenos Group Ltd. All rights reserved.</p>
-            <p className="text-primary-foreground/15 text-[10px] mt-1 tracking-wide">CorporateLab is an AI Capital Intelligence Platform by Suenos Group</p>
+            <p className="text-muted-foreground/70 text-xs tracking-wide">© 2026 Suenos Group Ltd. All rights reserved.</p>
+            <p className="text-muted-foreground/50 text-[10px] mt-1 tracking-wide">CorporateLab is an AI Capital Intelligence Platform by Suenos Group</p>
           </div>
           <div className="flex gap-6">
             {["Privacy Policy", "Terms of Service"].map((l) => (
