@@ -90,7 +90,7 @@ const HeroSection = () => {
 
       {/* Suenos Group subtle branding */}
       <div className="absolute bottom-6 right-8 z-10 hidden lg:block">
-        <p className="text-primary-foreground/10 text-[10px] tracking-wider">A Suenos Group Company</p>
+        <p className="text-muted-foreground/50 text-[10px] tracking-wider">A Suenos Group Company</p>
       </div>
     </section>
   );

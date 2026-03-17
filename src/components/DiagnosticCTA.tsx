@@ -45,7 +45,7 @@ const DiagnosticCTA = () => {
               Run Your Free AI Diagnostic
               <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
             </Link>
-            <p className="text-primary-foreground/20 text-xs mt-4 tracking-wide">Takes 2 minutes · No credit card required · Instant AI report</p>
+            <p className="text-muted-foreground/60 text-xs mt-4 tracking-wide">Takes 2 minutes · No credit card required · Instant AI report</p>
           </motion.div>
 
           {/* Right: Interactive preview */}

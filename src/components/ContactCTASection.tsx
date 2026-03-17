@@ -35,7 +35,7 @@ const ContactCTASection = () => {
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 border border-primary-foreground/15 text-primary-foreground/70 px-8 py-3.5 rounded-md font-medium text-sm hover:border-ice/30 hover:text-ice transition-all"
+              className="inline-flex items-center gap-2 border border-border text-muted-foreground px-8 py-3.5 rounded-md font-medium text-sm hover:border-ice/30 hover:text-ice transition-all"
             >
               Book Strategy Call
             </Link>
