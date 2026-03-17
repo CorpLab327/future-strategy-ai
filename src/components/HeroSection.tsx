@@ -21,7 +21,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-ice/8 border border-ice/15 rounded-full px-4 py-1.5 mb-8 backdrop-blur-sm"
+            className="inline-flex items-center gap-2 bg-accent/8 border border-accent/15 rounded-full px-4 py-1.5 mb-8 backdrop-blur-sm"
           >
             <Brain size={13} className="text-ice" />
             <span className="text-ice text-[11px] font-semibold tracking-widest uppercase">CorporateLab Platform</span>
