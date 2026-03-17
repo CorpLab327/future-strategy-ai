@@ -18,7 +18,7 @@ const ContactCTASection = () => {
           viewport={{ once: true }}
           className="text-center max-w-2xl mx-auto"
         >
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-primary-foreground mb-4 leading-tight">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-4 leading-tight">
             Get Your Capital Readiness Score
           </h2>
           <p className="text-primary-foreground/45 leading-relaxed mb-10 font-light">
