@@ -72,9 +72,9 @@ const HeroSection = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.7 }}
-            className="flex flex-wrap gap-6 mt-20 pt-8 border-t border-primary-foreground/8"
+            className="flex flex-wrap gap-6 mt-20 pt-8 border-t border-border"
           >
-            <p className="text-primary-foreground/30 text-sm font-light">
+            <p className="text-muted-foreground text-sm font-light">
               Trusted by founders and growth-stage companies worldwide
             </p>
             <div className="flex flex-wrap gap-4">
