@@ -62,7 +62,7 @@ const Footer = () => {
           </div>
           <div className="flex gap-6">
             {["Privacy Policy", "Terms of Service"].map((l) => (
-              <a key={l} href="#" className="text-primary-foreground/25 text-xs hover:text-ice transition-colors">{l}</a>
+              <a key={l} href="#" className="text-muted-foreground/70 text-xs hover:text-ice transition-colors">{l}</a>
             ))}
           </div>
         </div>

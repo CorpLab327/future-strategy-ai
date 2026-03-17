@@ -60,7 +60,7 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-primary border-t border-navy-mid/30 overflow-hidden"
+            className="lg:hidden bg-primary border-t border-border overflow-hidden"
           >
             <div className="container py-4 flex flex-col gap-2">
               {navLinks.map((link) => (
