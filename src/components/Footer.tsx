@@ -47,11 +47,11 @@ const Footer = () => {
             </ul>
           </div>
           <div>
-            <h4 className="font-display text-[13px] font-semibold text-primary-foreground mb-4 tracking-wide">Contact</h4>
+            <h4 className="font-display text-[13px] font-semibold text-foreground mb-4 tracking-wide">Contact</h4>
             <ul className="space-y-2.5">
-              <li><a href="mailto:info@corporatelab.io" className="text-primary-foreground/35 text-sm hover:text-ice transition-colors font-light">info@corporatelab.io</a></li>
-              <li><a href="tel:+85298738988" className="text-primary-foreground/35 text-sm hover:text-ice transition-colors font-light">+852 9873 8988</a></li>
-              <li><span className="text-primary-foreground/35 text-sm font-light">Global coverage</span></li>
+              <li><a href="mailto:info@corporatelab.io" className="text-muted-foreground text-sm hover:text-ice transition-colors font-light">info@corporatelab.io</a></li>
+              <li><a href="tel:+85298738988" className="text-muted-foreground text-sm hover:text-ice transition-colors font-light">+852 9873 8988</a></li>
+              <li><span className="text-muted-foreground text-sm font-light">Global coverage</span></li>
             </ul>
           </div>
         </div>
