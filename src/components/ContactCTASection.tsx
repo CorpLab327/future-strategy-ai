@@ -21,7 +21,7 @@ const ContactCTASection = () => {
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-4 leading-tight">
             Get Your Capital Readiness Score
           </h2>
-          <p className="text-primary-foreground/45 leading-relaxed mb-10 font-light">
+          <p className="text-muted-foreground leading-relaxed mb-10 font-light">
             Run the free AI diagnostic to understand your business positioning, capital readiness, and strategic opportunities — in under 2 minutes.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
