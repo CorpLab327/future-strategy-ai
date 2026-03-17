@@ -79,7 +79,7 @@ const HeroSection = () => {
             </p>
             <div className="flex flex-wrap gap-4">
               {["Artificial Intelligence", "Web3 / Blockchain", "SaaS", "Fintech", "Travel Tech"].map((industry) => (
-                <span key={industry} className="text-[10px] text-primary-foreground/40 uppercase tracking-widest font-medium bg-primary-foreground/5 backdrop-blur-sm px-3 py-1 rounded-full border border-primary-foreground/5">
+                <span key={industry} className="text-[10px] text-muted-foreground uppercase tracking-widest font-medium bg-muted backdrop-blur-sm px-3 py-1 rounded-full border border-border">
                   {industry}
                 </span>
               ))}
