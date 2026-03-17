@@ -9,11 +9,11 @@ const Footer = () => {
             <Link to="/" className="font-display text-xl font-bold text-foreground tracking-tight">
               Corporate<span className="text-gradient-accent">Lab</span>
             </Link>
-            <p className="text-primary-foreground/35 text-sm mt-3 leading-relaxed font-light">
+            <p className="text-muted-foreground text-sm mt-3 leading-relaxed font-light">
               AI-powered capital intelligence platform for founders and SMEs worldwide.
             </p>
-            <p className="text-primary-foreground/20 text-[11px] mt-4 leading-relaxed">
-              A product of <span className="text-primary-foreground/30 font-medium">Suenos Group Ltd</span>
+            <p className="text-muted-foreground/60 text-[11px] mt-4 leading-relaxed">
+              A product of <span className="text-muted-foreground font-medium">Suenos Group Ltd</span>
             </p>
           </div>
           <div>
