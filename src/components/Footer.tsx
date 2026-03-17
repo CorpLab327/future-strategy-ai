@@ -33,7 +33,7 @@ const Footer = () => {
             </ul>
           </div>
           <div>
-            <h4 className="font-display text-[13px] font-semibold text-primary-foreground mb-4 tracking-wide">Resources</h4>
+            <h4 className="font-display text-[13px] font-semibold text-foreground mb-4 tracking-wide">Resources</h4>
             <ul className="space-y-2.5">
               {[
                 { label: "Insights", href: "/insights" },
