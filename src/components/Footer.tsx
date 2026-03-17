@@ -17,7 +17,7 @@ const Footer = () => {
             </p>
           </div>
           <div>
-            <h4 className="font-display text-[13px] font-semibold text-primary-foreground mb-4 tracking-wide">Platform</h4>
+            <h4 className="font-display text-[13px] font-semibold text-foreground mb-4 tracking-wide">Platform</h4>
             <ul className="space-y-2.5">
               {[
                 { label: "AI Innovation", href: "/ai-intelligence" },
