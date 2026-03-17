@@ -62,7 +62,7 @@ const HeroSection = () => {
             </Link>
             <a
               href="#services"
-              className="inline-flex items-center gap-2 border border-primary-foreground/15 text-primary-foreground/70 px-7 py-3 rounded-md font-medium text-sm hover:border-ice/30 hover:text-ice backdrop-blur-sm transition-all"
+              className="inline-flex items-center gap-2 border border-border text-muted-foreground px-7 py-3 rounded-md font-medium text-sm hover:border-ice/30 hover:text-ice backdrop-blur-sm transition-all"
             >
               Explore the Platform
             </a>
