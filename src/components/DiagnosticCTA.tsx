@@ -34,7 +34,7 @@ const DiagnosticCTA = () => {
               Get Your Free AI Business{" "}
               <span className="text-gradient-accent">Diagnostic</span>
             </h2>
-            <p className="text-primary-foreground/45 leading-relaxed mb-8 font-light">
+            <p className="text-muted-foreground leading-relaxed mb-8 font-light">
               Answer questions about your industry, revenue, growth stage, capital needs, and biggest challenges. Our AI engine generates a personalized diagnostic report with strategic insights.
             </p>
             <Link
