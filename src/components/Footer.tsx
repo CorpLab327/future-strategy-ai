@@ -41,7 +41,7 @@ const Footer = () => {
                 { label: "Contact", href: "/contact" },
               ].map((l) => (
                 <li key={l.label}>
-                  <Link to={l.href} className="text-primary-foreground/35 text-sm hover:text-ice transition-colors font-light">{l.label}</Link>
+                  <Link to={l.href} className="text-muted-foreground text-sm hover:text-ice transition-colors font-light">{l.label}</Link>
                 </li>
               ))}
             </ul>
