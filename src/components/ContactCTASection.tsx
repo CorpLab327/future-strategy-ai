@@ -18,10 +18,10 @@ const ContactCTASection = () => {
           viewport={{ once: true }}
           className="text-center max-w-2xl mx-auto"
         >
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-primary-foreground mb-4 leading-tight">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-4 leading-tight">
             Get Your Capital Readiness Score
           </h2>
-          <p className="text-primary-foreground/45 leading-relaxed mb-10 font-light">
+          <p className="text-muted-foreground leading-relaxed mb-10 font-light">
             Run the free AI diagnostic to understand your business positioning, capital readiness, and strategic opportunities — in under 2 minutes.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
@@ -35,7 +35,7 @@ const ContactCTASection = () => {
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 border border-primary-foreground/15 text-primary-foreground/70 px-8 py-3.5 rounded-md font-medium text-sm hover:border-ice/30 hover:text-ice transition-all"
+              className="inline-flex items-center gap-2 border border-border text-muted-foreground px-8 py-3.5 rounded-md font-medium text-sm hover:border-ice/30 hover:text-ice transition-all"
             >
               Book Strategy Call
             </Link>

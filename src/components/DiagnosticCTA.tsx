@@ -30,11 +30,11 @@ const DiagnosticCTA = () => {
             <div className="w-12 h-12 rounded-xl bg-ice/8 flex items-center justify-center mb-6">
               <Brain size={22} className="text-ice" />
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-primary-foreground mb-4 leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-4 leading-tight">
               Get Your Free AI Business{" "}
               <span className="text-gradient-accent">Diagnostic</span>
             </h2>
-            <p className="text-primary-foreground/45 leading-relaxed mb-8 font-light">
+            <p className="text-muted-foreground leading-relaxed mb-8 font-light">
               Answer questions about your industry, revenue, growth stage, capital needs, and biggest challenges. Our AI engine generates a personalized diagnostic report with strategic insights.
             </p>
             <Link
@@ -45,7 +45,7 @@ const DiagnosticCTA = () => {
               Run Your Free AI Diagnostic
               <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
             </Link>
-            <p className="text-primary-foreground/20 text-xs mt-4 tracking-wide">Takes 2 minutes · No credit card required · Instant AI report</p>
+            <p className="text-muted-foreground/60 text-xs mt-4 tracking-wide">Takes 2 minutes · No credit card required · Instant AI report</p>
           </motion.div>
 
           {/* Right: Interactive preview */}

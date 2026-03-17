@@ -92,7 +92,7 @@ const NeuralNetworkBg = () => {
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = `rgba(96, 165, 250, ${alpha})`;
+            ctx.strokeStyle = `rgba(59, 130, 246, ${alpha})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -102,9 +102,9 @@ const NeuralNetworkBg = () => {
       // Draw nodes
       for (const node of nodes) {
         const gradient = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, node.radius * 5);
-        gradient.addColorStop(0, `rgba(96, 165, 250, ${node.opacity * 0.35})`);
-        gradient.addColorStop(0.5, `rgba(139, 92, 246, ${node.opacity * 0.1})`);
-        gradient.addColorStop(1, "rgba(96, 165, 250, 0)");
+        gradient.addColorStop(0, `rgba(59, 130, 246, ${node.opacity * 0.25})`);
+        gradient.addColorStop(0.5, `rgba(139, 92, 246, ${node.opacity * 0.08})`);
+        gradient.addColorStop(1, "rgba(59, 130, 246, 0)");
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius * 5, 0, Math.PI * 2);
         ctx.fillStyle = gradient;
@@ -112,7 +112,7 @@ const NeuralNetworkBg = () => {
 
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(96, 165, 250, ${node.opacity})`;
+        ctx.fillStyle = `rgba(59, 130, 246, ${node.opacity * 0.6})`;
         ctx.fill();
 
         node.x += node.vx;
@@ -131,7 +131,7 @@ const NeuralNetworkBg = () => {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(34, 211, 238, ${p.opacity})`;
+        ctx.fillStyle = `rgba(34, 211, 238, ${p.opacity * 0.7})`;
         ctx.fill();
 
         p.x += p.vx;
@@ -159,7 +159,7 @@ const NeuralNetworkBg = () => {
     <canvas
       ref={canvasRef}
       className="absolute inset-0 pointer-events-none"
-      style={{ opacity: 0.7 }}
+      style={{ opacity: 0.4 }}
     />
   );
 };

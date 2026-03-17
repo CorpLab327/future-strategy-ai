@@ -59,7 +59,7 @@ const CaseStudiesSection = () => {
                 <span className="inline-block bg-ice/15 text-ice text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider mb-3">
                   {c.tag}
                 </span>
-                <h3 className="font-display text-base font-semibold text-primary-foreground">{c.title}</h3>
+                <h3 className="font-display text-base font-semibold text-foreground">{c.title}</h3>
               </div>
               <div className="p-6">
                 <p className="text-muted-foreground text-sm leading-relaxed mb-4 font-light">{c.description}</p>
