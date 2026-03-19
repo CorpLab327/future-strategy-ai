@@ -38,8 +38,8 @@ const GlobalReachSection = () => {
           viewport={{ once: true }}
           className="relative h-64 md:h-80 mb-16 rounded-2xl bg-card border border-border/50 overflow-hidden"
         >
-          <div className="absolute inset-0 opacity-10" style={{
-            backgroundImage: "linear-gradient(hsl(24 95% 53% / 0.3) 1px, transparent 1px), linear-gradient(90deg, hsl(24 95% 53% / 0.3) 1px, transparent 1px)",
+          <div className="absolute inset-0 opacity-[0.06]" style={{
+            backgroundImage: "linear-gradient(hsl(215 16% 47% / 0.2) 1px, transparent 1px), linear-gradient(90deg, hsl(215 16% 47% / 0.2) 1px, transparent 1px)",
             backgroundSize: "60px 60px",
           }} />
 
