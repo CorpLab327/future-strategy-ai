@@ -69,8 +69,8 @@ const ConnectFormSection = () => {
 
   return (
     <section className="py-28 bg-hero relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.03]" style={{
-        backgroundImage: "radial-gradient(hsl(24 95% 53%) 1px, transparent 1px)",
+      <div className="absolute inset-0 opacity-[0.02]" style={{
+        backgroundImage: "radial-gradient(hsl(16 100% 56%) 1px, transparent 1px)",
         backgroundSize: "40px 40px",
       }} />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-glow opacity-30" />
