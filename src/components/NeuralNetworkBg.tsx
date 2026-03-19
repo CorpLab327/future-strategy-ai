@@ -92,7 +92,7 @@ const NeuralNetworkBg = () => {
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = `rgba(59, 130, 246, ${alpha})`;
+            ctx.strokeStyle = `rgba(255, 95, 31, ${alpha})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
