@@ -62,16 +62,17 @@ export default {
           light: "hsl(var(--ice-light))",
           muted: "hsl(var(--ice-muted))",
         },
+        orange: {
+          DEFAULT: "hsl(var(--orange))",
+          light: "hsl(var(--orange-light))",
+          muted: "hsl(var(--orange-muted))",
+        },
         cyan: {
           DEFAULT: "hsl(var(--cyan))",
           light: "hsl(var(--cyan-light))",
         },
         slate: {
           custom: "hsl(var(--slate))",
-        },
-        purple: {
-          DEFAULT: "hsl(var(--purple))",
-          light: "hsl(var(--purple-light))",
         },
         purple: {
           DEFAULT: "hsl(var(--purple))",

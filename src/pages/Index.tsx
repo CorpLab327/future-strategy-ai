@@ -1,28 +1,26 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ServicesSection from "@/components/ServicesSection";
-import AIToolSection from "@/components/AIToolSection";
-import StartupIntelligenceSection from "@/components/StartupIntelligenceSection";
+import PerformanceEnginesSection from "@/components/PerformanceEnginesSection";
 import EcosystemSection from "@/components/EcosystemSection";
 import ThoughtLeadershipSection from "@/components/ThoughtLeadershipSection";
-import VenturesSection from "@/components/VenturesSection";
 import FounderSection from "@/components/FounderSection";
 import GlobalReachSection from "@/components/GlobalReachSection";
-import ContactCTASection from "@/components/ContactCTASection";
+import ConnectFormSection from "@/components/ConnectFormSection";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "CorporateLab",
-  description: "AI-powered platform connecting technology, capital, and infrastructure for founders and enterprises globally",
-  url: "https://corporatelab.ai",
+  name: "Suenos Group",
+  description: "AI, infrastructure & capital markets platform — building the next generation of real-world enterprise across Hong Kong, London, and Dubai.",
+  url: "https://corporatelab.io",
   sameAs: [],
   service: [
-    { "@type": "Service", name: "AI Innovation" },
-    { "@type": "Service", name: "Capital Intelligence" },
-    { "@type": "Service", name: "Infrastructure Development" },
+    { "@type": "Service", name: "AI & Infrastructure" },
+    { "@type": "Service", name: "Building & Construction" },
+    { "@type": "Service", name: "Capital Markets" },
   ],
 };
 
@@ -30,22 +28,20 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <SEOHead
-        title="CorporateLab | AI Platform for Technology, Capital & Infrastructure"
-        description="CorporateLab connects AI innovation, capital intelligence, and infrastructure development into a unified platform for founders and enterprises worldwide."
+        title="Suenos Group | AI, Infrastructure & Capital Markets"
+        description="Suenos Group connects AI infrastructure, building & construction, and capital markets into a unified platform for enterprise and investors worldwide."
         path="/"
         jsonLd={jsonLd}
       />
       <Navbar />
       <HeroSection />
       <ServicesSection />
-      <AIToolSection />
-      <StartupIntelligenceSection />
+      <PerformanceEnginesSection />
+      <FounderSection />
       <EcosystemSection />
       <ThoughtLeadershipSection />
-      <VenturesSection />
-      <FounderSection />
       <GlobalReachSection />
-      <ContactCTASection />
+      <ConnectFormSection />
       <Footer />
     </div>
   );
