@@ -3,11 +3,14 @@ import HeroSection from "@/components/HeroSection";
 import ServicesSection from "@/components/ServicesSection";
 import PerformanceEnginesSection from "@/components/PerformanceEnginesSection";
 import { CalculatorDataProvider } from "@/components/PerformanceEnginesSection";
+import LiveSolarWidget from "@/components/LiveSolarWidget";
+import NasdaqRoadmap from "@/components/NasdaqRoadmap";
 import EcosystemSection from "@/components/EcosystemSection";
 import ThoughtLeadershipSection from "@/components/ThoughtLeadershipSection";
 import FounderSection from "@/components/FounderSection";
 import GlobalReachSection from "@/components/GlobalReachSection";
 import ConnectFormSection from "@/components/ConnectFormSection";
+import TheVault from "@/components/TheVault";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 
@@ -39,11 +42,14 @@ const Index = () => {
         <HeroSection />
         <ServicesSection />
         <PerformanceEnginesSection />
+        <LiveSolarWidget />
+        <NasdaqRoadmap />
         <FounderSection />
         <EcosystemSection />
         <ThoughtLeadershipSection />
         <GlobalReachSection />
         <ConnectFormSection />
+        <TheVault />
         <Footer />
       </div>
     </CalculatorDataProvider>
