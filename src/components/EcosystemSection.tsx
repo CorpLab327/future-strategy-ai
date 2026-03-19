@@ -1,17 +1,17 @@
 import { motion } from "framer-motion";
-import { Users, Cpu, DollarSign, Building2, Handshake } from "lucide-react";
+import { Brain, Building2, BarChart3, Sun, Handshake } from "lucide-react";
 
 const nodes = [
-  { icon: Users, label: "Founders & Innovators", delay: 0 },
-  { icon: Cpu, label: "CorporateLab Platform", delay: 0.2, highlight: true },
-  { icon: DollarSign, label: "Capital Intelligence", delay: 0.4 },
-  { icon: Building2, label: "Infrastructure", delay: 0.5 },
-  { icon: Handshake, label: "Investors & Partners", delay: 0.7 },
+  { icon: Brain, label: "AI & Infrastructure", delay: 0 },
+  { icon: Sun, label: "Solar Energy", delay: 0.15 },
+  { icon: Building2, label: "Building & Construction", delay: 0.3, highlight: true },
+  { icon: BarChart3, label: "Capital Markets", delay: 0.45 },
+  { icon: Handshake, label: "Investors & Partners", delay: 0.6 },
 ];
 
 const EcosystemSection = () => {
   return (
-    <section className="py-28 bg-gradient-subtle">
+    <section className="py-28 bg-background">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -19,12 +19,12 @@ const EcosystemSection = () => {
           viewport={{ once: true }}
           className="text-center max-w-2xl mx-auto mb-20"
         >
-          <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">Ecosystem</span>
+          <span className="text-accent text-[11px] font-semibold tracking-widest uppercase">Ecosystem</span>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-2 mb-4 leading-tight">
-            The CorporateLab Ecosystem
+            The Suenos Ecosystem
           </h2>
           <p className="text-muted-foreground leading-relaxed font-light">
-            Connecting innovators, capital providers, and infrastructure projects into one integrated platform.
+            Connecting AI, energy, construction, and capital into one integrated ecosystem.
           </p>
         </motion.div>
 
@@ -38,11 +38,11 @@ const EcosystemSection = () => {
                 transition={{ delay: node.delay, type: "spring", stiffness: 200 }}
                 className={`flex flex-col items-center gap-3 px-6 py-5 rounded-xl border ${
                   node.highlight
-                    ? "bg-gradient-accent border-ice/30 shadow-accent"
+                    ? "bg-gradient-accent border-accent/30 shadow-accent"
                     : "bg-card border-border/50"
                 }`}
               >
-                <node.icon size={24} className={node.highlight ? "text-accent-foreground" : "text-ice"} />
+                <node.icon size={24} className={node.highlight ? "text-accent-foreground" : "text-accent"} />
                 <span className={`text-xs font-semibold text-center leading-tight ${node.highlight ? "text-accent-foreground" : "text-foreground"}`}>
                   {node.label}
                 </span>
@@ -53,7 +53,7 @@ const EcosystemSection = () => {
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: node.delay + 0.15 }}
-                  className="text-ice/40 text-lg font-light hidden md:block"
+                  className="text-accent/40 text-lg font-light hidden md:block"
                 >
                   →
                 </motion.div>

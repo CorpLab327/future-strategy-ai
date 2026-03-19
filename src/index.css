@@ -24,7 +24,7 @@
     --muted: 210 16% 93%;
     --muted-foreground: 215 16% 47%;
 
-    --accent: 217 91% 60%;
+    --accent: 24 95% 53%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -32,7 +32,7 @@
 
     --border: 214 20% 88%;
     --input: 214 20% 88%;
-    --ring: 217 91% 60%;
+    --ring: 24 95% 53%;
 
     --radius: 0.5rem;
 
@@ -40,13 +40,16 @@
     --navy: 222 47% 11%;
     --navy-mid: 220 26% 20%;
     --navy-light: 217 19% 35%;
-    --ice: 217 91% 50%;
-    --ice-light: 210 100% 60%;
-    --ice-muted: 210 50% 55%;
+    --orange: 24 95% 53%;
+    --orange-light: 24 95% 60%;
+    --orange-muted: 24 60% 55%;
+    --ice: 24 95% 53%;
+    --ice-light: 24 95% 60%;
+    --ice-muted: 24 60% 55%;
     --purple: 258 77% 52%;
     --purple-light: 258 77% 58%;
-    --cyan: 187 85% 40%;
-    --cyan-light: 187 85% 50%;
+    --cyan: 24 70% 45%;
+    --cyan-light: 24 70% 55%;
     --slate: 215 16% 47%;
     --surface: 210 20% 98%;
     --surface-elevated: 0 0% 100%;
@@ -57,14 +60,14 @@
     --diag-border: 214 20% 88%;
     --diag-text: 222 47% 11%;
 
-    --gradient-hero: linear-gradient(160deg, hsl(210 20% 97%) 0%, hsl(217 30% 95%) 40%, hsl(210 20% 98%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(217 91% 50%) 0%, hsl(258 77% 52%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(210 20% 98%) 0%, hsl(217 20% 95%) 100%);
-    --gradient-glow: radial-gradient(ellipse at 50% 0%, hsl(217 91% 60% / 0.08) 0%, transparent 60%);
+    --gradient-hero: linear-gradient(160deg, hsl(0 0% 100%) 0%, hsl(30 30% 97%) 40%, hsl(0 0% 100%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(24 95% 53%) 0%, hsl(16 90% 48%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(210 20% 98%) 0%, hsl(30 15% 96%) 100%);
+    --gradient-glow: radial-gradient(ellipse at 50% 0%, hsl(24 95% 53% / 0.08) 0%, transparent 60%);
 
     --shadow-card: 0 1px 3px 0 hsl(222 47% 11% / 0.06), 0 4px 16px -2px hsl(222 47% 11% / 0.04);
     --shadow-elevated: 0 4px 12px -2px hsl(222 47% 11% / 0.08), 0 16px 40px -4px hsl(222 47% 11% / 0.06);
-    --shadow-accent: 0 4px 20px -4px hsl(217 91% 60% / 0.25);
+    --shadow-accent: 0 4px 20px -4px hsl(24 95% 53% / 0.25);
 
     --font-display: 'Space Grotesk', system-ui, sans-serif;
     --font-body: 'Inter', system-ui, sans-serif;
@@ -72,12 +75,12 @@
 
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 217 91% 50%;
+    --sidebar-primary: 24 95% 53%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 210 20% 96%;
     --sidebar-accent-foreground: 222 47% 11%;
     --sidebar-border: 214 20% 88%;
-    --sidebar-ring: 217 91% 50%;
+    --sidebar-ring: 24 95% 53%;
   }
 }
 
@@ -137,10 +140,10 @@
     border: 1px solid rgba(0, 0, 0, 0.08);
   }
   .glow-accent {
-    box-shadow: 0 0 20px -4px hsl(217 91% 60% / 0.2), 0 0 60px -8px hsl(217 91% 60% / 0.1);
+    box-shadow: 0 0 20px -4px hsl(24 95% 53% / 0.2), 0 0 60px -8px hsl(24 95% 53% / 0.1);
   }
   .glow-selected {
-    box-shadow: 0 0 12px hsl(217 91% 60% / 0.5), 0 0 30px hsl(258 77% 52% / 0.2);
+    box-shadow: 0 0 12px hsl(24 95% 53% / 0.5), 0 0 30px hsl(16 90% 48% / 0.2);
   }
   .hover-lift {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -169,7 +172,7 @@
     opacity: 0.5;
   }
   .btn-glow:hover {
-    box-shadow: 0 0 24px -4px hsl(217 91% 60% / 0.3), 0 0 48px -8px hsl(258 77% 52% / 0.15);
+    box-shadow: 0 0 24px -4px hsl(24 95% 53% / 0.3), 0 0 48px -8px hsl(16 90% 48% / 0.15);
     transform: translateY(-1px);
   }
 }
