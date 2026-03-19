@@ -60,14 +60,14 @@
     --diag-border: 214 20% 88%;
     --diag-text: 222 47% 11%;
 
-    --gradient-hero: linear-gradient(160deg, hsl(0 0% 100%) 0%, hsl(30 30% 97%) 40%, hsl(0 0% 100%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(24 95% 53%) 0%, hsl(16 90% 48%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(210 20% 98%) 0%, hsl(30 15% 96%) 100%);
-    --gradient-glow: radial-gradient(ellipse at 50% 0%, hsl(24 95% 53% / 0.08) 0%, transparent 60%);
+    --gradient-hero: linear-gradient(160deg, hsl(0 0% 100%) 0%, hsl(0 0% 99%) 40%, hsl(0 0% 100%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(16 100% 56%) 0%, hsl(10 95% 50%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 99%) 0%, hsl(210 10% 97%) 100%);
+    --gradient-glow: radial-gradient(ellipse at 50% 0%, hsl(16 100% 56% / 0.05) 0%, transparent 60%);
 
     --shadow-card: 0 1px 3px 0 hsl(222 47% 11% / 0.06), 0 4px 16px -2px hsl(222 47% 11% / 0.04);
     --shadow-elevated: 0 4px 12px -2px hsl(222 47% 11% / 0.08), 0 16px 40px -4px hsl(222 47% 11% / 0.06);
-    --shadow-accent: 0 4px 20px -4px hsl(24 95% 53% / 0.25);
+    --shadow-accent: 0 4px 20px -4px hsl(16 100% 56% / 0.25);
 
     --font-display: 'Space Grotesk', system-ui, sans-serif;
     --font-body: 'Inter', system-ui, sans-serif;
