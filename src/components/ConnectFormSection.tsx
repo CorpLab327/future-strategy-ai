@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { useCalculatorData } from "@/components/PerformanceEnginesSection";
 
 const pillarOptions = [
   "AI & Infrastructure",
@@ -21,6 +22,7 @@ const ConnectFormSection = () => {
     pillar_interest: "",
     message: "",
   });
+  const { calculatorData } = useCalculatorData();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -31,18 +33,19 @@ const ConnectFormSection = () => {
     setIsSubmitting(true);
 
     try {
-      // Save to enquiries table
+      // Save to enquiries table with calculator data
       const { error } = await supabase.from("enquiries").insert({
         name: form.name,
         email: form.email,
         phone: form.phone || null,
         pillar_interest: form.pillar_interest || null,
         message: form.message || null,
+        calculator_data: calculatorData as any,
       });
 
       if (error) throw error;
 
-      // Send email notification
+      // Send dual emails (client confirmation + admin notification)
       try {
         await supabase.functions.invoke("send-enquiry-email", {
           body: {
@@ -51,11 +54,11 @@ const ConnectFormSection = () => {
             phone: form.phone,
             pillar_interest: form.pillar_interest,
             message: form.message,
+            calculator_data: calculatorData,
           },
         });
       } catch (emailErr) {
         console.error("Email notification failed:", emailErr);
-        // Don't block form submission if email fails
       }
 
       setSubmitted(true);
@@ -116,7 +119,9 @@ const ConnectFormSection = () => {
                   <CheckCircle size={24} className="text-accent" />
                 </div>
                 <h3 className="font-display text-xl font-bold text-card-foreground mb-2">Thank You</h3>
-                <p className="text-muted-foreground text-sm font-light">Our team will reach out within 24 hours.</p>
+                <p className="text-muted-foreground text-sm font-light">
+                  A confirmation email has been sent to your inbox. Our team will reach out within 24 hours.
+                </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="bg-card rounded-xl p-8 shadow-elevated space-y-5">
@@ -155,6 +160,13 @@ const ConnectFormSection = () => {
                     </select>
                   </div>
                 </div>
+
+                {calculatorData && (
+                  <div className="bg-accent/5 border border-accent/15 rounded-md px-4 py-3">
+                    <p className="text-[10px] text-accent font-semibold uppercase tracking-widest mb-1">Calculator Data Attached</p>
+                    <p className="text-xs text-muted-foreground font-light">{calculatorData.tool} results will be included with your enquiry.</p>
+                  </div>
+                )}
 
                 <div>
                   <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Message</label>

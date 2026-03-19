@@ -1,7 +1,35 @@
-import { useState } from "react";
+import { useState, useEffect, createContext, useContext } from "react";
 import { motion } from "framer-motion";
 import { FlaskConical, TrendingUp, Building2, BarChart3 } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+
+// ── Shared calculator data context ──
+export type CalculatorData = {
+  tool: string;
+  inputs: Record<string, string | number>;
+  results: Record<string, string | number>;
+} | null;
+
+type CalcContextType = {
+  calculatorData: CalculatorData;
+  setCalculatorData: (d: CalculatorData) => void;
+};
+
+const CalculatorDataContext = createContext<CalcContextType>({
+  calculatorData: null,
+  setCalculatorData: () => {},
+});
+
+export const CalculatorDataProvider = ({ children }: { children: React.ReactNode }) => {
+  const [calculatorData, setCalculatorData] = useState<CalculatorData>(null);
+  return (
+    <CalculatorDataContext.Provider value={{ calculatorData, setCalculatorData }}>
+      {children}
+    </CalculatorDataContext.Provider>
+  );
+};
+
+export const useCalculatorData = () => useContext(CalculatorDataContext);
 
 // ── Valuation Estimator ──
 const sectors: Record<string, number> = {
@@ -26,6 +54,7 @@ const ValuationEstimator = () => {
   const [revenue, setRevenue] = useState("");
   const [sector, setSector] = useState("");
   const [growth, setGrowth] = useState("");
+  const { setCalculatorData } = useCalculatorData();
 
   const revenueNum = parseFloat(revenue) || 0;
   const baseMultiple = sectors[sector] || 0;
@@ -34,6 +63,20 @@ const ValuationEstimator = () => {
   const showResult = revenueNum > 0 && sector && growth;
 
   const gaugePercent = Math.min((valuation / (revenueNum * 30)) * 100, 100);
+
+  useEffect(() => {
+    if (showResult) {
+      setCalculatorData({
+        tool: "Company Valuation Estimator",
+        inputs: { revenue: revenueNum, sector, growth },
+        results: {
+          estimatedValuation: valuation,
+          baseMultiple,
+          growthMultiplier: growthMult,
+        },
+      });
+    }
+  }, [revenue, sector, growth]);
 
   return (
     <div className="space-y-6">
@@ -88,7 +131,6 @@ const ValuationEstimator = () => {
               ${valuation >= 1_000_000 ? `${(valuation / 1_000_000).toFixed(1)}M` : `${(valuation / 1_000).toFixed(0)}K`}
             </span>
           </div>
-          {/* Gauge bar */}
           <div className="w-full h-3 bg-muted rounded-full overflow-hidden mb-2">
             <motion.div
               initial={{ width: 0 }}
@@ -111,11 +153,12 @@ const ValuationEstimator = () => {
 };
 
 // ── ROI Real Estate Calculator ──
-const SOLAR_EFFICIENCY_BONUS = 15; // Fixed 15% bonus on net return
+const SOLAR_EFFICIENCY_BONUS = 15;
 
 const RealEstateROI = () => {
   const [price, setPrice] = useState("");
   const [rentalYield, setRentalYield] = useState("3.5");
+  const { setCalculatorData } = useCalculatorData();
 
   const priceNum = parseFloat(price) || 0;
   const yieldNum = parseFloat(rentalYield) || 0;
@@ -126,6 +169,20 @@ const RealEstateROI = () => {
   const baseYield = yieldNum;
   const effectiveYield = priceNum > 0 ? ((totalAnnual / priceNum) * 100) : 0;
   const showResult = priceNum > 0 && yieldNum > 0;
+
+  useEffect(() => {
+    if (showResult) {
+      setCalculatorData({
+        tool: "ROI Prediction — Real Estate",
+        inputs: { propertyPriceHKD: priceNum, rentalYield: yieldNum },
+        results: {
+          annualRental,
+          solarBonus,
+          effectiveYield: parseFloat(effectiveYield.toFixed(2)),
+        },
+      });
+    }
+  }, [price, rentalYield]);
 
   return (
     <div className="space-y-6">
@@ -191,12 +248,26 @@ const RealEstateROI = () => {
 const CapitalMarketsROI = () => {
   const [currentCap, setCurrentCap] = useState("");
   const [preIpoMultiple, setPreIpoMultiple] = useState("3");
+  const { setCalculatorData } = useCalculatorData();
 
   const capNum = parseFloat(currentCap) || 0;
   const multNum = parseFloat(preIpoMultiple) || 0;
   const postListingVal = capNum * multNum;
   const uplift = postListingVal - capNum;
   const showResult = capNum > 0 && multNum > 0;
+
+  useEffect(() => {
+    if (showResult) {
+      setCalculatorData({
+        tool: "ROI Prediction — Capital Markets",
+        inputs: { currentValuationUSD: capNum, listingMultiple: multNum },
+        results: {
+          postListingValuation: postListingVal,
+          valueUplift: uplift,
+        },
+      });
+    }
+  }, [currentCap, preIpoMultiple]);
 
   return (
     <div className="space-y-6">
@@ -283,7 +354,6 @@ const PerformanceEnginesSection = () => {
           </p>
         </motion.div>
 
-        {/* Tool Switcher */}
         <div className="flex justify-center mb-10">
           <div className="inline-flex items-center gap-0 rounded-full border border-border/50 bg-card/60 backdrop-blur-sm p-1">
             <button

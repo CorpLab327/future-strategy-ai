@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ServicesSection from "@/components/ServicesSection";
 import PerformanceEnginesSection from "@/components/PerformanceEnginesSection";
+import { CalculatorDataProvider } from "@/components/PerformanceEnginesSection";
 import EcosystemSection from "@/components/EcosystemSection";
 import ThoughtLeadershipSection from "@/components/ThoughtLeadershipSection";
 import FounderSection from "@/components/FounderSection";
@@ -26,24 +27,26 @@ const jsonLd = {
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
-      <SEOHead
-        title="Suenos Group | AI, Infrastructure & Capital Markets"
-        description="Suenos Group connects AI infrastructure, building & construction, and capital markets into a unified platform for enterprise and investors worldwide."
-        path="/"
-        jsonLd={jsonLd}
-      />
-      <Navbar />
-      <HeroSection />
-      <ServicesSection />
-      <PerformanceEnginesSection />
-      <FounderSection />
-      <EcosystemSection />
-      <ThoughtLeadershipSection />
-      <GlobalReachSection />
-      <ConnectFormSection />
-      <Footer />
-    </div>
+    <CalculatorDataProvider>
+      <div className="min-h-screen">
+        <SEOHead
+          title="Suenos Group | AI, Infrastructure & Capital Markets"
+          description="Suenos Group connects AI infrastructure, building & construction, and capital markets into a unified platform for enterprise and investors worldwide."
+          path="/"
+          jsonLd={jsonLd}
+        />
+        <Navbar />
+        <HeroSection />
+        <ServicesSection />
+        <PerformanceEnginesSection />
+        <FounderSection />
+        <EcosystemSection />
+        <ThoughtLeadershipSection />
+        <GlobalReachSection />
+        <ConnectFormSection />
+        <Footer />
+      </div>
+    </CalculatorDataProvider>
   );
 };
 
