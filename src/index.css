@@ -172,7 +172,7 @@
     opacity: 0.5;
   }
   .btn-glow:hover {
-    box-shadow: 0 0 24px -4px hsl(24 95% 53% / 0.3), 0 0 48px -8px hsl(16 90% 48% / 0.15);
+    box-shadow: 0 0 24px -4px hsl(16 100% 56% / 0.3), 0 0 48px -8px hsl(10 95% 50% / 0.15);
     transform: translateY(-1px);
   }
 }
