@@ -1,0 +1,1 @@
+ALTER TABLE public.enquiries ADD COLUMN calculator_data jsonb DEFAULT null;

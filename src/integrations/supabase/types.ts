@@ -133,6 +133,7 @@ export type Database = {
       }
       enquiries: {
         Row: {
+          calculator_data: Json | null
           created_at: string
           email: string
           id: string
@@ -142,6 +143,7 @@ export type Database = {
           pillar_interest: string | null
         }
         Insert: {
+          calculator_data?: Json | null
           created_at?: string
           email: string
           id?: string
@@ -151,6 +153,7 @@ export type Database = {
           pillar_interest?: string | null
         }
         Update: {
+          calculator_data?: Json | null
           created_at?: string
           email?: string
           id?: string
