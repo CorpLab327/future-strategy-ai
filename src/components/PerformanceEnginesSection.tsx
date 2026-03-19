@@ -111,20 +111,21 @@ const ValuationEstimator = () => {
 };
 
 // ── ROI Real Estate Calculator ──
+const SOLAR_EFFICIENCY_BONUS = 15; // Fixed 15% bonus on net return
+
 const RealEstateROI = () => {
   const [price, setPrice] = useState("");
   const [rentalYield, setRentalYield] = useState("3.5");
-  const [solarSavings, setSolarSavings] = useState("15");
 
   const priceNum = parseFloat(price) || 0;
   const yieldNum = parseFloat(rentalYield) || 0;
-  const solarNum = parseFloat(solarSavings) || 0;
 
   const annualRental = priceNum * (yieldNum / 100);
-  const annualSolar = annualRental * (solarNum / 100);
-  const totalAnnual = annualRental + annualSolar;
+  const solarBonus = annualRental * (SOLAR_EFFICIENCY_BONUS / 100);
+  const totalAnnual = annualRental + solarBonus;
+  const baseYield = yieldNum;
   const effectiveYield = priceNum > 0 ? ((totalAnnual / priceNum) * 100) : 0;
-  const showResult = priceNum > 0;
+  const showResult = priceNum > 0 && yieldNum > 0;
 
   return (
     <div className="space-y-6">
