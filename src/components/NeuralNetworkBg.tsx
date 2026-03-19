@@ -112,7 +112,7 @@ const NeuralNetworkBg = () => {
 
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(59, 130, 246, ${node.opacity * 0.6})`;
+        ctx.fillStyle = `rgba(255, 95, 31, ${node.opacity * 0.6})`;
         ctx.fill();
 
         node.x += node.vx;
