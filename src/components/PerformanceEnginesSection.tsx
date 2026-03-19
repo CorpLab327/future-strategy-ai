@@ -160,14 +160,18 @@ const RealEstateROI = () => {
           animate={{ opacity: 1, y: 0 }}
           className="bg-accent/5 border border-accent/15 rounded-xl p-6"
         >
-          <div className="grid grid-cols-3 gap-4 mb-4">
+          <div className="grid grid-cols-4 gap-4 mb-4">
+            <div>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Base Yield</p>
+              <p className="font-display text-lg font-bold text-foreground">{baseYield.toFixed(1)}%</p>
+            </div>
             <div>
               <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Annual Rental</p>
               <p className="font-display text-lg font-bold text-foreground">HK${(annualRental / 1000).toFixed(0)}K</p>
             </div>
             <div>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Solar Savings</p>
-              <p className="font-display text-lg font-bold text-accent">+HK${(annualSolar / 1000).toFixed(0)}K</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Solar Bonus (+15%)</p>
+              <p className="font-display text-lg font-bold text-accent">+HK${(solarBonus / 1000).toFixed(0)}K</p>
             </div>
             <div>
               <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Effective Yield</p>
@@ -175,7 +179,7 @@ const RealEstateROI = () => {
             </div>
           </div>
           <p className="text-xs text-muted-foreground font-light">
-            Solar energy integration increases your effective yield by {solarNum}% on top of base rental returns.
+            Standard HK rental yield of {baseYield}% enhanced by a fixed 15% Solar Efficiency bonus on net returns, bringing effective yield to {effectiveYield.toFixed(2)}%.
           </p>
         </motion.div>
       )}
