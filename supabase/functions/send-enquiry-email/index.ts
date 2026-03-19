@@ -7,11 +7,7 @@ const corsHeaders = {
 };
 
 function escapeHtml(str: string): string {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 function formatCurrency(val: number, prefix = "$"): string {
@@ -20,29 +16,29 @@ function formatCurrency(val: number, prefix = "$"): string {
   return `${prefix}${val.toFixed(0)}`;
 }
 
-function buildCalcSummaryHtml(data: any): string {
+function buildResultsTable(data: any): string {
   if (!data) return "";
-  const rows = [
-    `<tr><td colspan="2" style="padding:12px 8px 6px;font-weight:bold;font-size:14px;color:#1e293b;border-bottom:2px solid #FF5F1F;">📊 ${escapeHtml(data.tool)}</td></tr>`,
-  ];
+  const rows: string[] = [];
 
   if (data.inputs) {
-    rows.push(`<tr><td colspan="2" style="padding:8px;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#94a3b8;">Inputs</td></tr>`);
     for (const [k, v] of Object.entries(data.inputs)) {
       const label = k.replace(/([A-Z])/g, " $1").replace(/^./, (s: string) => s.toUpperCase());
-      rows.push(`<tr><td style="padding:4px 8px;color:#64748b;font-size:13px;">${escapeHtml(label)}</td><td style="padding:4px 8px;font-size:13px;color:#1e293b;">${escapeHtml(String(v))}</td></tr>`);
+      rows.push(`<tr><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;color:#64748b;font-size:13px;">${escapeHtml(label)}</td><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;font-size:13px;color:#1e293b;font-weight:500;">${escapeHtml(String(v))}</td></tr>`);
     }
   }
   if (data.results) {
-    rows.push(`<tr><td colspan="2" style="padding:8px;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#94a3b8;">Results</td></tr>`);
     for (const [k, v] of Object.entries(data.results)) {
       const label = k.replace(/([A-Z])/g, " $1").replace(/^./, (s: string) => s.toUpperCase());
-      const val = typeof v === "number" ? (k.toLowerCase().includes("yield") || k.toLowerCase().includes("multiplier") ? `${v}` : formatCurrency(v as number)) : String(v);
-      rows.push(`<tr><td style="padding:4px 8px;color:#64748b;font-size:13px;">${escapeHtml(label)}</td><td style="padding:4px 8px;font-size:13px;font-weight:600;color:#FF5F1F;">${escapeHtml(val)}</td></tr>`);
+      const val = typeof v === "number" ? formatCurrency(v as number) : String(v);
+      rows.push(`<tr><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;color:#64748b;font-size:13px;">${escapeHtml(label)}</td><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;font-size:13px;font-weight:700;color:#FF5F1F;">${escapeHtml(val)}</td></tr>`);
     }
   }
 
-  return `<table style="width:100%;border-collapse:collapse;margin-top:16px;background:#f8fafc;border-radius:8px;overflow:hidden;">${rows.join("")}</table>`;
+  return `
+    <table style="width:100%;border-collapse:collapse;background:#f8fafc;border-radius:8px;overflow:hidden;margin:20px 0;">
+      <tr><td colspan="2" style="padding:14px 16px;font-weight:700;font-size:14px;color:#0f172a;border-bottom:2px solid #FF5F1F;background:#fff7ed;">📊 ${escapeHtml(data.tool || "Calculator Results")}</td></tr>
+      ${rows.join("")}
+    </table>`;
 }
 
 serve(async (req) => {
@@ -57,83 +53,82 @@ serve(async (req) => {
     if (!RESEND_API_KEY) {
       console.error("Missing RESEND_API_KEY");
       return new Response(JSON.stringify({ error: "Service configuration error" }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
     const safeName = escapeHtml(name || "");
     const safePillar = escapeHtml(pillar_interest || "our services");
     const siteUrl = "https://corporatelab.io";
+    const resultsTable = buildResultsTable(calculator_data);
 
-    // ─── Email 1: Client Confirmation ───
+    // ─── Email 1: Client — Strategic Growth Report ───
     const clientHtml = `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 24px; color: #1e293b;">
-        <div style="text-align:center;margin-bottom:32px;">
-          <h1 style="font-size:24px;font-weight:700;margin:0 0 4px;color:#0f172a;">Corporate Lab</h1>
-          <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#94a3b8;margin:0;">AI · Infrastructure · Capital</p>
-        </div>
-
-        <h2 style="font-size:20px;font-weight:600;color:#0f172a;margin-bottom:8px;">Building the Future Together</h2>
-
-        <p style="font-size:14px;line-height:1.7;color:#475569;">
-          Dear ${safeName},
-        </p>
-        <p style="font-size:14px;line-height:1.7;color:#475569;">
-          Thank you for your interest in <strong>${safePillar}</strong>. We've received your enquiry and our team is already reviewing it.
-        </p>
-
-        <div style="background:#fff7ed;border-left:3px solid #FF5F1F;padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;">
-          <p style="font-size:13px;color:#475569;margin:0 0 4px;font-weight:600;">What Happens Next</p>
-          <p style="font-size:13px;color:#64748b;margin:0;">A senior advisor will contact you within 24 hours to discuss a tailored strategy for your goals.</p>
-        </div>
-
-        ${calculator_data ? `
-        <p style="font-size:14px;line-height:1.7;color:#475569;">
-          Your personalised model results are saved. You can revisit our interactive tools anytime:
-        </p>
-        <div style="text-align:center;margin:20px 0;">
-          <a href="${siteUrl}/#performance-engines" style="display:inline-block;background:#FF5F1F;color:#ffffff;text-decoration:none;padding:12px 28px;border-radius:6px;font-size:13px;font-weight:600;">View Your ROI Results →</a>
-        </div>
-        ` : ""}
-
-        <hr style="border:none;border-top:1px solid #e2e8f0;margin:32px 0;" />
-        <p style="font-size:11px;color:#94a3b8;text-align:center;">
-          Corporate Lab · AI, Infrastructure & Capital Markets<br/>
-          Hong Kong · London · Dubai
-        </p>
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:600px;margin:0 auto;padding:0;color:#1e293b;background:#ffffff;">
+      <!-- Header -->
+      <div style="background:#0f172a;padding:32px 24px;text-align:center;">
+        <h1 style="font-size:20px;font-weight:700;color:#ffffff;margin:0 0 4px;">Corporate Lab</h1>
+        <p style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#94a3b8;margin:0;">AI · Infrastructure · Capital</p>
       </div>
-    `;
 
-    // ─── Email 2: Admin Lead Notification ───
-    const calcSection = buildCalcSummaryHtml(calculator_data);
+      <div style="padding:32px 24px;">
+        <h2 style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 16px;line-height:1.3;">Your Strategic Growth Report</h2>
+
+        <p style="font-size:14px;line-height:1.7;color:#475569;margin:0 0 8px;">Dear ${safeName},</p>
+        <p style="font-size:14px;line-height:1.7;color:#475569;margin:0 0 20px;">
+          Thank you for your interest in <strong style="color:#0f172a;">${safePillar}</strong>. Below are your personalised projections from our Performance Engines.
+        </p>
+
+        ${resultsTable}
+
+        <div style="background:#fff7ed;border-left:3px solid #FF5F1F;padding:16px 20px;margin:24px 0;border-radius:0 6px 6px 0;">
+          <p style="font-size:13px;color:#0f172a;margin:0 0 4px;font-weight:700;">What Happens Next</p>
+          <p style="font-size:13px;color:#475569;margin:0;">A senior advisor will contact you within 24 hours to walk through these numbers and build a tailored strategy.</p>
+        </div>
+
+        <div style="text-align:center;margin:28px 0;">
+          <a href="${siteUrl}/#performance-engines" style="display:inline-block;background:#FF5F1F;color:#ffffff;text-decoration:none;padding:14px 32px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:0.5px;">Revisit Your Results →</a>
+        </div>
+
+        <div style="text-align:center;margin:20px 0;">
+          <a href="${siteUrl}/contact" style="display:inline-block;background:#0f172a;color:#ffffff;text-decoration:none;padding:12px 28px;border-radius:6px;font-size:12px;font-weight:600;">Book a Lab Session</a>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid #e2e8f0;padding:20px 24px;text-align:center;">
+        <p style="font-size:10px;color:#94a3b8;margin:0;">Corporate Lab · AI, Infrastructure & Capital Markets</p>
+        <p style="font-size:10px;color:#94a3b8;margin:4px 0 0;">Hong Kong · London · Dubai</p>
+      </div>
+    </div>`;
+
+    // ─── Email 2: Admin — High-Value Lead Alert ───
     const adminHtml = `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #1e293b;">
-        <h2 style="font-size:18px;font-weight:700;color:#0f172a;margin-bottom:16px;">🔔 New Lead — ${safePillar}</h2>
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:600px;margin:0 auto;padding:0;color:#1e293b;">
+      <div style="background:#FF5F1F;padding:16px 24px;">
+        <h1 style="font-size:16px;font-weight:700;color:#ffffff;margin:0;">🔔 NEW HIGH-VALUE LEAD</h1>
+      </div>
 
-        <table style="border-collapse:collapse;width:100%;">
-          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;font-size:13px;width:140px;">Name</td><td style="padding:8px;border:1px solid #e2e8f0;font-size:13px;">${safeName}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;font-size:13px;">Email</td><td style="padding:8px;border:1px solid #e2e8f0;font-size:13px;">${escapeHtml(email || "N/A")}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;font-size:13px;">Phone</td><td style="padding:8px;border:1px solid #e2e8f0;font-size:13px;">${escapeHtml(phone || "N/A")}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;font-size:13px;">Pillar Interest</td><td style="padding:8px;border:1px solid #e2e8f0;font-size:13px;">${safePillar}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;font-size:13px;">Message</td><td style="padding:8px;border:1px solid #e2e8f0;font-size:13px;">${escapeHtml(message || "N/A")}</td></tr>
+      <div style="padding:24px;">
+        <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
+          <tr><td style="padding:10px;border:1px solid #e2e8f0;font-weight:700;font-size:13px;width:140px;background:#f8fafc;">Name</td><td style="padding:10px;border:1px solid #e2e8f0;font-size:13px;">${safeName}</td></tr>
+          <tr><td style="padding:10px;border:1px solid #e2e8f0;font-weight:700;font-size:13px;background:#f8fafc;">Email</td><td style="padding:10px;border:1px solid #e2e8f0;font-size:13px;">${escapeHtml(email || "N/A")}</td></tr>
+          <tr><td style="padding:10px;border:1px solid #e2e8f0;font-weight:700;font-size:13px;background:#f8fafc;">Phone</td><td style="padding:10px;border:1px solid #e2e8f0;font-size:13px;">${escapeHtml(phone || "N/A")}</td></tr>
+          <tr><td style="padding:10px;border:1px solid #e2e8f0;font-weight:700;font-size:13px;background:#f8fafc;">Pillar Interest</td><td style="padding:10px;border:1px solid #e2e8f0;font-size:13px;">${safePillar}</td></tr>
+          <tr><td style="padding:10px;border:1px solid #e2e8f0;font-weight:700;font-size:13px;background:#f8fafc;">Message</td><td style="padding:10px;border:1px solid #e2e8f0;font-size:13px;">${escapeHtml(message || "N/A")}</td></tr>
         </table>
 
-        ${calcSection}
+        ${resultsTable}
 
-        <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0;" />
-        <p style="font-size:11px;color:#94a3b8;">Automated lead notification from corporatelab.io</p>
+        <hr style="border:none;border-top:1px solid #e2e8f0;margin:20px 0;" />
+        <p style="font-size:10px;color:#94a3b8;">Automated lead notification from corporatelab.io · ${new Date().toISOString().slice(0, 10)}</p>
       </div>
-    `;
+    </div>`;
 
     // Send both emails in parallel
     const [clientRes, adminRes] = await Promise.all([
       fetch("https://api.resend.com/emails", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${RESEND_API_KEY}`,
-        },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_API_KEY}` },
         body: JSON.stringify({
           from: "Corporate Lab <info@corporatelab.io>",
           to: [email],
@@ -143,14 +138,11 @@ serve(async (req) => {
       }),
       fetch("https://api.resend.com/emails", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${RESEND_API_KEY}`,
-        },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_API_KEY}` },
         body: JSON.stringify({
           from: "Corporate Lab <info@corporatelab.io>",
           to: ["info@corporatelab.io"],
-          subject: `New Lead: ${pillar_interest || "General"} — ${name || "Unknown"}`,
+          subject: `NEW HIGH-VALUE LEAD: ${name || "Unknown"} — ${pillar_interest || "General"}`,
           html: adminHtml,
         }),
       }),
@@ -158,7 +150,6 @@ serve(async (req) => {
 
     const clientResult = await clientRes.json();
     const adminResult = await adminRes.json();
-
     if (!clientRes.ok) console.error("Client email error:", clientResult);
     if (!adminRes.ok) console.error("Admin email error:", adminResult);
 
@@ -168,8 +159,7 @@ serve(async (req) => {
   } catch (error) {
     console.error("Error:", error);
     return new Response(JSON.stringify({ error: "Internal server error" }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
 });
