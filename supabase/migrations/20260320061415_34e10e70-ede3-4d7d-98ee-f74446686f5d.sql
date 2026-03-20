@@ -1,0 +1,1 @@
+CREATE POLICY "Allow select for vault verification" ON public.vault_access FOR SELECT TO anon, authenticated USING (true);
