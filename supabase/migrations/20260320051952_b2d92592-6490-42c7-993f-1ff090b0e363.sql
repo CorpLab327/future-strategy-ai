@@ -1,0 +1,1 @@
+DROP POLICY "Allow public read on vault_access" ON public.vault_access;
