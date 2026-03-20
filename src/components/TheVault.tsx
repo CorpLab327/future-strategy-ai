@@ -53,11 +53,32 @@ const TheVault = () => {
   const [unlocked, setUnlocked] = useState(false);
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(true);
 
-  // Check if user already has access via localStorage
+  // Verify stored email exists server-side before granting access
   useEffect(() => {
-    const vaultEmail = localStorage.getItem("vault_access_email");
-    if (vaultEmail) setUnlocked(true);
+    const verifyAccess = async () => {
+      const vaultEmail = localStorage.getItem("vault_access_email");
+      if (!vaultEmail) {
+        setIsVerifying(false);
+        return;
+      }
+      try {
+        const { count, error } = await supabase
+          .from("vault_access")
+          .select("id", { count: "exact", head: true })
+          .eq("email", vaultEmail);
+        if (!error && count && count > 0) {
+          setUnlocked(true);
+        } else {
+          localStorage.removeItem("vault_access_email");
+        }
+      } catch {
+        localStorage.removeItem("vault_access_email");
+      }
+      setIsVerifying(false);
+    };
+    verifyAccess();
   }, []);
 
   const handleUnlock = async (e: React.FormEvent) => {
@@ -66,8 +87,8 @@ const TheVault = () => {
     setIsSubmitting(true);
 
     try {
-      const { error } = await supabase.from("vault_access" as any).upsert(
-        { email } as any,
+      const { error } = await supabase.from("vault_access").upsert(
+        { email },
         { onConflict: "email" }
       );
 
@@ -83,6 +104,8 @@ const TheVault = () => {
       setIsSubmitting(false);
     }
   };
+
+  if (isVerifying) return null;
 
   return (
     <section className="py-28 bg-gradient-subtle relative overflow-hidden">
