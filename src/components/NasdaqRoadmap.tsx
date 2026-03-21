@@ -18,9 +18,9 @@ const stages = [
     label: "Series A / B",
     icon: TrendingUp,
     services: [
-      { title: "Investor Matching", desc: "Access to our curated network of institutional investors and family offices." },
-      { title: "Capital Markets Advisory", desc: "Strategic guidance on optimal fundraise structure and valuation positioning." },
-      { title: "AI Infrastructure Setup", desc: "Custom model training and AI center scoping for product differentiation." },
+      { title: "Investor Introduction Strategy", desc: "Strategic referral to our curated network of institutional investors and family offices." },
+      { title: "Capital Markets Consulting", desc: "Strategic guidance on optimal fundraise structure and valuation positioning." },
+      { title: "AI Infrastructure Advisory", desc: "Consulting on custom model training and AI centre scoping for product differentiation." },
     ],
   },
   {
@@ -28,9 +28,9 @@ const stages = [
     label: "Growth / Pre-IPO",
     icon: Building2,
     services: [
-      { title: "Nasdaq Listing Consulting", desc: "End-to-end guidance on listing requirements, underwriter selection, and SEC compliance." },
-      { title: "ROI Prediction Modelling", desc: "Capital markets calculator showing projected valuation uplift post-listing." },
-      { title: "Solar Infrastructure Integration", desc: "Add agrivoltaic assets to your portfolio for ESG scoring and revenue diversification." },
+      { title: "Nasdaq Listing Consulting", desc: "Strategic consulting on listing requirements, underwriter selection, and regulatory compliance readiness." },
+      { title: "ROI Projection Modelling", desc: "Capital markets calculator showing projected valuation scenarios post-listing." },
+      { title: "Solar Infrastructure Advisory", desc: "Consulting on adding agrivoltaic assets to your portfolio for ESG scoring and revenue diversification." },
     ],
   },
   {
@@ -38,9 +38,9 @@ const stages = [
     label: "IPO / Public",
     icon: BarChart3,
     services: [
-      { title: "Post-IPO Investor Relations", desc: "Ongoing advisory for maintaining market confidence and institutional relationships." },
-      { title: "HK Real Estate Diversification", desc: "Strategic property investment in Hong Kong commercial and luxury segments." },
-      { title: "AI Operations Scaling", desc: "Enterprise-grade AI infrastructure with dedicated compute and solar-powered data centres." },
+      { title: "Post-IPO Advisory", desc: "Ongoing consulting for maintaining market confidence and institutional relationships." },
+      { title: "HK Real Estate Strategy", desc: "Strategic consulting on property investment in Hong Kong commercial and luxury segments." },
+      { title: "AI Operations Consulting", desc: "Advisory on enterprise-grade AI infrastructure with dedicated compute and solar-powered data centres." },
     ],
   },
 ];
