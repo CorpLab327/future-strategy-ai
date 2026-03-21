@@ -6,14 +6,14 @@ const cases = [
   {
     tag: "Series A",
     title: "FinTech Startup Raises $8M",
-    description: "Helped a Singapore-based fintech optimize their pitch and financial model, resulting in an oversubscribed Series A round.",
+    description: "Consulted with a Singapore-based fintech to optimise their pitch and financial model, contributing to an oversubscribed Series A round.",
     metric: "$8M raised in 6 weeks",
     icon: BarChart3,
   },
   {
     tag: "Expansion",
     title: "E-Commerce Expands to 5 Markets",
-    description: "AI-driven market analysis identified optimal entry points across Southeast Asia, reducing expansion costs by 40%.",
+    description: "AI-driven market analysis identified optimal entry points across Southeast Asia, helping reduce expansion costs by 40%.",
     metric: "5 markets in 12 months",
     icon: Users,
   },
