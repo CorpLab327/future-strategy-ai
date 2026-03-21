@@ -34,7 +34,7 @@ const VenturesSection = () => {
             Building the Next Generation Venture Platform
           </h2>
           <p className="text-muted-foreground leading-relaxed font-light">
-            CorporateLab is evolving into a full venture ecosystem — connecting capital, intelligence, and founder support at scale.
+            Corporate Lab is evolving into a full venture ecosystem — connecting capital, intelligence, and founder support at scale.
           </p>
         </motion.div>
 
