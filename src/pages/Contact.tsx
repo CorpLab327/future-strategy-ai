@@ -144,7 +144,7 @@ const Contact = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="bg-card rounded-xl p-8 shadow-elevated space-y-5">
-                  <h2 className="font-display text-base font-semibold text-card-foreground mb-1">Request a Strategy Call</h2>
+                  <h2 className="font-display text-base font-semibold text-card-foreground mb-1">Quick Connect</h2>
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
@@ -161,33 +161,25 @@ const Contact = () => {
                     </div>
                   </div>
 
-                  <div>
-                    <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Company</label>
-                    <input required type="text" name="company" value={form.company} onChange={handleChange}
-                      className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring"
-                      placeholder="Acme Inc" />
-                  </div>
-
-                  <div>
-                    <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Your Challenge</label>
-                    <select required name="challenge" value={form.challenge} onChange={handleChange}
-                      className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
-                      <option value="">Select your primary challenge</option>
-                      <option>Raising capital / funding</option>
-                      <option>Expanding to new markets</option>
-                      <option>Improving unit economics</option>
-                      <option>Building the right team</option>
-                      <option>Scaling operations</option>
-                      <option>Adopting AI / technology</option>
-                      <option>Other</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Message</label>
-                    <textarea rows={4} name="details" value={form.details} onChange={handleChange}
-                      className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring resize-none"
-                      placeholder="Tell us about your business..." />
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Company</label>
+                      <input required type="text" name="company" value={form.company} onChange={handleChange}
+                        className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring"
+                        placeholder="Acme Inc" />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Your Goal</label>
+                      <select name="challenge" value={form.challenge} onChange={handleChange}
+                        className="w-full bg-background border border-border rounded-md px-4 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                        <option value="">Select your goal</option>
+                        <option>Raise capital</option>
+                        <option>Expand to new markets</option>
+                        <option>Improve profitability</option>
+                        <option>Adopt AI / technology</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
                   </div>
 
                   <button type="submit" disabled={isSubmitting}
@@ -195,10 +187,10 @@ const Contact = () => {
                     {isSubmitting ? (
                       <><Loader2 size={15} className="animate-spin" /> Submitting...</>
                     ) : (
-                      <>Request Strategy Call <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" /></>
+                      <>Connect with the Lab <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" /></>
                     )}
                   </button>
-                  <p className="text-xs text-muted-foreground/60 text-center">Your data is handled in accordance with HK PDPO standards. <a href="#" className="underline hover:text-accent transition-colors">Privacy Policy</a></p>
+                   <p className="text-xs text-muted-foreground/60 text-center">Your data is handled in accordance with HK PDPO standards. <a href="#" className="underline hover:text-accent transition-colors">Privacy Policy</a></p>
                 </form>
               )}
             </motion.div>
