@@ -63,7 +63,7 @@ const NasdaqRoadmap = () => {
             Nasdaq Roadmap
           </h2>
           <p className="text-muted-foreground leading-relaxed font-light">
-            Select your current stage to see exactly how Corporate Lab accelerates your journey to a public listing.
+            Select your current stage to see how Corporate Lab can consult on accelerating your journey toward a public listing.
           </p>
         </motion.div>
 

@@ -41,7 +41,7 @@ const CaseStudiesSection = () => {
             Proven Results
           </h2>
           <p className="text-muted-foreground leading-relaxed font-light">
-            Real outcomes from SMEs that leveraged CorporateLab's AI-powered advisory.
+            Real outcomes from SMEs that leveraged Corporate Lab's AI-powered consulting.
           </p>
         </motion.div>
 

@@ -58,7 +58,7 @@ const Infrastructure = () => {
               to="/contact"
               className="inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm shadow-accent transition-all"
             >
-              Discuss a Project <ArrowRight size={15} />
+              Discuss a Project Strategy <ArrowRight size={15} />
             </Link>
           </motion.div>
         </div>

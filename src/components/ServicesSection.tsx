@@ -54,7 +54,7 @@ const ServicesSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-6">
+        <div className="grid lg:grid-cols-3 gap-8">
           {pillars.map((pillar, i) => (
             <motion.div
               key={pillar.title}
