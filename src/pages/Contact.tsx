@@ -59,8 +59,8 @@ const Contact = () => {
   return (
     <div className="min-h-screen">
       <SEOHead
-        title="Contact CorporateLab | Book a Strategy Call"
-        description="Schedule a complimentary strategy consultation with CorporateLab. Capital readiness, AI strategy, and infrastructure advisory for founders globally."
+        title="Contact Corporate Lab | Book a Strategy Consultation"
+        description="Schedule a complimentary strategy consultation with Corporate Lab. Capital readiness, AI strategy, and infrastructure consulting for founders globally."
         path="/contact"
       />
       <Navbar />
