@@ -99,7 +99,7 @@ const Contact = () => {
               </div>
 
               <div className="space-y-4 pt-8 border-t border-primary-foreground/8">
-                <h3 className="font-display text-sm font-semibold text-primary-foreground">CorporateLab</h3>
+                <h3 className="font-display text-sm font-semibold text-primary-foreground">Corporate Lab</h3>
                 <div className="flex items-center gap-3">
                   <Mail size={14} className="text-ice" />
                   <a href="mailto:info@corporatelab.io" className="text-primary-foreground/40 text-sm font-light hover:text-ice transition-colors">info@corporatelab.io</a>
