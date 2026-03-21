@@ -8,20 +8,20 @@ const offerings = [
   {
     icon: Brain,
     title: "AI Strategy Consulting",
-    description: "We help SMEs identify where AI can create the most business value — from operations to customer experience. No hype, just practical implementation roadmaps.",
-    features: ["AI readiness assessment", "Use case identification and prioritization", "Technology stack recommendations", "Implementation roadmap and ROI modeling"],
+    description: "We consult with SMEs to identify where AI can create the most business value — from operations to customer experience. Practical implementation roadmaps, not hype.",
+    features: ["AI readiness assessment", "Use case identification and prioritisation", "Technology stack recommendations", "Implementation roadmap and ROI modelling"],
   },
   {
     icon: Cpu,
     title: "AI Tools for SMEs",
-    description: "Access our suite of AI-powered tools designed specifically for SMEs — from financial analysis to market intelligence, without enterprise-level complexity or cost.",
-    features: ["AI-powered financial modeling", "Competitive intelligence dashboards", "Automated market research reports", "Investor sentiment analysis"],
+    description: "Access our suite of AI-powered tools designed for SMEs — from financial analysis to market intelligence, without enterprise-level complexity or cost.",
+    features: ["AI-powered financial modelling", "Competitive intelligence dashboards", "Automated market research reports", "Investor sentiment analysis"],
   },
   {
     icon: Lightbulb,
     title: "Future AI Platform Vision",
     description: "We're building the definitive AI intelligence platform for SMEs — combining real-time market data, predictive analytics, and automated advisory in one unified experience.",
-    features: ["Real-time market opportunity scoring", "Predictive funding success modeling", "Automated investor matching engine", "Cross-market expansion intelligence"],
+    features: ["Real-time market opportunity scoring", "Predictive funding success modelling", "Automated investor introduction engine", "Cross-market expansion intelligence"],
   },
 ];
 
@@ -38,13 +38,13 @@ const AIIntelligence = () => {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-glow opacity-30" />
         <div className="container relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl">
-            <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">AI Innovation</span>
+            <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">AI Consulting</span>
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-primary-foreground mt-3 mb-6 leading-[1.08]">
               Intelligence That{" "}
               <span className="text-gradient-accent">Drives Decisions</span>
             </h1>
             <p className="text-primary-foreground/50 text-lg leading-relaxed mb-8 font-light">
-              Harness the power of artificial intelligence to uncover insights, optimize strategy, and accelerate growth — purpose-built for SMEs.
+              Strategic AI consulting to uncover insights, refine strategy, and accelerate growth — purpose-built for SMEs.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link to="/diagnostic" className="group btn-glow inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm hover:shadow-accent transition-all">
