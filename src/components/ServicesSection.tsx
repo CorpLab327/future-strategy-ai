@@ -8,30 +8,30 @@ const pillars = [
     secondaryIcon: Sun,
     tag: "Pillar 1",
     title: "AI & Infrastructure",
-    description: "Custom model training, AI center development, and AI chip support — powered by integrated solar energy solutions for sustainable, scalable compute.",
+    description: "Strategic consulting on custom model training, AI centre development, and AI chip integration — with advisory on solar energy solutions for sustainable, scalable compute.",
     link: "/ai-intelligence",
     cta: "Explore AI & Infrastructure",
-    highlights: ["Custom AI Models", "Solar-Powered Data Centers", "AI Chip Integration"],
+    highlights: ["AI Strategy Consulting", "Solar Energy Advisory", "Infrastructure Planning"],
   },
   {
     icon: Building2,
     secondaryIcon: Home,
     tag: "Pillar 2",
     title: "Building & Construction",
-    description: "Hong Kong real estate investment, luxury renovations, and agrivoltaic (solar) building development. Where property meets next-generation energy.",
+    description: "Strategic consultancy for Hong Kong real estate investment, luxury renovations, and agrivoltaic (solar) building development. We connect property vision with next-generation energy.",
     link: "/infrastructure",
     cta: "View Projects",
-    highlights: ["HK Real Estate", "Luxury Renovations", "Agrivoltaic Development"],
+    highlights: ["HK Property Strategy", "Renovation Consulting", "Agrivoltaic Advisory"],
   },
   {
     icon: BarChart3,
     secondaryIcon: Cpu,
     tag: "Pillar 3",
     title: "Capital Markets",
-    description: "Strategic investor matching and consulting for Nasdaq listings. Navigate capital markets with precision — from seed round to public offering.",
+    description: "Strategic consulting and referral for investor introductions and Nasdaq listing preparation. We guide your capital markets journey — from seed round to public offering readiness.",
     link: "/capital-advisory",
     cta: "Capital Strategy",
-    highlights: ["Nasdaq Listings", "Investor Matching", "IPO Advisory"],
+    highlights: ["Listing Consulting", "Investor Introductions", "IPO Readiness"],
   },
 ];
 
@@ -54,7 +54,7 @@ const ServicesSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-6">
+        <div className="grid lg:grid-cols-3 gap-8">
           {pillars.map((pillar, i) => (
             <motion.div
               key={pillar.title}

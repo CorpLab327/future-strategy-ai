@@ -167,7 +167,7 @@ const TheVault = () => {
                   </button>
                 </form>
 
-                <p className="text-[10px] text-muted-foreground/50 mt-3">No spam. Instant access. Unsubscribe anytime.</p>
+                <p className="text-[10px] text-muted-foreground/50 mt-3">No spam. Instant access. Unsubscribe anytime. Your data is handled in accordance with Hong Kong's <a href="#" className="underline hover:text-accent transition-colors">Personal Data (Privacy) Ordinance (PDPO)</a>.</p>
               </div>
             </motion.div>
           ) : (

@@ -28,7 +28,7 @@ const GlobalReachSection = () => {
             Operating Across Key Markets
           </h2>
           <p className="text-muted-foreground leading-relaxed font-light">
-            Suenos Group operates globally — with a focus on Hong Kong, London, Dubai, and Southeast Asia.
+            Suenos Group provides strategic consulting globally — with a focus on Hong Kong, London, Dubai, and Southeast Asia.
           </p>
         </motion.div>
 

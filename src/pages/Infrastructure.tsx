@@ -8,23 +8,23 @@ import SEOHead from "@/components/SEOHead";
 const services = [
   {
     icon: Building2,
-    title: "Building Acquisition",
-    description: "Strategic property acquisition for commercial and residential developments. End-to-end support from deal sourcing to closing.",
+    title: "Building Acquisition Consulting",
+    description: "Strategic property acquisition consulting for commercial and residential developments. End-to-end advisory from deal sourcing strategy to closing guidance.",
   },
   {
     icon: Wrench,
-    title: "Renovation Projects",
-    description: "Value-add renovation and repositioning of existing assets. Transforming underperforming properties into high-yield investments.",
+    title: "Renovation Project Advisory",
+    description: "Consulting on value-add renovation and repositioning of existing assets. We advise on transforming underperforming properties into high-yield opportunities.",
   },
   {
     icon: Sun,
-    title: "Solar Energy Infrastructure",
-    description: "Development and deployment of solar farm projects. Clean energy generation with attractive long-term returns.",
+    title: "Solar Energy Consulting",
+    description: "Strategic consulting on solar farm project planning and development. Clean energy advisory with attractive long-term return projections.",
   },
   {
     icon: Zap,
-    title: "Large-Scale Energy Projects",
-    description: "Renewable energy infrastructure at scale. From project planning through construction to operational management.",
+    title: "Large-Scale Energy Advisory",
+    description: "Consulting on renewable energy infrastructure at scale. From project planning guidance through construction advisory to operational strategy.",
   },
 ];
 
@@ -32,8 +32,8 @@ const Infrastructure = () => {
   return (
     <div className="min-h-screen">
       <SEOHead
-        title="Infrastructure Development | CorporateLab"
-        description="Property transactions, renovation, solar farms, and renewable energy infrastructure projects with CorporateLab."
+        title="Infrastructure Consulting | Corporate Lab by Suenos Group Co."
+        description="Strategic consulting on property transactions, renovation, solar farms, and renewable energy infrastructure projects."
         path="/infrastructure"
       />
       <Navbar />
@@ -52,13 +52,13 @@ const Infrastructure = () => {
               Infrastructure <span className="text-gradient-accent">Development</span>
             </h1>
             <p className="text-primary-foreground/50 text-lg leading-relaxed font-light mb-8">
-              Building acquisition, renovation, solar farms, and large-scale renewable energy projects across global markets.
+              Building acquisition consulting, renovation advisory, solar farms, and large-scale renewable energy strategy across global markets.
             </p>
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 bg-gradient-accent text-accent-foreground px-7 py-3 rounded-md font-semibold text-sm shadow-accent transition-all"
             >
-              Discuss a Project <ArrowRight size={15} />
+              Discuss a Project Strategy <ArrowRight size={15} />
             </Link>
           </motion.div>
         </div>

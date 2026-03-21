@@ -38,7 +38,7 @@ const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-base sm:text-lg text-muted-foreground max-w-xl mb-10 leading-relaxed font-light"
           >
-            Three pillars powering the next generation of real-world enterprise — from custom AI models and solar energy to Hong Kong real estate and Nasdaq listings.
+            Three pillars powering the next generation of real-world enterprise — from AI consulting and solar energy advisory to Hong Kong real estate strategy and capital markets guidance.
           </motion.p>
 
           <motion.div

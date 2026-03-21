@@ -24,7 +24,7 @@ const EcosystemSection = () => {
             The Suenos Ecosystem
           </h2>
           <p className="text-muted-foreground leading-relaxed font-light">
-            Connecting AI, energy, construction, and capital into one integrated ecosystem.
+            Connecting AI, energy, construction, and capital consulting into one integrated ecosystem.
           </p>
         </motion.div>
 

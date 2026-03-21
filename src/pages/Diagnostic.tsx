@@ -719,7 +719,7 @@ const Diagnostic = () => {
                         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
                           <h2 className="font-display text-2xl font-bold text-white mb-2">Analysis Complete</h2>
                           <p className="text-white/50 text-sm font-light max-w-md mx-auto leading-relaxed">
-                            Your CorporateLab AI Business Diagnostic report has been generated and sent to your email.
+                            Your Corporate Lab AI Business Diagnostic report has been generated and sent to your email.
                           </p>
                           <p className="text-ice/60 text-xs mt-3 font-medium">{formData.email}</p>
                         </motion.div>
@@ -787,7 +787,7 @@ const Diagnostic = () => {
                         >
                           <div className="flex items-center justify-center gap-2 mb-1">
                             <Globe size={13} className="text-ice" />
-                            <span className="font-display text-xs font-semibold text-white">CorporateLab</span>
+                            <span className="font-display text-xs font-semibold text-white">Corporate Lab</span>
                           </div>
                           <p className="text-[11px] text-white/30">info@corporatelab.io · +852 9873 8988 · Global coverage</p>
                         </motion.div>
@@ -838,7 +838,7 @@ const Diagnostic = () => {
             </div>
 
             <p className="text-white/10 text-xs text-center mt-6 tracking-wide">
-              Your data is confidential and will only be used to generate your diagnostic report.
+              Your data is confidential and handled in accordance with Hong Kong's Personal Data (Privacy) Ordinance (PDPO). It will only be used to generate your diagnostic report.
             </p>
           </div>
         </div>

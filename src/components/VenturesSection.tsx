@@ -4,17 +4,17 @@ import { Rocket, FlaskConical, BarChart3 } from "lucide-react";
 const ventures = [
   {
     icon: Rocket,
-    title: "CorporateLab Ventures",
-    description: "A venture arm backing early-stage founders with capital, strategy, and operational support across AI, fintech, and infrastructure.",
+    title: "Corporate Lab Ventures",
+    description: "A venture arm connecting early-stage founders with strategic capital, advisory, and operational support across AI, fintech, and infrastructure.",
   },
   {
     icon: FlaskConical,
-    title: "CorporateLab Incubator",
-    description: "An intensive program for pre-seed and seed startups. Mentorship, capital readiness training, and investor introductions.",
+    title: "Corporate Lab Incubator",
+    description: "An intensive programme for pre-seed and seed startups. Mentorship, capital readiness consulting, and strategic investor introductions.",
   },
   {
     icon: BarChart3,
-    title: "CorporateLab Intelligence",
+    title: "Corporate Lab Intelligence",
     description: "Proprietary data and analytics platform providing market intelligence, startup benchmarking, and deal flow insights.",
   },
 ];
@@ -34,7 +34,7 @@ const VenturesSection = () => {
             Building the Next Generation Venture Platform
           </h2>
           <p className="text-muted-foreground leading-relaxed font-light">
-            CorporateLab is evolving into a full venture ecosystem — connecting capital, intelligence, and founder support at scale.
+            Corporate Lab is evolving into a full venture ecosystem — connecting capital, intelligence, and founder support at scale.
           </p>
         </motion.div>
 

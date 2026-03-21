@@ -30,12 +30,12 @@ const FounderSection = () => {
             </blockquote>
 
             <div className="text-muted-foreground leading-relaxed font-light mb-6 text-sm sm:text-base space-y-4">
-              <p>
-                Capital shouldn't be a privilege. Intelligence shouldn't be gatekept. We're here to arm the builders, the visionaries, the ones who see opportunity where others see risk — with AI that actually works, capital strategies that open doors, and infrastructure that scales.
-              </p>
-              <p>
-                From AI-powered data centers in Southeast Asia to luxury renovations in Hong Kong, from solar-integrated construction to Nasdaq listings — Suenos Group operates at the intersection of ambition and execution.
-              </p>
+               <p>
+                 Capital shouldn't be a privilege. Intelligence shouldn't be gatekept. We're here to arm the builders, the visionaries, the ones who see opportunity where others see risk — with AI consulting that delivers, capital strategies that open doors, and infrastructure advisory that scales.
+               </p>
+               <p>
+                 From AI-powered data centre advisory in Southeast Asia to luxury renovation consulting in Hong Kong, from solar-integrated construction guidance to Nasdaq listing strategy — Suenos Group operates at the intersection of ambition and execution.
+               </p>
             </div>
 
             <p className="font-serif text-lg sm:text-xl font-bold text-gradient-accent italic mb-8">

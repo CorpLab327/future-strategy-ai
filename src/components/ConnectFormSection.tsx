@@ -87,7 +87,7 @@ const ConnectFormSection = () => {
           >
             <span className="text-accent text-[11px] font-semibold tracking-widest uppercase">Connect</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-2 mb-4 leading-tight">
-              Let's Build Together
+              Connect with the Lab
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-8 font-light">
               Whether you're exploring AI infrastructure, Hong Kong real estate, or a Nasdaq listing — start the conversation here.
@@ -183,7 +183,7 @@ const ConnectFormSection = () => {
                     <>Send Enquiry <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" /></>
                   )}
                 </button>
-                <p className="text-xs text-muted-foreground/60 text-center">We respect your privacy. No spam, ever.</p>
+                <p className="text-xs text-muted-foreground/60 text-center">Your data is handled in accordance with HK PDPO standards. <a href="#" className="underline hover:text-accent transition-colors">Privacy Policy</a></p>
               </form>
             )}
           </motion.div>

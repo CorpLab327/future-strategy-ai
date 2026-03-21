@@ -29,7 +29,7 @@ const StartupIntelligenceSection = () => {
         >
           <span className="text-cyan text-[11px] font-semibold tracking-widest uppercase">Startup Intelligence</span>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-2 mb-4 leading-tight">
-            CorporateLab Intelligence Dashboard
+            Corporate Lab Intelligence Dashboard
           </h2>
           <p className="text-muted-foreground leading-relaxed font-light">
             Aggregated insights from our diagnostic platform. Real data powering smarter decisions.
