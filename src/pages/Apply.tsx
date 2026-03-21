@@ -104,8 +104,8 @@ const Apply = () => {
   return (
     <div className="min-h-screen">
       <SEOHead
-        title="Apply to CorporateLab Incubator | AI & Web3 Startups"
-        description="Apply to the CorporateLab Incubation Program. We're building an ecosystem for AI, Web3, and high-growth startups with strategic advisory and capital support."
+        title="Apply to Corporate Lab Incubator | AI & Web3 Startups"
+        description="Apply to the Corporate Lab Incubation Program. We're building an ecosystem for AI, Web3, and high-growth startups with strategic consulting and capital support."
         path="/apply"
       />
       <Navbar />
