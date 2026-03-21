@@ -151,7 +151,7 @@ const Apply = () => {
               </div>
 
               <div className="space-y-3 pt-8 border-t border-primary-foreground/8">
-                <h3 className="font-display text-sm font-semibold text-primary-foreground">CorporateLab</h3>
+                <h3 className="font-display text-sm font-semibold text-primary-foreground">Corporate Lab</h3>
                 <p className="text-primary-foreground/35 text-sm font-light">
                   Building AI-powered capital intelligence for the next generation of founders.
                 </p>
