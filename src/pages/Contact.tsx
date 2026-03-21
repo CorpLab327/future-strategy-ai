@@ -118,7 +118,7 @@ const Contact = () => {
               <div className="mt-10 bg-ice/5 border border-ice/15 rounded-xl p-6">
                 <div className="flex items-center gap-2 mb-2">
                   <Rocket size={16} className="text-ice" />
-                  <span className="font-display text-sm font-semibold text-primary-foreground">CorporateLab Incubation Program</span>
+                  <span className="font-display text-sm font-semibold text-primary-foreground">Corporate Lab Incubation Program</span>
                   <span className="text-[9px] bg-ice/15 text-ice px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider">Coming Soon</span>
                 </div>
                 <p className="text-primary-foreground/35 text-sm font-light mb-4">

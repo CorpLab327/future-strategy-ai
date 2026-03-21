@@ -787,7 +787,7 @@ const Diagnostic = () => {
                         >
                           <div className="flex items-center justify-center gap-2 mb-1">
                             <Globe size={13} className="text-ice" />
-                            <span className="font-display text-xs font-semibold text-white">CorporateLab</span>
+                            <span className="font-display text-xs font-semibold text-white">Corporate Lab</span>
                           </div>
                           <p className="text-[11px] text-white/30">info@corporatelab.io · +852 9873 8988 · Global coverage</p>
                         </motion.div>
