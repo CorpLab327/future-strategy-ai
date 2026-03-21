@@ -52,7 +52,7 @@ const Infrastructure = () => {
               Infrastructure <span className="text-gradient-accent">Development</span>
             </h1>
             <p className="text-primary-foreground/50 text-lg leading-relaxed font-light mb-8">
-              Building acquisition, renovation, solar farms, and large-scale renewable energy projects across global markets.
+              Building acquisition consulting, renovation advisory, solar farms, and large-scale renewable energy strategy across global markets.
             </p>
             <Link
               to="/contact"
