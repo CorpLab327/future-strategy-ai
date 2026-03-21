@@ -87,7 +87,7 @@ const ConnectFormSection = () => {
           >
             <span className="text-accent text-[11px] font-semibold tracking-widest uppercase">Connect</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mt-2 mb-4 leading-tight">
-              Let's Build Together
+              Connect with the Lab
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-8 font-light">
               Whether you're exploring AI infrastructure, Hong Kong real estate, or a Nasdaq listing — start the conversation here.
