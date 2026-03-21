@@ -216,7 +216,7 @@ const Contact = () => {
             className="text-center mb-10"
           >
             <h2 className="font-display text-2xl font-bold text-foreground mb-2">Global Service Coverage</h2>
-            <p className="text-muted-foreground text-sm font-light">CorporateLab works with founders and companies worldwide.</p>
+            <p className="text-muted-foreground text-sm font-light">Corporate Lab works with founders and companies worldwide.</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0 }}

@@ -838,7 +838,8 @@ const Diagnostic = () => {
             </div>
 
             <p className="text-white/10 text-xs text-center mt-6 tracking-wide">
-              Your data is confidential and will only be used to generate your diagnostic report.
+              Your data is confidential and handled in accordance with Hong Kong's Personal Data (Privacy) Ordinance (PDPO). It will only be used to generate your diagnostic report.
+            </p>
             </p>
           </div>
         </div>
