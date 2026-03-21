@@ -8,23 +8,23 @@ import SEOHead from "@/components/SEOHead";
 const services = [
   {
     icon: Building2,
-    title: "Building Acquisition",
-    description: "Strategic property acquisition for commercial and residential developments. End-to-end support from deal sourcing to closing.",
+    title: "Building Acquisition Consulting",
+    description: "Strategic property acquisition consulting for commercial and residential developments. End-to-end advisory from deal sourcing strategy to closing guidance.",
   },
   {
     icon: Wrench,
-    title: "Renovation Projects",
-    description: "Value-add renovation and repositioning of existing assets. Transforming underperforming properties into high-yield investments.",
+    title: "Renovation Project Advisory",
+    description: "Consulting on value-add renovation and repositioning of existing assets. We advise on transforming underperforming properties into high-yield opportunities.",
   },
   {
     icon: Sun,
-    title: "Solar Energy Infrastructure",
-    description: "Development and deployment of solar farm projects. Clean energy generation with attractive long-term returns.",
+    title: "Solar Energy Consulting",
+    description: "Strategic consulting on solar farm project planning and development. Clean energy advisory with attractive long-term return projections.",
   },
   {
     icon: Zap,
-    title: "Large-Scale Energy Projects",
-    description: "Renewable energy infrastructure at scale. From project planning through construction to operational management.",
+    title: "Large-Scale Energy Advisory",
+    description: "Consulting on renewable energy infrastructure at scale. From project planning guidance through construction advisory to operational strategy.",
   },
 ];
 
