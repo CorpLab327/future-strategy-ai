@@ -127,7 +127,7 @@ const Apply = () => {
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl font-bold text-primary-foreground leading-[1.08] mb-6">
-                Apply to CorporateLab{" "}
+                Apply to Corporate Lab{" "}
                 <span className="text-gradient-accent">Incubator</span>
               </h1>
 
