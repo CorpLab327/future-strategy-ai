@@ -719,7 +719,7 @@ const Diagnostic = () => {
                         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
                           <h2 className="font-display text-2xl font-bold text-white mb-2">Analysis Complete</h2>
                           <p className="text-white/50 text-sm font-light max-w-md mx-auto leading-relaxed">
-                            Your CorporateLab AI Business Diagnostic report has been generated and sent to your email.
+                            Your Corporate Lab AI Business Diagnostic report has been generated and sent to your email.
                           </p>
                           <p className="text-ice/60 text-xs mt-3 font-medium">{formData.email}</p>
                         </motion.div>
