@@ -53,7 +53,9 @@ const ConnectFormSection = () => {
             email: form.email,
             phone: form.phone,
             pillar_interest: form.pillar_interest,
+            message: form.message,
             calculator_data: null,
+          },
         });
       } catch (emailErr) {
         console.error("Email notification failed:", emailErr);
