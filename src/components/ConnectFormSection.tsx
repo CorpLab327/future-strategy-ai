@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { useCalculatorData } from "@/components/PerformanceEnginesSection";
+
 
 const pillarOptions = [
   "AI & Infrastructure",
@@ -22,7 +22,7 @@ const ConnectFormSection = () => {
     pillar_interest: "",
     message: "",
   });
-  const { calculatorData } = useCalculatorData();
+  
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -40,7 +40,7 @@ const ConnectFormSection = () => {
         phone: form.phone || null,
         pillar_interest: form.pillar_interest || null,
         message: form.message || null,
-        calculator_data: calculatorData as any,
+        calculator_data: null,
       });
 
       if (error) throw error;
@@ -54,7 +54,7 @@ const ConnectFormSection = () => {
             phone: form.phone,
             pillar_interest: form.pillar_interest,
             message: form.message,
-            calculator_data: calculatorData,
+            calculator_data: null,
           },
         });
       } catch (emailErr) {
@@ -161,12 +161,6 @@ const ConnectFormSection = () => {
                   </div>
                 </div>
 
-                {calculatorData && (
-                  <div className="bg-accent/5 border border-accent/15 rounded-md px-4 py-3">
-                    <p className="text-[10px] text-accent font-semibold uppercase tracking-widest mb-1">Calculator Data Attached</p>
-                    <p className="text-xs text-muted-foreground font-light">{calculatorData.tool} results will be included with your enquiry.</p>
-                  </div>
-                )}
 
                 <div>
                   <label className="text-[11px] font-medium text-card-foreground mb-1.5 block uppercase tracking-wider">Message</label>

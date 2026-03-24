@@ -1,8 +1,8 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ServicesSection from "@/components/ServicesSection";
-import PerformanceEnginesSection from "@/components/PerformanceEnginesSection";
-import { CalculatorDataProvider } from "@/components/PerformanceEnginesSection";
+import VentureArchitect from "@/components/VentureArchitect";
+import { VentureDataProvider } from "@/components/VentureArchitect";
 import LiveSolarWidget from "@/components/LiveSolarWidget";
 import NasdaqRoadmap from "@/components/NasdaqRoadmap";
 import EcosystemSection from "@/components/EcosystemSection";
@@ -30,7 +30,7 @@ const jsonLd = {
 
 const Index = () => {
   return (
-    <CalculatorDataProvider>
+    <VentureDataProvider>
       <div className="min-h-screen">
         <SEOHead
           title="Suenos Group | AI, Infrastructure & Capital Markets"
@@ -41,7 +41,7 @@ const Index = () => {
         <Navbar />
         <HeroSection />
         <ServicesSection />
-        <PerformanceEnginesSection />
+        <VentureArchitect />
         <LiveSolarWidget />
         <NasdaqRoadmap />
         <FounderSection />
@@ -52,7 +52,7 @@ const Index = () => {
         <TheVault />
         <Footer />
       </div>
-    </CalculatorDataProvider>
+    </VentureDataProvider>
   );
 };
 
