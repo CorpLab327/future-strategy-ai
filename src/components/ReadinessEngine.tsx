@@ -198,7 +198,7 @@ const ReadinessEngine = () => {
               >
                 <div className="mb-6">
                   {isFit ? (
-                    <CheckCircle size={48} className="text-green-400 mx-auto" />
+                    <CheckCircle size={48} className="text-accent mx-auto" />
                   ) : (
                     <XCircle size={48} className="text-muted-foreground mx-auto" />
                   )}
