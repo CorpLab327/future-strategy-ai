@@ -1,8 +1,8 @@
 import VCNavbar from "@/components/VCNavbar";
 import VCHero from "@/components/VCHero";
-import IndustryFocusSection from "@/components/IndustryFocusSection";
-import DeploymentStages from "@/components/DeploymentStages";
-import ReadinessEngine from "@/components/ReadinessEngine";
+import O2OTrinity from "@/components/O2OTrinity";
+import APACBridge from "@/components/APACBridge";
+import NexusDiagnostic from "@/components/NexusDiagnostic";
 import VCFooter from "@/components/VCFooter";
 import SEOHead from "@/components/SEOHead";
 
@@ -10,7 +10,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Corporate Lab",
-  description: "Capital fund deploying into AI-native systems and critical infrastructure.",
+  description: "Strategic Infrastructure Foundry deploying sovereign capital into AI, physical infrastructure, and renewable energy.",
   url: "https://corporatelab.io",
 };
 
@@ -18,16 +18,16 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <SEOHead
-        title="Corporate Lab | Fueling the Backbone of Intelligence"
-        description="Capital fund deploying into AI-native systems and the critical infrastructure that powers them — from autonomous agents to compute orchestration."
+        title="Corporate Lab | Architecting the Global O2O Ecosystem"
+        description="The Foundry — deploying sovereign capital into the synthesis of AI Intelligence, Physical Infrastructure, and Renewable Energy across the APAC-Global axis."
         path="/"
         jsonLd={jsonLd}
       />
       <VCNavbar />
       <VCHero />
-      <IndustryFocusSection />
-      <DeploymentStages />
-      <ReadinessEngine />
+      <O2OTrinity />
+      <APACBridge />
+      <NexusDiagnostic />
       <VCFooter />
     </div>
   );

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,69 +6,70 @@
 
 @layer base {
   :root {
-    --background: 225 67% 5%;
-    --foreground: 210 20% 95%;
+    --background: 0 0% 0.4%;
+    --foreground: 0 0% 95%;
 
-    --card: 225 50% 8%;
-    --card-foreground: 210 20% 95%;
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 225 50% 8%;
-    --popover-foreground: 210 20% 95%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 95%;
 
-    --primary: 210 20% 95%;
-    --primary-foreground: 225 67% 5%;
+    --primary: 120 100% 54%;
+    --primary-foreground: 0 0% 0%;
 
-    --secondary: 225 30% 14%;
-    --secondary-foreground: 210 20% 85%;
+    --secondary: 0 0% 7%;
+    --secondary-foreground: 0 0% 70%;
 
-    --muted: 225 25% 16%;
-    --muted-foreground: 215 15% 55%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 50%;
 
-    --accent: 210 15% 70%;
-    --accent-foreground: 225 67% 5%;
+    --accent: 120 100% 54%;
+    --accent-foreground: 0 0% 0%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 225 20% 14%;
-    --input: 225 20% 14%;
-    --ring: 210 15% 70%;
+    --border: 0 0% 12%;
+    --input: 0 0% 12%;
+    --ring: 120 100% 54%;
 
     --radius: 0.5rem;
 
     /* Core palette */
-    --navy: 225 67% 5%;
-    --navy-mid: 225 35% 14%;
-    --navy-light: 220 20% 30%;
-    --silver: 210 15% 70%;
-    --silver-light: 210 15% 82%;
-    --silver-muted: 210 10% 50%;
-    --slate: 215 15% 55%;
-    --surface: 225 50% 8%;
-    --surface-elevated: 225 35% 11%;
+    --obsidian: 0 0% 0.4%;
+    --energy-green: 120 100% 54%;
+    --energy-green-dim: 120 80% 35%;
+    --data-blue: 185 100% 50%;
+    --data-blue-dim: 185 80% 30%;
+    --slate: 0 0% 50%;
+    --surface: 0 0% 3%;
+    --surface-elevated: 0 0% 6%;
 
-    --gradient-hero: linear-gradient(160deg, hsl(225 67% 5%) 0%, hsl(225 55% 7%) 50%, hsl(225 67% 5%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(210 15% 70%) 0%, hsl(210 20% 82%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(225 50% 8%) 0%, hsl(225 35% 11%) 100%);
-    --gradient-glow: radial-gradient(ellipse at 50% 0%, hsl(210 15% 70% / 0.06) 0%, transparent 60%);
-    --gradient-navy: linear-gradient(180deg, hsl(225 67% 5%) 0%, hsl(225 55% 8%) 100%);
+    --gradient-hero: linear-gradient(160deg, hsl(0 0% 0.4%) 0%, hsl(0 0% 2%) 50%, hsl(0 0% 0.4%) 100%);
+    --gradient-green: linear-gradient(135deg, hsl(120 100% 54%) 0%, hsl(120 80% 40%) 100%);
+    --gradient-blue: linear-gradient(135deg, hsl(185 100% 50%) 0%, hsl(185 80% 35%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 3%) 0%, hsl(0 0% 6%) 100%);
+    --gradient-glow-green: radial-gradient(ellipse at 50% 0%, hsl(120 100% 54% / 0.08) 0%, transparent 60%);
+    --gradient-glow-blue: radial-gradient(ellipse at 50% 50%, hsl(185 100% 50% / 0.06) 0%, transparent 60%);
 
-    --shadow-card: 0 1px 3px 0 hsl(0 0% 0% / 0.3), 0 4px 16px -2px hsl(0 0% 0% / 0.2);
-    --shadow-elevated: 0 4px 12px -2px hsl(0 0% 0% / 0.4), 0 16px 40px -4px hsl(0 0% 0% / 0.3);
-    --shadow-accent: 0 4px 20px -4px hsl(210 15% 70% / 0.2);
+    --shadow-card: 0 1px 3px 0 hsl(0 0% 0% / 0.5), 0 4px 16px -2px hsl(0 0% 0% / 0.4);
+    --shadow-elevated: 0 4px 12px -2px hsl(0 0% 0% / 0.6), 0 16px 40px -4px hsl(0 0% 0% / 0.5);
+    --shadow-green: 0 0 30px -5px hsl(120 100% 54% / 0.2);
+    --shadow-blue: 0 0 30px -5px hsl(185 100% 50% / 0.2);
 
     --font-display: 'Space Grotesk', system-ui, sans-serif;
-    --font-body: 'Inter', system-ui, sans-serif;
-    --font-serif: Georgia, serif;
+    --font-body: 'Space Grotesk', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
 
-    --sidebar-background: 225 50% 8%;
-    --sidebar-foreground: 210 20% 95%;
-    --sidebar-primary: 210 15% 70%;
-    --sidebar-primary-foreground: 225 67% 5%;
-    --sidebar-accent: 225 35% 14%;
-    --sidebar-accent-foreground: 210 20% 85%;
-    --sidebar-border: 225 20% 14%;
-    --sidebar-ring: 210 15% 70%;
+    --sidebar-background: 0 0% 3%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 120 100% 54%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 7%;
+    --sidebar-accent-foreground: 0 0% 70%;
+    --sidebar-border: 0 0% 12%;
+    --sidebar-ring: 120 100% 54%;
   }
 }
 
@@ -88,8 +89,23 @@
 }
 
 @layer utilities {
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-gradient-green {
+    background: var(--gradient-green);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-blue {
+    background: var(--gradient-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
   .text-gradient-accent {
-    background: var(--gradient-accent);
+    background: var(--gradient-green);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -97,17 +113,14 @@
   .bg-hero {
     background: var(--gradient-hero);
   }
-  .bg-gradient-accent {
-    background: var(--gradient-accent);
-  }
   .bg-gradient-subtle {
     background: var(--gradient-subtle);
   }
-  .bg-gradient-glow {
-    background: var(--gradient-glow);
+  .bg-gradient-glow-green {
+    background: var(--gradient-glow-green);
   }
-  .bg-gradient-navy {
-    background: var(--gradient-navy);
+  .bg-gradient-glow-blue {
+    background: var(--gradient-glow-blue);
   }
   .shadow-card {
     box-shadow: var(--shadow-card);
@@ -115,29 +128,62 @@
   .shadow-elevated {
     box-shadow: var(--shadow-elevated);
   }
-  .shadow-accent {
-    box-shadow: var(--shadow-accent);
+  .shadow-green {
+    box-shadow: var(--shadow-green);
   }
-  .glass {
-    background: hsl(225 50% 8% / 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid hsl(225 20% 14% / 0.6);
+  .shadow-blue {
+    box-shadow: var(--shadow-blue);
   }
-  .glass-light {
-    background: hsl(225 50% 8% / 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid hsl(225 20% 14% / 0.8);
+
+  /* Pulse border animation */
+  @keyframes pulse-border-green {
+    0%, 100% { border-color: hsl(120 100% 54% / 0.15); box-shadow: 0 0 0 0 hsl(120 100% 54% / 0); }
+    50% { border-color: hsl(120 100% 54% / 0.4); box-shadow: 0 0 20px -5px hsl(120 100% 54% / 0.15); }
   }
-  .glow-accent {
-    box-shadow: 0 0 20px -4px hsl(210 15% 70% / 0.15), 0 0 60px -8px hsl(210 15% 70% / 0.08);
+  @keyframes pulse-border-blue {
+    0%, 100% { border-color: hsl(185 100% 50% / 0.15); box-shadow: 0 0 0 0 hsl(185 100% 50% / 0); }
+    50% { border-color: hsl(185 100% 50% / 0.4); box-shadow: 0 0 20px -5px hsl(185 100% 50% / 0.15); }
   }
-  .hover-lift {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  .pulse-green {
+    animation: pulse-border-green 3s ease-in-out infinite;
   }
-  .hover-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-elevated);
+  .pulse-blue {
+    animation: pulse-border-blue 3s ease-in-out infinite;
+  }
+
+  .glass-dark {
+    background: hsl(0 0% 3% / 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(0 0% 12% / 0.6);
+  }
+  .bento-card {
+    @apply bg-card border border-border rounded-lg p-6 sm:p-8 transition-all duration-500;
+  }
+  .bento-card:hover {
+    border-color: hsl(120 100% 54% / 0.3);
+    box-shadow: 0 0 30px -8px hsl(120 100% 54% / 0.1);
+  }
+  .btn-override {
+    @apply relative overflow-hidden font-mono text-xs tracking-[0.15em] uppercase font-semibold px-8 py-3.5 rounded-sm transition-all duration-300;
+    background: hsl(120 100% 54%);
+    color: hsl(0 0% 0%);
+  }
+  .btn-override:hover {
+    box-shadow: 0 0 30px -5px hsl(120 100% 54% / 0.4);
+    transform: translateY(-1px);
+  }
+  .btn-override::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.15), transparent);
+    transition: left 0.5s;
+  }
+  .btn-override:hover::after {
+    left: 100%;
   }
 }
