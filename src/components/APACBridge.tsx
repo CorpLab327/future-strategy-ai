@@ -110,13 +110,15 @@ const APACBridge = () => {
           className="text-center mb-16"
         >
           <p className="font-mono text-[10px] tracking-[0.4em] uppercase text-primary/60 mb-4">
-            [ Global Deployment Matrix ]
+            [ The APAC-Global Bridge ]
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
-            The APAC-Global Axis
+            The Infrastructure Launchpad
           </h2>
-          <p className="text-muted-foreground text-sm max-w-lg mx-auto mt-4 font-light leading-relaxed">
-            The infrastructure launchpad bridging APAC innovation to global markets.
+          <p className="text-muted-foreground text-sm max-w-xl mx-auto mt-4 font-light leading-relaxed">
+            The O2O shift is happening fastest in the APAC region. We provide the localized technical alpha 
+            and the global sovereign capital pathways necessary for projects to transition from a regional Seed round 
+            to a global Series A powerhouse.
           </p>
         </motion.div>
 

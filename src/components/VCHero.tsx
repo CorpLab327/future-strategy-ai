@@ -107,10 +107,19 @@ const VCHero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-12 font-light"
+          className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-6 font-light"
         >
-          We specialize in the synthesis of AI Intelligence, Physical Infrastructure, and Renewable Energy. 
-          Bridging the gap from Seed to Series A for projects with APAC-Global ambitions.
+          We do not simply manage capital — we architect the foundations of the next industrial era. 
+          An Infrastructure Foundry forging the links between Artificial Intelligence and the Renewable Energy sources that power it.
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.38 }}
+          className="font-mono text-[10px] tracking-wider text-muted-foreground/60 max-w-xl mx-auto mb-12"
+        >
+          Scaling O2O ecosystems that are resilient, sustainable, and globally dominant.
         </motion.p>
 
         <motion.div

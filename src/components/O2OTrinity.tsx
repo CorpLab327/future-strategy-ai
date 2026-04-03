@@ -47,13 +47,14 @@ const O2OTrinity = () => {
           className="text-center mb-20"
         >
           <p className="font-mono text-[10px] tracking-[0.4em] uppercase text-primary/60 mb-4">
-            [ The O2O Trinity ]
+            [ Why O2O? ]
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
-            Three Vectors. One Ecosystem.
+            The Brain, The Body, The Power.
           </h2>
-          <p className="text-muted-foreground text-sm max-w-lg mx-auto mt-4 font-light leading-relaxed">
-            The convergence of digital intelligence, physical infrastructure, and renewable energy.
+          <p className="text-muted-foreground text-sm max-w-xl mx-auto mt-4 font-light leading-relaxed">
+            Software (AI) is the brain, but Infrastructure and Energy are the body. The most valuable projects 
+            bridge the digital-physical divide, creating a self-sustaining loop of intelligence and power.
           </p>
         </motion.div>
 
