@@ -17,7 +17,8 @@ const jsonLd = {
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen relative">
+      <EnergyGrid />
       <SEOHead
         title="Corporate Lab | Architecting the Global O2O Ecosystem"
         description="The Foundry — deploying sovereign capital into the synthesis of AI Intelligence, Physical Infrastructure, and Renewable Energy across the APAC-Global axis."
