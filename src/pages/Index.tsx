@@ -4,6 +4,7 @@ import O2OTrinity from "@/components/O2OTrinity";
 import APACBridge from "@/components/APACBridge";
 import NexusDiagnostic from "@/components/NexusDiagnostic";
 import VCFooter from "@/components/VCFooter";
+import EnergyGrid from "@/components/EnergyGrid";
 import SEOHead from "@/components/SEOHead";
 
 const jsonLd = {
