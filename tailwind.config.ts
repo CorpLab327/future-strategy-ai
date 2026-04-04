@@ -52,41 +52,11 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        navy: {
-          DEFAULT: "hsl(var(--navy))",
-          mid: "hsl(var(--navy-mid))",
-          light: "hsl(var(--navy-light))",
-        },
-        ice: {
-          DEFAULT: "hsl(var(--ice))",
-          light: "hsl(var(--ice-light))",
-          muted: "hsl(var(--ice-muted))",
-        },
-        orange: {
-          DEFAULT: "hsl(var(--orange))",
-          light: "hsl(var(--orange-light))",
-          muted: "hsl(var(--orange-muted))",
-        },
-        cyan: {
-          DEFAULT: "hsl(var(--cyan))",
-          light: "hsl(var(--cyan-light))",
-        },
-        slate: {
-          custom: "hsl(var(--slate))",
-        },
-        purple: {
-          DEFAULT: "hsl(var(--purple))",
-          light: "hsl(var(--purple-light))",
-        },
+        "electric-blue": "hsl(var(--electric-blue))",
+        "energy-orange": "hsl(var(--energy-orange))",
         surface: {
           DEFAULT: "hsl(var(--surface))",
           elevated: "hsl(var(--surface-elevated))",
-        },
-        diag: {
-          bg: "hsl(var(--diag-bg))",
-          card: "hsl(var(--diag-card))",
-          border: "hsl(var(--diag-border))",
-          text: "hsl(var(--diag-text))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
