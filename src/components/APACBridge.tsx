@@ -113,9 +113,8 @@ const APACBridge = () => {
             The Infrastructure Launchpad
           </h2>
           <p className="text-muted-foreground text-sm max-w-xl mx-auto mt-4 font-light leading-relaxed">
-            The O2O shift is happening fastest in the APAC region. We provide the localized technical alpha 
-            and global sovereign capital pathways for projects transitioning from a regional Seed round 
-            to a global Series A powerhouse.
+            We provide the infrastructure launchpad, enabling projects to transition from a regional 
+            Seed round in APAC to a global Series A powerhouse.
           </p>
         </motion.div>
 
