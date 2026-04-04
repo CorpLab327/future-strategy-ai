@@ -110,8 +110,9 @@ const VCHero = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-6 font-light"
         >
-          A Strategic Foundry forging the nexus of AI, Infrastructure, and Renewable Energy. 
-          Scaling Seed to Series A ventures across the APAC-Global axis.
+          We are not simply a fund — we are a Strategic Infrastructure Foundry. We forge the critical links 
+          between Artificial Intelligence and the Renewable Energy sources that power it, creating resilient 
+          O2O ecosystems. Bridging Seed to Series A across the APAC-Global axis.
         </motion.p>
 
         <motion.div

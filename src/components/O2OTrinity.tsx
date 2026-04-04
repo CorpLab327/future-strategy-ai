@@ -6,10 +6,10 @@ const pillars = [
   {
     icon: Brain,
     id: "ai",
-    title: "AI & Intelligence",
+    title: "Digital Intelligence",
     tagline: "Autonomous Logic Layer",
-    description: "Autonomous logic, LLM infrastructure, and AI-native enterprise workflows that transform raw data into operational intelligence.",
-    specs: ["LLM Infrastructure", "Decision Engines", "Autonomous Agents", "Enterprise AI Workflows"],
+    description: "Autonomous logic, decision-engines, and AI-native enterprise workflows that transform raw data into operational intelligence.",
+    specs: ["Decision Engines", "Autonomous Agents", "AI-Native Workflows", "LLM Infrastructure"],
     colorClass: "blue" as const,
   },
   {
@@ -17,8 +17,8 @@ const pillars = [
     id: "infra",
     title: "Physical Infrastructure",
     tagline: "Edge Compute & Data Orchestration",
-    description: "High-density compute, edge infrastructure, and data orchestration — the physical backbone of the intelligence economy.",
-    specs: ["Edge Computing", "Data Orchestration", "Global Connectivity", "Compute Optimization"],
+    description: "Edge computing, data orchestration, and high-density compute stacks — the physical backbone of the intelligence economy.",
+    specs: ["Edge Computing", "Data Orchestration", "High-Density Compute", "Global Connectivity"],
     colorClass: "orange" as const,
   },
   {
@@ -26,8 +26,8 @@ const pillars = [
     id: "energy",
     title: "Sustainable Power",
     tagline: "Renewable Energy Grid",
-    description: "Powering the future through renewable energy grids and power-to-compute synergy. Clean energy meets critical infrastructure.",
-    specs: ["Solar Infrastructure", "Grid Optimization", "Energy Storage", "Power-to-Compute"],
+    description: "Renewable energy integration, efficient grids, and power-to-compute synergy. Clean energy meets critical infrastructure.",
+    specs: ["Renewable Integration", "Efficient Grids", "Energy Storage", "Power-to-Compute"],
     colorClass: "blue" as const,
   },
 ];
