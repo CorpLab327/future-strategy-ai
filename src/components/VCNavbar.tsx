@@ -19,13 +19,13 @@ const VCNavbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-dark">
+    <nav className="fixed top-0 left-0 right-0 z-50 glass-light">
       <div className="container flex items-center justify-between h-16 md:h-[72px] max-w-6xl px-6">
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="font-display text-lg font-bold text-foreground tracking-tight"
         >
-          Corporate<span className="text-gradient-green">Lab</span>
+          Corporate<span className="text-gradient-blue">Lab</span>
           <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground block -mt-1">THE FOUNDRY</span>
         </button>
 

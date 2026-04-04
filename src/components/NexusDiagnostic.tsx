@@ -22,9 +22,9 @@ const questions: Question[] = [
     ],
   },
   {
-    title: "Scale Horizon",
+    title: "Target Market",
     subtitle: "Define your expansion trajectory.",
-    systemLabel: "SCALE_VECTOR",
+    systemLabel: "MARKET_VECTOR",
     options: [
       { label: "APAC Expansion — Regional dominance across Asia-Pacific", score: 3 },
       { label: "Global Dominance — Full-spectrum international deployment", score: 4 },
@@ -92,9 +92,11 @@ const NexusDiagnostic = () => {
     setComplete(false);
   };
 
+  const progressPercent = complete ? 100 : (step / questions.length) * 100;
+
   return (
-    <section id="diagnostic" className="py-32 relative">
-      <div className="absolute inset-0 bg-gradient-glow-blue opacity-20" />
+    <section id="diagnostic" className="py-32 relative bg-gradient-subtle">
+      <div className="absolute inset-0 bg-gradient-glow-orange opacity-30" />
       <div className="container max-w-3xl px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -103,7 +105,7 @@ const NexusDiagnostic = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <p className="font-mono text-[10px] tracking-[0.4em] uppercase text-[hsl(185,100%,50%)]/60 mb-4">
+          <p className="font-mono text-[10px] tracking-[0.4em] uppercase text-accent/70 mb-4">
             [ Nexus Diagnostic ]
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
@@ -115,20 +117,17 @@ const NexusDiagnostic = () => {
         </motion.div>
 
         <div className="bento-card">
-          {/* Progress */}
-          <div className="flex gap-2 mb-8">
-            {questions.map((_, i) => (
-              <div
-                key={i}
-                className={`h-1 flex-1 rounded-full transition-all duration-500 ${
-                  i < (complete ? questions.length : step)
-                    ? "bg-primary"
-                    : i === step && !complete
-                    ? "bg-primary/30"
-                    : "bg-border"
-                }`}
-              />
-            ))}
+          {/* Animated progress bar - blue to orange */}
+          <div className="relative h-1.5 rounded-full bg-secondary mb-10 overflow-hidden">
+            <motion.div
+              className="absolute top-0 left-0 h-full rounded-full"
+              style={{
+                background: `linear-gradient(90deg, hsl(211 100% 50%), hsl(24 100% 50%))`,
+              }}
+              initial={{ width: "0%" }}
+              animate={{ width: `${progressPercent}%` }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+            />
           </div>
 
           <AnimatePresence mode="wait">
@@ -141,7 +140,7 @@ const NexusDiagnostic = () => {
                 transition={{ duration: 0.3 }}
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-primary/50 bg-primary/5 border border-primary/10 px-3 py-1 rounded-sm">
+                  <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-primary bg-primary/8 border border-primary/15 px-3 py-1.5 rounded-md">
                     {questions[step].systemLabel}
                   </span>
                   <span className="font-mono text-[9px] tracking-wider text-muted-foreground">
@@ -161,10 +160,10 @@ const NexusDiagnostic = () => {
                     <button
                       key={i}
                       onClick={() => setSelected(i)}
-                      className={`w-full text-left p-4 rounded-sm border transition-all duration-300 ${
+                      className={`w-full text-left p-4 rounded-lg border transition-all duration-300 ${
                         selected === i
-                          ? "border-primary/50 bg-primary/5 shadow-green"
-                          : "border-border bg-secondary/30 hover:border-primary/20"
+                          ? "border-primary/40 bg-primary/5 shadow-blue"
+                          : "border-border bg-secondary/20 hover:border-primary/20 hover:bg-secondary/40"
                       }`}
                     >
                       <span
@@ -190,7 +189,7 @@ const NexusDiagnostic = () => {
                   <button
                     onClick={handleNext}
                     disabled={selected === null}
-                    className="btn-override disabled:opacity-30"
+                    className="btn-primary disabled:opacity-30"
                   >
                     {step === questions.length - 1 ? "Run Analysis" : "Next Scan"}
                     <ArrowRight size={14} className="inline ml-2" />
@@ -208,10 +207,16 @@ const NexusDiagnostic = () => {
                 {/* Compatibility Gauge */}
                 <div className="relative w-40 h-40 mx-auto mb-8">
                   <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
-                    <circle cx="60" cy="60" r="52" fill="none" stroke="hsl(0 0% 12%)" strokeWidth="4" />
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="hsl(220 13% 91%)" strokeWidth="4" />
+                    <defs>
+                      <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="hsl(211 100% 50%)" />
+                        <stop offset="100%" stopColor="hsl(24 100% 50%)" />
+                      </linearGradient>
+                    </defs>
                     <motion.circle
                       cx="60" cy="60" r="52" fill="none"
-                      stroke={isHighFit ? "hsl(120 100% 54%)" : "hsl(185 100% 50%)"}
+                      stroke="url(#gauge-gradient)"
                       strokeWidth="4"
                       strokeLinecap="round"
                       strokeDasharray={`${2 * Math.PI * 52}`}
@@ -237,7 +242,7 @@ const NexusDiagnostic = () => {
                   {isHighFit ? (
                     <Shield size={28} className="text-primary mx-auto mb-3" />
                   ) : (
-                    <AlertTriangle size={28} className="text-[hsl(185,100%,50%)] mx-auto mb-3" />
+                    <AlertTriangle size={28} className="text-accent mx-auto mb-3" />
                   )}
                 </div>
 
@@ -249,21 +254,18 @@ const NexusDiagnostic = () => {
                     ? "Your project demonstrates strong alignment with the Corporate Lab O2O Ecosystem across sector, scale, and integration metrics."
                     : "Your current stage suggests continued development before formal engagement. The Foundry remains open as you progress toward Nexus-readiness."}
                 </p>
-                <p className="font-mono text-[10px] tracking-wider text-muted-foreground/50 mb-8">
+                <p className="font-mono text-[10px] tracking-wider text-muted-foreground/60 mb-8">
                   SCORE: {totalScore}/{maxScore} // COMPATIBILITY: {compatibility}%
                 </p>
 
                 <div className="flex flex-col sm:flex-row justify-center gap-3">
                   {isHighFit && (
-                    <a href="#contact" className="btn-override">
+                    <a href="#contact" className="btn-primary">
                       Request Technical Deep-Dive
                       <ArrowRight size={14} className="inline ml-2" />
                     </a>
                   )}
-                  <button
-                    onClick={handleReset}
-                    className="font-mono text-xs tracking-[0.15em] uppercase font-semibold px-6 py-3.5 rounded-sm border border-border text-muted-foreground hover:text-foreground transition-all"
-                  >
+                  <button onClick={handleReset} className="btn-secondary">
                     Re-Run Diagnostic
                   </button>
                 </div>
