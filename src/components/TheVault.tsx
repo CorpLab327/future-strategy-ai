@@ -64,11 +64,10 @@ const TheVault = () => {
         return;
       }
       try {
-        const { count, error } = await supabase
-          .from("vault_access")
-          .select("id", { count: "exact", head: true })
-          .eq("email", vaultEmail);
-        if (!error && count && count > 0) {
+        const { data, error } = await supabase.rpc("check_vault_email", {
+          p_email: vaultEmail,
+        });
+        if (!error && data === true) {
           setUnlocked(true);
         } else {
           localStorage.removeItem("vault_access_email");
