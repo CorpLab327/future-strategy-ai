@@ -60,14 +60,14 @@ const Footer = () => {
         {/* Legal compliance disclaimer */}
         <div className="pt-6 pb-6 border-t border-border mb-4">
           <p className="text-muted-foreground/50 text-[10px] leading-relaxed max-w-4xl">
-            Corporate Lab is a brand of Suenos Group Ltd. Suenos Group Ltd operates strictly as a strategic consultancy and referrer. We do not provide direct money exchange or regulated financial services. All financial, capital markets, and investment-related services described on this website are consultancy and referral services only. Suenos Group Ltd is not licensed as a money service operator, securities dealer, or investment adviser under Hong Kong law. Clients requiring regulated financial services will be referred to appropriately licensed third-party providers.
+            Corporate Lab Strategic Fund is a brand of Suenos Group Ltd. Suenos Group Ltd operates strictly as a strategic consultancy and referrer. We do not provide direct money exchange or regulated financial services. All financial, capital markets, and investment-related services described on this website are consultancy and referral services only. Suenos Group Ltd is not licensed as a money service operator, securities dealer, or investment adviser under Hong Kong law. Clients requiring regulated financial services will be referred to appropriately licensed third-party providers.
           </p>
         </div>
 
         <div className="pt-4 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="text-center sm:text-left">
             <p className="text-muted-foreground/70 text-xs tracking-wide">© 2026 Suenos Group Ltd. All rights reserved.</p>
-            <p className="text-muted-foreground/50 text-[10px] mt-1 tracking-wide">Corporate Lab is a product of Suenos Group Ltd</p>
+            <p className="text-muted-foreground/50 text-[10px] mt-1 tracking-wide">Corporate Lab Strategic Fund is a product of Suenos Group Ltd</p>
           </div>
           <div className="flex gap-6">
             {["Privacy Policy", "Terms of Service"].map((l) => (

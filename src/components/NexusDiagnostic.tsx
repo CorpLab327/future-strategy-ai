@@ -112,7 +112,7 @@ const NexusDiagnostic = () => {
             System Compatibility Scan
           </h2>
           <p className="text-muted-foreground text-sm max-w-lg mx-auto mt-4 font-light leading-relaxed">
-            Run a four-stage diagnostic to evaluate alignment with the Corporate Lab O2O Ecosystem.
+            Run a four-stage diagnostic to evaluate alignment with the Corporate Lab Strategic Fund O2O Ecosystem.
           </p>
         </motion.div>
 
@@ -251,7 +251,7 @@ const NexusDiagnostic = () => {
                 </h3>
                 <p className="text-muted-foreground text-sm max-w-md mx-auto mb-3 font-light leading-relaxed">
                   {isHighFit
-                    ? "Your project demonstrates strong alignment with the Corporate Lab O2O Ecosystem across sector, scale, and integration metrics."
+                    ? "Your project demonstrates strong alignment with the Corporate Lab Strategic Fund O2O Ecosystem across sector, scale, and integration metrics."
                     : "Your current stage suggests continued development before formal engagement. The Foundry remains open as you progress toward Nexus-readiness."}
                 </p>
                 <p className="font-mono text-[10px] tracking-wider text-muted-foreground/60 mb-8">

@@ -8,7 +8,7 @@ const VCFooter = () => {
               Corporate<span className="text-gradient-blue">Lab</span>
             </p>
             <p className="font-mono text-[9px] tracking-[0.3em] uppercase text-muted-foreground mb-6">
-              The Foundry — by Suenos Group Co.
+              Strategic Fund — by Suenos Group Co.
             </p>
             <p className="text-muted-foreground text-sm font-light leading-relaxed max-w-sm">
               Architecting the convergence of AI Intelligence, Physical Infrastructure, and Renewable Energy 
@@ -30,7 +30,7 @@ const VCFooter = () => {
 
         <div className="pt-8 border-t border-border">
           <p className="font-mono text-[9px] text-muted-foreground/60 leading-relaxed max-w-4xl tracking-wider">
-            Corporate Lab is a brand of Suenos Group Ltd. Suenos Group Ltd operates strictly as a strategic consultancy and referrer. 
+            Corporate Lab Strategic Fund is a brand of Suenos Group Ltd. Suenos Group Ltd operates strictly as a strategic consultancy and referrer. 
             We do not provide direct money exchange or regulated financial services. All content is for informational purposes only 
             and does not constitute financial advice. Data is handled according to HK PDPO standards.
           </p>

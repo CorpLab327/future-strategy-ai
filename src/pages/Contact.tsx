@@ -59,8 +59,8 @@ const Contact = () => {
   return (
     <div className="min-h-screen">
       <SEOHead
-        title="Contact Corporate Lab | Book a Strategy Consultation"
-        description="Schedule a complimentary strategy consultation with Corporate Lab. Capital readiness, AI strategy, and infrastructure consulting for founders globally."
+        title="Contact Corporate Lab Strategic Fund | Book a Strategy Consultation"
+        description="Schedule a complimentary strategy consultation with Corporate Lab Strategic Fund. Capital readiness, AI strategy, and infrastructure consulting for founders globally."
         path="/contact"
       />
       <Navbar />
@@ -99,7 +99,7 @@ const Contact = () => {
               </div>
 
               <div className="space-y-4 pt-8 border-t border-primary-foreground/8">
-                <h3 className="font-display text-sm font-semibold text-primary-foreground">Corporate Lab</h3>
+                <h3 className="font-display text-sm font-semibold text-primary-foreground">Corporate Lab Strategic Fund</h3>
                 <div className="flex items-center gap-3">
                   <Mail size={14} className="text-ice" />
                   <a href="mailto:info@corporatelab.io" className="text-primary-foreground/40 text-sm font-light hover:text-ice transition-colors">info@corporatelab.io</a>
@@ -118,7 +118,7 @@ const Contact = () => {
               <div className="mt-10 bg-ice/5 border border-ice/15 rounded-xl p-6">
                 <div className="flex items-center gap-2 mb-2">
                   <Rocket size={16} className="text-ice" />
-                  <span className="font-display text-sm font-semibold text-primary-foreground">Corporate Lab Incubation Program</span>
+                  <span className="font-display text-sm font-semibold text-primary-foreground">Corporate Lab Strategic Fund Incubation Program</span>
                   <span className="text-[9px] bg-ice/15 text-ice px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider">Coming Soon</span>
                 </div>
                 <p className="text-primary-foreground/35 text-sm font-light mb-4">
@@ -208,7 +208,7 @@ const Contact = () => {
             className="text-center mb-10"
           >
             <h2 className="font-display text-2xl font-bold text-foreground mb-2">Global Service Coverage</h2>
-            <p className="text-muted-foreground text-sm font-light">Corporate Lab works with founders and companies worldwide.</p>
+            <p className="text-muted-foreground text-sm font-light">Corporate Lab Strategic Fund works with founders and companies worldwide.</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0 }}

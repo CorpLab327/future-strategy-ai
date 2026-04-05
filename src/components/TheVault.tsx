@@ -29,7 +29,7 @@ const vaultContent = [
   {
     category: "Case Study",
     title: "From Series B to Nasdaq in 18 Months: The Finex Story",
-    desc: "How Corporate Lab's capital advisory and investor matching shortened the IPO timeline by 40%.",
+    desc: "How Corporate Lab Strategic Fund's capital advisory and investor matching shortened the IPO timeline by 40%.",
     icon: BarChart3,
     readTime: "10 min read",
   },
