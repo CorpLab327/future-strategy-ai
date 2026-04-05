@@ -6,19 +6,19 @@ const stages = [
   {
     icon: Brain,
     label: "Online",
-    subtitle: "AI Data & Intelligence",
+    subtitle: "AI Models & Data Intelligence",
     color: "primary" as const,
   },
   {
     icon: Building2,
     label: "Offline",
-    subtitle: "Infrastructure & Energy",
+    subtitle: "Real-World Infrastructure & Energy",
     color: "accent" as const,
   },
   {
     icon: Zap,
-    label: "Online",
-    subtitle: "System Optimization",
+    label: "Back Online",
+    subtitle: "The Proprietary Feedback Loop",
     color: "primary" as const,
   },
 ];
@@ -114,14 +114,16 @@ const O2O2OVisualizer = () => {
           className="text-center mb-16"
         >
           <p className="text-xs font-medium text-primary tracking-widest uppercase mb-4">
-            The Loop
+            The Proprietary Moat
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
-            Online → Offline → Online
+            Online → Offline → <span className="text-gradient-accent">Back Online.</span>
           </h2>
-          <p className="text-muted-foreground text-base max-w-xl mx-auto mt-5 font-light leading-relaxed">
-            The O2O2O cycle: AI generates intelligence, infrastructure deploys it physically, 
-            and the feedback loop optimises the system — endlessly.
+          <p className="text-muted-foreground text-base max-w-2xl mx-auto mt-5 font-light leading-relaxed">
+            Most companies stop at putting AI into the real world. We don't. Real-world infrastructure 
+            generates proprietary data that flows back to make the AI smarter — creating a compounding 
+            feedback loop that becomes the venture's defensible moat and the foundation for a 
+            transformative Series B valuation.
           </p>
         </motion.div>
 
