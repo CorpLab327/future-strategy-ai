@@ -1,54 +1,50 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowLeft, Shield, AlertTriangle } from "lucide-react";
+import { ArrowRight, ArrowLeft, CheckCircle, RotateCcw } from "lucide-react";
 
 interface Question {
   title: string;
   subtitle: string;
-  systemLabel: string;
   options: { label: string; score: number }[];
 }
 
 const questions: Question[] = [
   {
-    title: "Deployment Sector",
-    subtitle: "Select your primary operational domain.",
-    systemLabel: "SECTOR_SCAN",
+    title: "Does your project bridge the Online/Offline divide?",
+    subtitle: "The O2O2O thesis targets ventures at the digital-physical intersection.",
     options: [
-      { label: "AI & Intelligence — Autonomous systems, LLMs, decision-engines", score: 3 },
-      { label: "Physical Infrastructure — Data centers, compute, connectivity", score: 3 },
-      { label: "Renewable Energy — Solar, grid optimization, sustainable compute", score: 3 },
-      { label: "Multi-Sector Convergence — O2O integration across domains", score: 4 },
+      { label: "Yes — our technology directly impacts physical infrastructure", score: 4 },
+      { label: "Partially — we augment offline operations with digital tools", score: 3 },
+      { label: "Not yet — but we have a clear roadmap for O2O integration", score: 2 },
+      { label: "No — we are purely digital", score: 1 },
     ],
   },
   {
-    title: "Target Market",
-    subtitle: "Define your expansion trajectory.",
-    systemLabel: "MARKET_VECTOR",
+    title: "Current Growth Stage?",
+    subtitle: "We invest from Seed through Series A, preparing for Series B.",
     options: [
-      { label: "APAC Expansion — Regional dominance across Asia-Pacific", score: 3 },
-      { label: "Global Dominance — Full-spectrum international deployment", score: 4 },
-      { label: "Local-First — Deep vertical in a single market", score: 2 },
+      { label: "Seed — Product-market fit achieved, first institutional round", score: 3 },
+      { label: "Series A — Scaling revenue and infrastructure", score: 4 },
+      { label: "Pre-Seed — Still in validation phase", score: 1 },
     ],
   },
   {
-    title: "O2O Integration",
-    subtitle: "How does your digital technology manifest in the physical world?",
-    systemLabel: "O2O_BRIDGE",
+    title: "What support do you need most?",
+    subtitle: "We invest capital, technical time, and resources.",
     options: [
-      { label: "Full O2O — Digital product directly controls physical infrastructure", score: 4 },
-      { label: "Partial Bridge — Digital augments existing physical operations", score: 3 },
-      { label: "Digital-Only — Pure software with no physical component", score: 1 },
+      { label: "Capital — Primary funding for growth", score: 3 },
+      { label: "Engineering Time — Technical co-building and AI resources", score: 4 },
+      { label: "Market Access — APAC expansion and operational scaling", score: 3 },
+      { label: "Series B Preparation — Metrics, strategy, and network building", score: 4 },
     ],
   },
   {
-    title: "Growth Stage",
-    subtitle: "Current position on the sovereign capital continuum.",
-    systemLabel: "STAGE_LOCK",
+    title: "Regional Focus?",
+    subtitle: "Our infrastructure launchpad spans the APAC-Global axis.",
     options: [
-      { label: "Seed — First institutional round, product-market signal confirmed", score: 3 },
-      { label: "Series A — Scaling infrastructure and repeatable revenue engine", score: 4 },
-      { label: "Pre-Seed — Concept validation and architectural prototype", score: 1 },
+      { label: "APAC — Southeast Asia, Greater China, ANZ", score: 3 },
+      { label: "Global — Multi-continental deployment", score: 4 },
+      { label: "Both — APAC base with global ambitions", score: 4 },
     ],
   },
 ];
@@ -96,7 +92,7 @@ const NexusDiagnostic = () => {
 
   return (
     <section id="diagnostic" className="py-32 relative bg-gradient-subtle">
-      <div className="absolute inset-0 bg-gradient-glow-orange opacity-30" />
+      <div className="absolute inset-0 bg-gradient-glow-orange opacity-20" />
       <div className="container max-w-3xl px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -105,24 +101,24 @@ const NexusDiagnostic = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <p className="font-mono text-[10px] tracking-[0.4em] uppercase text-accent/70 mb-4">
-            [ Nexus Diagnostic ]
+          <p className="text-xs font-medium text-accent tracking-widest uppercase mb-4">
+            Strategic Fit Assessment
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
-            System Compatibility Scan
+            Partnership Compatibility
           </h2>
-          <p className="text-muted-foreground text-sm max-w-lg mx-auto mt-4 font-light leading-relaxed">
-            Run a four-stage diagnostic to evaluate alignment with the Corporate Lab Strategic Fund O2O Ecosystem.
+          <p className="text-muted-foreground text-base max-w-lg mx-auto mt-5 font-light leading-relaxed">
+            A quick diagnostic to evaluate alignment with the Corporate Lab Strategic Fund thesis.
           </p>
         </motion.div>
 
         <div className="bento-card">
-          {/* Animated progress bar - blue to orange */}
-          <div className="relative h-1.5 rounded-full bg-secondary mb-10 overflow-hidden">
+          {/* Progress bar */}
+          <div className="relative h-1 rounded-full bg-secondary mb-10 overflow-hidden">
             <motion.div
               className="absolute top-0 left-0 h-full rounded-full"
               style={{
-                background: `linear-gradient(90deg, hsl(211 100% 50%), hsl(24 100% 50%))`,
+                background: "linear-gradient(90deg, hsl(216 100% 50%), hsl(32 100% 50%))",
               }}
               initial={{ width: "0%" }}
               animate={{ width: `${progressPercent}%` }}
@@ -140,11 +136,8 @@ const NexusDiagnostic = () => {
                 transition={{ duration: 0.3 }}
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-primary bg-primary/8 border border-primary/15 px-3 py-1.5 rounded-md">
-                    {questions[step].systemLabel}
-                  </span>
-                  <span className="font-mono text-[9px] tracking-wider text-muted-foreground">
-                    {step + 1}/{questions.length}
+                  <span className="text-xs font-medium text-primary bg-primary/5 border border-primary/10 px-3 py-1.5 rounded-lg">
+                    Step {step + 1} of {questions.length}
                   </span>
                 </div>
 
@@ -160,15 +153,15 @@ const NexusDiagnostic = () => {
                     <button
                       key={i}
                       onClick={() => setSelected(i)}
-                      className={`w-full text-left p-4 rounded-lg border transition-all duration-300 ${
+                      className={`w-full text-left p-4 rounded-xl border transition-all duration-300 ${
                         selected === i
-                          ? "border-primary/40 bg-primary/5 shadow-blue"
-                          : "border-border bg-secondary/20 hover:border-primary/20 hover:bg-secondary/40"
+                          ? "border-primary/30 bg-primary/3 shadow-blue"
+                          : "border-border bg-secondary/20 hover:border-primary/15 hover:bg-secondary/30"
                       }`}
                     >
                       <span
-                        className={`font-mono text-xs tracking-wide ${
-                          selected === i ? "text-foreground" : "text-muted-foreground"
+                        className={`text-sm ${
+                          selected === i ? "text-foreground font-medium" : "text-muted-foreground"
                         }`}
                       >
                         {option.label}
@@ -181,7 +174,7 @@ const NexusDiagnostic = () => {
                   <button
                     onClick={handleBack}
                     disabled={step === 0}
-                    className="inline-flex items-center gap-2 font-mono text-xs tracking-wider text-muted-foreground disabled:opacity-30 hover:text-foreground transition-colors uppercase"
+                    className="inline-flex items-center gap-2 text-sm text-muted-foreground disabled:opacity-30 hover:text-foreground transition-colors"
                   >
                     <ArrowLeft size={14} />
                     Back
@@ -189,10 +182,10 @@ const NexusDiagnostic = () => {
                   <button
                     onClick={handleNext}
                     disabled={selected === null}
-                    className="btn-primary disabled:opacity-30"
+                    className="btn-primary disabled:opacity-30 inline-flex items-center gap-2"
                   >
-                    {step === questions.length - 1 ? "Run Analysis" : "Next Scan"}
-                    <ArrowRight size={14} className="inline ml-2" />
+                    {step === questions.length - 1 ? "View Results" : "Continue"}
+                    <ArrowRight size={14} />
                   </button>
                 </div>
               </motion.div>
@@ -207,17 +200,17 @@ const NexusDiagnostic = () => {
                 {/* Compatibility Gauge */}
                 <div className="relative w-40 h-40 mx-auto mb-8">
                   <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
-                    <circle cx="60" cy="60" r="52" fill="none" stroke="hsl(220 13% 91%)" strokeWidth="4" />
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="hsl(220 13% 91%)" strokeWidth="3" />
                     <defs>
-                      <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="hsl(211 100% 50%)" />
-                        <stop offset="100%" stopColor="hsl(24 100% 50%)" />
+                      <linearGradient id="gauge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="hsl(216 100% 50%)" />
+                        <stop offset="100%" stopColor="hsl(32 100% 50%)" />
                       </linearGradient>
                     </defs>
                     <motion.circle
                       cx="60" cy="60" r="52" fill="none"
-                      stroke="url(#gauge-gradient)"
-                      strokeWidth="4"
+                      stroke="url(#gauge-grad)"
+                      strokeWidth="3"
                       strokeLinecap="round"
                       strokeDasharray={`${2 * Math.PI * 52}`}
                       initial={{ strokeDashoffset: 2 * Math.PI * 52 }}
@@ -234,39 +227,33 @@ const NexusDiagnostic = () => {
                     >
                       {compatibility}%
                     </motion.span>
-                    <span className="font-mono text-[8px] tracking-widest uppercase text-muted-foreground">Match</span>
+                    <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">Match</span>
                   </div>
                 </div>
 
-                <div className="mb-6">
-                  {isHighFit ? (
-                    <Shield size={28} className="text-primary mx-auto mb-3" />
-                  ) : (
-                    <AlertTriangle size={28} className="text-accent mx-auto mb-3" />
-                  )}
+                <div className="mb-4">
+                  <CheckCircle size={28} className={isHighFit ? "text-primary mx-auto" : "text-accent mx-auto"} />
                 </div>
 
                 <h3 className="font-display text-2xl font-bold text-foreground mb-3">
-                  {isHighFit ? "High Ecosystem Compatibility" : "Pre-Nexus Stage Detected"}
+                  {isHighFit ? "Strong Strategic Fit" : "Developing Alignment"}
                 </h3>
-                <p className="text-muted-foreground text-sm max-w-md mx-auto mb-3 font-light leading-relaxed">
+                <p className="text-muted-foreground text-sm max-w-md mx-auto mb-8 font-light leading-relaxed">
                   {isHighFit
-                    ? "Your project demonstrates strong alignment with the Corporate Lab Strategic Fund O2O Ecosystem across sector, scale, and integration metrics."
-                    : "Your current stage suggests continued development before formal engagement. The Foundry remains open as you progress toward Nexus-readiness."}
-                </p>
-                <p className="font-mono text-[10px] tracking-wider text-muted-foreground/60 mb-8">
-                  SCORE: {totalScore}/{maxScore} // COMPATIBILITY: {compatibility}%
+                    ? "Your venture demonstrates strong alignment with the Corporate Lab Strategic Fund thesis across the O2O2O spectrum."
+                    : "Your current profile suggests potential for future alignment. We encourage continued development toward O2O2O integration."}
                 </p>
 
                 <div className="flex flex-col sm:flex-row justify-center gap-3">
                   {isHighFit && (
-                    <a href="#contact" className="btn-primary">
-                      Request Technical Deep-Dive
-                      <ArrowRight size={14} className="inline ml-2" />
+                    <a href="#contact" className="btn-primary inline-flex items-center gap-2">
+                      Start the Conversation
+                      <ArrowRight size={14} />
                     </a>
                   )}
-                  <button onClick={handleReset} className="btn-secondary">
-                    Re-Run Diagnostic
+                  <button onClick={handleReset} className="btn-secondary inline-flex items-center gap-2">
+                    <RotateCcw size={14} />
+                    Retake Assessment
                   </button>
                 </div>
               </motion.div>

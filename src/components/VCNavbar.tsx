@@ -3,9 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "The Trinity", href: "#trinity" },
-  { label: "Global Axis", href: "#bridge" },
-  { label: "Nexus Diagnostic", href: "#diagnostic" },
+  { label: "Thesis", href: "#trinity" },
+  { label: "Value-Add", href: "#alpha" },
+  { label: "O2O2O", href: "#visualizer" },
+  { label: "Fit Assessment", href: "#diagnostic" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -23,18 +24,22 @@ const VCNavbar = () => {
       <div className="container flex items-center justify-between h-16 md:h-[72px] max-w-6xl px-6">
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="font-display text-lg font-bold text-foreground tracking-tight"
+          className="flex items-center gap-3"
         >
-          Corporate<span className="text-gradient-blue">Lab</span>
-          <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground block -mt-1">STRATEGIC FUND</span>
+          <span className="font-display text-lg font-bold text-foreground tracking-tight">
+            Corporate<span className="text-gradient-blue">Lab</span>
+          </span>
+          <span className="hidden sm:inline text-[10px] font-medium text-muted-foreground tracking-wider uppercase border-l border-border pl-3">
+            Strategic Fund
+          </span>
         </button>
 
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <button
               key={link.label}
               onClick={() => handleClick(link.href)}
-              className="font-mono text-[10px] tracking-[0.15em] uppercase text-muted-foreground hover:text-primary transition-colors duration-300"
+              className="text-[13px] font-medium text-muted-foreground hover:text-primary transition-colors duration-300"
             >
               {link.label}
             </button>
@@ -63,7 +68,7 @@ const VCNavbar = () => {
                 <button
                   key={link.label}
                   onClick={() => handleClick(link.href)}
-                  className="py-3 font-mono text-xs tracking-wider uppercase text-muted-foreground hover:text-primary transition-colors text-left"
+                  className="py-3 text-sm font-medium text-muted-foreground hover:text-primary transition-colors text-left"
                 >
                   {link.label}
                 </button>
