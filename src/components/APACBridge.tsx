@@ -113,8 +113,8 @@ const APACBridge = () => {
             The Infrastructure Launchpad
           </h2>
           <p className="text-muted-foreground text-sm max-w-xl mx-auto mt-4 font-light leading-relaxed">
-            We provide the infrastructure launchpad, enabling projects to transition from a regional 
-            Seed round in APAC to a global Series A powerhouse.
+           We provide the infrastructure launchpad, investing capital, technical time, and resources to enable 
+            ventures to transition from a regional Seed round in APAC to a global Series B powerhouse.
           </p>
         </motion.div>
 

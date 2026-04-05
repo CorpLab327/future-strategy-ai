@@ -26,7 +26,7 @@ const VCNavbar = () => {
           className="font-display text-lg font-bold text-foreground tracking-tight"
         >
           Corporate<span className="text-gradient-blue">Lab</span>
-          <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground block -mt-1">THE FOUNDRY</span>
+          <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground block -mt-1">STRATEGIC FUND</span>
         </button>
 
         <div className="hidden md:flex items-center gap-10">

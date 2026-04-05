@@ -32,7 +32,7 @@ const Infrastructure = () => {
   return (
     <div className="min-h-screen">
       <SEOHead
-        title="Infrastructure Consulting | Corporate Lab by Suenos Group Co."
+        title="Infrastructure Consulting | Corporate Lab Strategic Fund"
         description="Strategic consulting on property transactions, renovation, solar farms, and renewable energy infrastructure projects."
         path="/infrastructure"
       />

@@ -104,8 +104,8 @@ const Apply = () => {
   return (
     <div className="min-h-screen">
       <SEOHead
-        title="Apply to Corporate Lab Incubator | AI & Web3 Startups"
-        description="Apply to the Corporate Lab Incubation Program. We're building an ecosystem for AI, Web3, and high-growth startups with strategic consulting and capital support."
+        title="Apply to Corporate Lab Strategic Fund Incubator | AI & Web3 Startups"
+        description="Apply to the Corporate Lab Strategic Fund Incubation Program. We're building an ecosystem for AI, Web3, and high-growth startups with strategic consulting and capital support."
         path="/apply"
       />
       <Navbar />
@@ -127,7 +127,7 @@ const Apply = () => {
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl font-bold text-primary-foreground leading-[1.08] mb-6">
-                Apply to Corporate Lab{" "}
+                Apply to Corporate Lab Strategic Fund{" "}
                 <span className="text-gradient-accent">Incubator</span>
               </h1>
 
@@ -151,7 +151,7 @@ const Apply = () => {
               </div>
 
               <div className="space-y-3 pt-8 border-t border-primary-foreground/8">
-                <h3 className="font-display text-sm font-semibold text-primary-foreground">Corporate Lab</h3>
+                <h3 className="font-display text-sm font-semibold text-primary-foreground">Corporate Lab Strategic Fund</h3>
                 <p className="text-primary-foreground/35 text-sm font-light">
                   Building AI-powered capital intelligence for the next generation of founders.
                 </p>

@@ -90,7 +90,7 @@ const VCHero = () => {
           transition={{ duration: 0.6 }}
           className="font-mono text-[10px] tracking-[0.4em] uppercase mb-8 text-primary/70"
         >
-          [ Corporate Lab — The Foundry ]
+          [ Corporate Lab Strategic Fund — The Foundry ]
         </motion.p>
 
         <motion.h1
@@ -110,9 +110,9 @@ const VCHero = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-6 font-light"
         >
-          We are not simply a fund — we are a Strategic Infrastructure Foundry. We forge the critical links 
-          between Artificial Intelligence and the Renewable Energy sources that power it, creating resilient 
-          O2O ecosystems. Bridging Seed to Series A across the APAC-Global axis.
+          A Strategic Infrastructure Foundry forging the critical links between AI and Renewable Energy, 
+           scaling resilient O2O (Online-to-Offline-to-Online) ecosystems. We invest Capital, Technical Time, 
+           and Resources to bridge Seed and Series A ventures to Series B across the APAC-Global axis.
         </motion.p>
 
         <motion.div

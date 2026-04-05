@@ -81,7 +81,7 @@ const AIToolSection = () => {
               {/* Header bar */}
               <div className="px-6 py-4 border-b border-border/50 flex items-center gap-2">
                 <Sparkles size={14} className="text-ice" />
-                <span className="font-display text-sm font-semibold text-card-foreground">Corporate Lab AI Engine</span>
+                <span className="font-display text-sm font-semibold text-card-foreground">Corporate Lab Strategic Fund AI Engine</span>
                 <span className="ml-auto text-[10px] text-ice bg-ice/8 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-ice animate-pulse" />
                   Live

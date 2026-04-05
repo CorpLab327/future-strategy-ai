@@ -204,7 +204,7 @@ const ReadinessEngine = () => {
                   )}
                 </div>
                 <h3 className="font-display text-2xl font-bold text-foreground mb-3">
-                  {isFit ? "Potential Fit for Corporate Lab" : "Early for Current Mandate"}
+                  {isFit ? "Potential Fit for Corporate Lab Strategic Fund" : "Early for Current Mandate"}
                 </h3>
                 <p className="text-muted-foreground text-sm max-w-md mx-auto mb-3 font-light leading-relaxed">
                   {isFit
