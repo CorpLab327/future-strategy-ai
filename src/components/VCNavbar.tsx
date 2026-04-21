@@ -4,9 +4,8 @@ import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "Thesis", href: "#trinity" },
-  { label: "Value-Add", href: "#alpha" },
-  { label: "O2O2O", href: "#visualizer" },
-  { label: "Fit Assessment", href: "#diagnostic" },
+  { label: "Pillars", href: "#alpha" },
+  { label: "Partnership", href: "#advantage" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -30,7 +29,7 @@ const VCNavbar = () => {
             Corporate<span className="text-gradient-blue">Lab</span>
           </span>
           <span className="hidden sm:inline text-[10px] font-medium text-muted-foreground tracking-wider uppercase border-l border-border pl-3">
-            Strategic Fund
+            Family Office
           </span>
         </button>
 

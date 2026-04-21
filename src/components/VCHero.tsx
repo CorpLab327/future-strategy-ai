@@ -23,7 +23,7 @@ const VCHero = () => {
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
           <span className="text-xs font-medium text-muted-foreground tracking-wide">
-            Corporate Lab Strategic Fund
+            Corporate Lab — Private Family Office
           </span>
         </motion.div>
 
@@ -33,9 +33,9 @@ const VCHero = () => {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] tracking-tight mb-8"
         >
-          SCALING THE
+          ARCHITECTING THE FUTURE
           <br />
-          <span className="text-gradient-accent">O2O2O ECOSYSTEM.</span>
+          THROUGH <span className="text-gradient-accent">PRIVATE CAPITAL.</span>
         </motion.h1>
 
         <motion.p
@@ -44,9 +44,9 @@ const VCHero = () => {
           transition={{ duration: 0.6, delay: 0.25 }}
           className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10 font-light"
         >
-          We are a Strategic Partner investing capital, technical expertise, and dedicated time 
-          into the future of AI & Infrastructure. We guide ventures from Seed to Series A, 
-          architecting the bridge to a successful Series B.
+          A family office dedicated to the convergence of AI and Physical Infrastructure.
+          We provide the capital and strategic resources to build global O2O2O ecosystems
+          from Seed to Series A and beyond.
         </motion.p>
 
         <motion.div
@@ -55,12 +55,12 @@ const VCHero = () => {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="flex flex-wrap justify-center gap-4"
         >
-          <a href="#diagnostic" className="btn-primary group inline-flex items-center gap-2">
-            Assess Strategic Fit
+          <a href="#trinity" className="btn-secondary group inline-flex items-center gap-2">
+            Our Investment Thesis
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </a>
-          <a href="#trinity" className="btn-secondary">
-            Our Investment Thesis
+          <a href="#diagnostic" className="btn-primary">
+            Compatibility Assessment
           </a>
         </motion.div>
       </div>

@@ -1,33 +1,33 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Brain, Server, Zap } from "lucide-react";
+import { Brain, Server, Coins } from "lucide-react";
 
 const pillars = [
   {
     icon: Brain,
     id: "ai",
     title: "AI & Intelligence",
-    tagline: "Digital Logic Layer",
-    description: "Autonomous logic and AI-native enterprise workflows that transform raw data into operational intelligence at scale.",
-    specs: ["Decision Engines", "Autonomous Agents", "AI-Native Workflows", "LLM Infrastructure"],
+    tagline: "Cognitive Layer",
+    description: "Strategic investment in autonomous logic and the next era of enterprise AI — systems that redefine how organizations decide, operate, and scale.",
+    specs: ["Autonomous Agents", "Enterprise AI Workflows", "Decision Intelligence", "LLM Infrastructure"],
     color: "blue" as const,
   },
   {
     icon: Server,
     id: "infra",
-    title: "Physical Infrastructure",
-    tagline: "Compute & Orchestration",
-    description: "Scalable compute, data orchestration, and edge networks — the physical backbone of the intelligence economy.",
-    specs: ["Edge Computing", "Data Orchestration", "High-Density Compute", "Global Connectivity"],
+    title: "Infrastructure",
+    tagline: "Physical Backbone",
+    description: "Building the backbone of the global economy through data, connectivity, and renewable energy — the foundation of the intelligence era.",
+    specs: ["Data Centers", "Global Connectivity", "Renewable Energy", "Edge Compute"],
     color: "orange" as const,
   },
   {
-    icon: Zap,
-    id: "energy",
-    title: "Renewable Energy",
-    tagline: "Power-to-Compute",
-    description: "Powering the O2O loop with sustainable, high-efficiency energy grids. Clean power meets critical infrastructure.",
-    specs: ["Renewable Integration", "Efficient Grids", "Energy Storage", "Power-to-Compute"],
+    icon: Coins,
+    id: "capital",
+    title: "Capital",
+    tagline: "Patient Liquidity",
+    description: "Deploying patient, strategic liquidity to scale ventures across the APAC-Global axis — from Seed to Series A and beyond.",
+    specs: ["Patient Capital", "Strategic M&A", "Series A → B Bridge", "APAC-Global Reach"],
     color: "blue" as const,
   },
 ];
@@ -47,14 +47,14 @@ const O2OTrinity = () => {
           className="text-center mb-20"
         >
           <p className="text-xs font-medium text-primary tracking-widest uppercase mb-4">
-            The Investment Trinity
+            The Three Pillars
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
-            Three Pillars. One Ecosystem.
+            Intelligence. Infrastructure. Capital.
           </h2>
           <p className="text-muted-foreground text-base max-w-xl mx-auto mt-5 font-light leading-relaxed">
-            We invest at the convergence of digital intelligence, physical infrastructure, 
-            and renewable energy — the O2O2O loop.
+            A private family office investing at the convergence of cognitive systems,
+            physical backbone, and patient capital.
           </p>
         </motion.div>
 
