@@ -32,15 +32,15 @@ const FamilyOfficeAdvantage = () => {
           className="text-center mb-20"
         >
           <p className="text-xs font-medium text-accent tracking-widest uppercase mb-4">
-            The Single Family Office Advantage
+            Operational Alpha
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
-            We deploy <span className="text-gradient-accent">Operational Alpha.</span>
+            We Invest More <span className="text-gradient-accent">Than Capital.</span>
           </h2>
           <p className="text-muted-foreground text-base max-w-2xl mx-auto mt-5 font-light leading-relaxed">
-            We don't just allocate capital. As a Single Family Office, we deploy our own time,
-            technical resources, and engineering teams — the operational edge that traditional
-            allocators cannot replicate.
+            As a Single Family Office, we are not bound by traditional fund cycles. We invest
+            our engineering time, technical blueprints, and global network to grow alongside
+            our partners — ensuring a seamless transition to Series B fundraising.
           </p>
         </motion.div>
 
