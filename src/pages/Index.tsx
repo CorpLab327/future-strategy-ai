@@ -20,8 +20,8 @@ const Index = () => {
   return (
     <div className="min-h-screen relative bg-background">
       <SEOHead
-        title="Corporate Lab Family Office | Architecting the Future Through Private Capital"
-        description="A private family office dedicated to the convergence of AI, Infrastructure, and Capital. Patient liquidity and strategic resources to build O2O2O ecosystems from Seed to Series A and beyond."
+        title="Corporate Lab Single Family Office | Intelligence & Infrastructure Management"
+        description="A Single Family Office preserving legacy through future-proof infrastructure. We deploy Operational Alpha — proprietary AI, physical infrastructure, and the data loops that compound them."
         path="/"
         jsonLd={jsonLd}
       />
