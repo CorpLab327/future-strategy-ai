@@ -33,9 +33,9 @@ const VCHero = () => {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] tracking-tight mb-8"
         >
-          PRESERVING LEGACY THROUGH
+          ARCHITECTING THE CONVERGENCE OF
           <br />
-          FUTURE-PROOF <span className="text-gradient-accent">INFRASTRUCTURE.</span>
+          INTELLIGENCE AND <span className="text-gradient-accent">INFRASTRUCTURE.</span>
         </motion.h1>
 
         <motion.p
@@ -44,9 +44,9 @@ const VCHero = () => {
           transition={{ duration: 0.6, delay: 0.25 }}
           className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10 font-light"
         >
-          Intelligence & Infrastructure Management for the next century. We deploy
-          Operational Alpha — our own time, technical resources, and engineering teams —
-          alongside patient capital to architect global O2O2O ecosystems.
+          A Single Family Office investing in the foundational technologies of the next
+          industrial era. We provide the capital, technical resources, and dedicated time
+          to scale AI and O2O2O ecosystems from Seed to Series B.
         </motion.p>
 
         <motion.div
@@ -55,12 +55,12 @@ const VCHero = () => {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="flex flex-wrap justify-center gap-4"
         >
-          <a href="#trinity" className="btn-secondary group inline-flex items-center gap-2">
-            Our O2O2O Thesis
+          <a href="#trinity" className="btn-secondary group inline-flex items-center gap-2 border-primary/30 hover:border-primary text-primary">
+            Our Investment Mandate
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </a>
           <a href="#diagnostic" className="btn-primary">
-            Compatibility Assessment
+            Strategic Alignment
           </a>
         </motion.div>
       </div>
