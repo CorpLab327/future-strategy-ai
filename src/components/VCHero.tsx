@@ -23,7 +23,7 @@ const VCHero = () => {
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
           <span className="text-xs font-medium text-muted-foreground tracking-wide">
-            Corporate Lab — Private Family Office
+            Corporate Lab — Single Family Office
           </span>
         </motion.div>
 
@@ -33,9 +33,9 @@ const VCHero = () => {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] tracking-tight mb-8"
         >
-          ARCHITECTING THE FUTURE
+          PRESERVING LEGACY THROUGH
           <br />
-          THROUGH <span className="text-gradient-accent">PRIVATE CAPITAL.</span>
+          FUTURE-PROOF <span className="text-gradient-accent">INFRASTRUCTURE.</span>
         </motion.h1>
 
         <motion.p
@@ -44,9 +44,9 @@ const VCHero = () => {
           transition={{ duration: 0.6, delay: 0.25 }}
           className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10 font-light"
         >
-          A family office dedicated to the convergence of AI and Physical Infrastructure.
-          We provide the capital and strategic resources to build global O2O2O ecosystems
-          from Seed to Series A and beyond.
+          Intelligence & Infrastructure Management for the next century. We deploy
+          Operational Alpha — our own time, technical resources, and engineering teams —
+          alongside patient capital to architect global O2O2O ecosystems.
         </motion.p>
 
         <motion.div
@@ -56,7 +56,7 @@ const VCHero = () => {
           className="flex flex-wrap justify-center gap-4"
         >
           <a href="#trinity" className="btn-secondary group inline-flex items-center gap-2">
-            Our Investment Thesis
+            Our O2O2O Thesis
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </a>
           <a href="#diagnostic" className="btn-primary">
