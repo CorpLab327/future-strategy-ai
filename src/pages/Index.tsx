@@ -11,8 +11,8 @@ import FamilyOfficeAdvantage from "@/components/FamilyOfficeAdvantage";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Corporate Lab Family Office",
-  description: "A private family office investing patient capital, technical time, and strategic resources into AI, Infrastructure, and Capital ventures across the APAC-Global axis.",
+  name: "Corporate Lab Single Family Office",
+  description: "A Single Family Office practicing Intelligence & Infrastructure Management — deploying Operational Alpha across proprietary AI, physical infrastructure, and the O2O2O data feedback loop.",
   url: "https://corporatelab.io",
 };
 
@@ -20,8 +20,8 @@ const Index = () => {
   return (
     <div className="min-h-screen relative bg-background">
       <SEOHead
-        title="Corporate Lab Family Office | Architecting the Future Through Private Capital"
-        description="A private family office dedicated to the convergence of AI, Infrastructure, and Capital. Patient liquidity and strategic resources to build O2O2O ecosystems from Seed to Series A and beyond."
+        title="Corporate Lab Single Family Office | Intelligence & Infrastructure Management"
+        description="A Single Family Office preserving legacy through future-proof infrastructure. We deploy Operational Alpha — proprietary AI, physical infrastructure, and the data loops that compound them."
         path="/"
         jsonLd={jsonLd}
       />

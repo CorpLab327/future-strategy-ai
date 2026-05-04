@@ -29,7 +29,7 @@ const VCNavbar = () => {
             Corporate<span className="text-gradient-blue">Lab</span>
           </span>
           <span className="hidden sm:inline text-[10px] font-medium text-muted-foreground tracking-wider uppercase border-l border-border pl-3">
-            Family Office
+            Single Family Office
           </span>
         </button>
 

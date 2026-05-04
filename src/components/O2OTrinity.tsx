@@ -1,33 +1,33 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Brain, Server, Coins } from "lucide-react";
+import { Brain, Server, Repeat } from "lucide-react";
 
 const pillars = [
   {
     icon: Brain,
-    id: "ai",
-    title: "AI & Intelligence",
-    tagline: "Cognitive Layer",
-    description: "Strategic investment in autonomous logic and the next era of enterprise AI — systems that redefine how organizations decide, operate, and scale.",
-    specs: ["Autonomous Agents", "Enterprise AI Workflows", "Decision Intelligence", "LLM Infrastructure"],
+    id: "online",
+    title: "Online",
+    tagline: "Proprietary AI Systems",
+    description: "We build and deploy proprietary AI systems — the cognitive layer that powers autonomous decisioning, enterprise workflows, and the intelligence backbone of every venture in our ecosystem.",
+    specs: ["Proprietary Models", "Autonomous Agents", "Enterprise AI Workflows", "Decision Intelligence"],
     color: "blue" as const,
   },
   {
     icon: Server,
-    id: "infra",
-    title: "Infrastructure",
-    tagline: "Physical Backbone",
-    description: "Building the backbone of the global economy through data, connectivity, and renewable energy — the foundation of the intelligence era.",
+    id: "offline",
+    title: "Offline",
+    tagline: "Infrastructure & Energy",
+    description: "Physical infrastructure and energy assets — data centers, connectivity, and renewable power — anchoring digital intelligence into real-world economic activity.",
     specs: ["Data Centers", "Global Connectivity", "Renewable Energy", "Edge Compute"],
     color: "orange" as const,
   },
   {
-    icon: Coins,
-    id: "capital",
-    title: "Capital",
-    tagline: "Patient Liquidity",
-    description: "Deploying patient, strategic liquidity to scale ventures across the APAC-Global axis — from Seed to Series A and beyond.",
-    specs: ["Patient Capital", "Strategic M&A", "Series A → B Bridge", "APAC-Global Reach"],
+    icon: Repeat,
+    id: "to-online",
+    title: "To Online",
+    tagline: "The Data Feedback Loop",
+    description: "Operational data from physical infrastructure flows back to refine our original intelligence — a compounding feedback loop that becomes the proprietary moat of every venture.",
+    specs: ["Proprietary Data Loops", "Model Refinement", "Operational Alpha", "Compounding Moat"],
     color: "blue" as const,
   },
 ];
@@ -47,14 +47,15 @@ const O2OTrinity = () => {
           className="text-center mb-20"
         >
           <p className="text-xs font-medium text-primary tracking-widest uppercase mb-4">
-            The Three Pillars
+            The O2O2O Vertical
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
-            Intelligence. Infrastructure. Capital.
+            Online. Offline. <span className="text-gradient-accent">To Online.</span>
           </h2>
           <p className="text-muted-foreground text-base max-w-xl mx-auto mt-5 font-light leading-relaxed">
-            A private family office investing at the convergence of cognitive systems,
-            physical backbone, and patient capital.
+            A Single Family Office practicing Intelligence & Infrastructure Management — deploying
+            Operational Alpha across proprietary AI, physical infrastructure, and the data loops
+            that compound them.
           </p>
         </motion.div>
 
