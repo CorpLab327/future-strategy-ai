@@ -11,8 +11,8 @@ import FamilyOfficeAdvantage from "@/components/FamilyOfficeAdvantage";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Corporate Lab Family Office",
-  description: "A private family office investing patient capital, technical time, and strategic resources into AI, Infrastructure, and Capital ventures across the APAC-Global axis.",
+  name: "Corporate Lab Single Family Office",
+  description: "A Single Family Office practicing Intelligence & Infrastructure Management — deploying Operational Alpha across proprietary AI, physical infrastructure, and the O2O2O data feedback loop.",
   url: "https://corporatelab.io",
 };
 
