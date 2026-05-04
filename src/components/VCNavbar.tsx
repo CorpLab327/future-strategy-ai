@@ -3,9 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Thesis", href: "#trinity" },
-  { label: "Pillars", href: "#alpha" },
-  { label: "Partnership", href: "#advantage" },
+  { label: "Strategy", href: "#trinity" },
+  { label: "Ecosystem", href: "#visualizer" },
+  { label: "Partnerships", href: "#advantage" },
+  { label: "Insights", href: "#diagnostic" },
   { label: "Contact", href: "#contact" },
 ];
 
