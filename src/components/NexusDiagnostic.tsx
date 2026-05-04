@@ -10,41 +10,43 @@ interface Question {
 
 const questions: Question[] = [
   {
-    title: "Does your project bridge the Online/Offline divide?",
-    subtitle: "The O2O2O thesis targets ventures at the digital-physical intersection.",
+    title: "Domain Check",
+    subtitle: "Which pillar best describes your venture's primary domain?",
     options: [
-      { label: "Yes — our technology directly impacts physical infrastructure", score: 4 },
-      { label: "Partially — we augment offline operations with digital tools", score: 3 },
-      { label: "Not yet — but we have a clear roadmap for O2O integration", score: 2 },
-      { label: "No — we are purely digital", score: 1 },
+      { label: "AI & Intelligence — autonomous decisioning, enterprise AI", score: 4 },
+      { label: "Physical Infrastructure — data centers, connectivity, hardware", score: 4 },
+      { label: "Renewable Energy — generation, storage, grid technology", score: 4 },
+      { label: "Adjacent — none of the above directly", score: 1 },
     ],
   },
   {
-    title: "Current Growth Stage?",
-    subtitle: "We invest from Seed through Series A, preparing for Series B.",
+    title: "Stage",
+    subtitle: "Where is your venture in its capital lifecycle?",
     options: [
-      { label: "Seed — Product-market fit achieved, first institutional round", score: 3 },
-      { label: "Series A — Scaling revenue and infrastructure", score: 4 },
-      { label: "Pre-Seed — Still in validation phase", score: 1 },
+      { label: "Seed — first institutional round, early product-market fit", score: 3 },
+      { label: "Series A — scaling revenue and infrastructure", score: 4 },
+      { label: "Pre-Seed — still in validation phase", score: 1 },
+      { label: "Series B+ — beyond our typical entry point", score: 2 },
     ],
   },
   {
-    title: "What support do you need most?",
-    subtitle: "We invest capital, technical time, and resources.",
-    options: [
-      { label: "Capital — Primary funding for growth", score: 3 },
-      { label: "Engineering Time — Technical co-building and AI resources", score: 4 },
-      { label: "Market Access — APAC expansion and operational scaling", score: 3 },
-      { label: "Series B Preparation — Metrics, strategy, and network building", score: 4 },
-    ],
-  },
-  {
-    title: "Regional Focus?",
-    subtitle: "Our infrastructure launchpad spans the APAC-Global axis.",
+    title: "Scaling Ambition",
+    subtitle: "What is your geographic ambition over the next 36 months?",
     options: [
       { label: "APAC — Southeast Asia, Greater China, ANZ", score: 3 },
-      { label: "Global — Multi-continental deployment", score: 4 },
-      { label: "Both — APAC base with global ambitions", score: 4 },
+      { label: "Global — multi-continental deployment", score: 4 },
+      { label: "APAC base with global ambitions", score: 4 },
+      { label: "Single market focus", score: 2 },
+    ],
+  },
+  {
+    title: "Resource Requirement",
+    subtitle: "What does your venture need most from a strategic partner?",
+    options: [
+      { label: "Capital — primary growth funding", score: 3 },
+      { label: "Technical — engineering time and AI blueprints", score: 4 },
+      { label: "Growth — APAC access and Series B preparation", score: 4 },
+      { label: "All of the above", score: 4 },
     ],
   },
 ];
@@ -102,13 +104,13 @@ const NexusDiagnostic = () => {
           className="text-center mb-16"
         >
           <p className="text-xs font-medium text-accent tracking-widest uppercase mb-4">
-            Strategic Fit Assessment
+            Partnership Diagnostic
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
-            Partnership Compatibility
+            Strategic Alignment
           </h2>
           <p className="text-muted-foreground text-base max-w-lg mx-auto mt-5 font-light leading-relaxed">
-            A quick diagnostic to evaluate alignment with the Corporate Lab Strategic Fund thesis.
+            A four-step session to refine how Corporate Lab can accelerate your trajectory.
           </p>
         </motion.div>
 
@@ -236,12 +238,12 @@ const NexusDiagnostic = () => {
                 </div>
 
                 <h3 className="font-display text-2xl font-bold text-foreground mb-3">
-                  {isHighFit ? "Strong Strategic Fit" : "Developing Alignment"}
+                  {isHighFit ? "Strong Strategic Alignment" : "Developing Alignment"}
                 </h3>
                 <p className="text-muted-foreground text-sm max-w-md mx-auto mb-8 font-light leading-relaxed">
                   {isHighFit
-                    ? "Your venture demonstrates strong alignment with the Corporate Lab Strategic Fund thesis across the O2O2O spectrum."
-                    : "Your current profile suggests potential for future alignment. We encourage continued development toward O2O2O integration."}
+                    ? "Your venture aligns with our investment mandate. Corporate Lab can accelerate your trajectory through capital, technical resources, and Series B pathways."
+                    : "Your current profile suggests potential for future alignment. We welcome continued dialogue as your venture matures toward our core pillars."}
                 </p>
 
                 <div className="flex flex-col sm:flex-row justify-center gap-3">
