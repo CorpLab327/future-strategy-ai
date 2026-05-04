@@ -1,21 +1,21 @@
 import { motion } from "framer-motion";
-import { Clock, Handshake, Globe2 } from "lucide-react";
+import { Clock, Cpu, Users } from "lucide-react";
 
 const traits = [
   {
     icon: Clock,
-    title: "Patience",
-    body: "Our capital is permanent. We are not bound by fund cycles or forced exits — we hold for value creation across decades.",
+    title: "Operational Time",
+    body: "We deploy our own hours alongside capital — embedded with founders across product, infrastructure, and go-to-market decisions.",
   },
   {
-    icon: Handshake,
-    title: "Partnership",
-    body: "We invest dedicated time and technical expertise alongside liquidity, embedding with founders to architect durable advantage.",
+    icon: Cpu,
+    title: "Technical Resources",
+    body: "Direct access to our proprietary AI stack, infrastructure assets, and operational data loops — the compounding edge of the O2O2O vertical.",
   },
   {
-    icon: Globe2,
-    title: "Power",
-    body: "A global network across the APAC-Global axis — strategic introductions, M&A optionality, and the bridge to Series B and beyond.",
+    icon: Users,
+    title: "Engineering Teams",
+    body: "Dedicated in-house engineering capacity that ventures can leverage on demand — accelerating builds without burning permanent headcount.",
   },
 ];
 
@@ -32,15 +32,15 @@ const FamilyOfficeAdvantage = () => {
           className="text-center mb-20"
         >
           <p className="text-xs font-medium text-accent tracking-widest uppercase mb-4">
-            The Family Office Advantage
+            The Single Family Office Advantage
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
-            Patience. Partnership. Power.
+            We deploy <span className="text-gradient-accent">Operational Alpha.</span>
           </h2>
           <p className="text-muted-foreground text-base max-w-2xl mx-auto mt-5 font-light leading-relaxed">
-            Unlike traditional funds, our capital is permanent. We invest not just money, but
-            our dedicated time, technical expertise, and global network to bridge the path to
-            Series B and long-term market leadership.
+            We don't just allocate capital. As a Single Family Office, we deploy our own time,
+            technical resources, and engineering teams — the operational edge that traditional
+            allocators cannot replicate.
           </p>
         </motion.div>
 
