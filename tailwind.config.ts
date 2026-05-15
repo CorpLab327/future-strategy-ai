@@ -53,7 +53,13 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         "electric-blue": "hsl(var(--electric-blue))",
-        "energy-orange": "hsl(var(--energy-orange))",
+        "energy-green": "hsl(var(--energy-green))",
+        "solar-yellow": "hsl(var(--solar-yellow))",
+        graphite: "hsl(var(--graphite))",
+        highlight: {
+          DEFAULT: "hsl(var(--highlight))",
+          foreground: "hsl(var(--highlight-foreground))",
+        },
         surface: {
           DEFAULT: "hsl(var(--surface))",
           elevated: "hsl(var(--surface-elevated))",
@@ -91,12 +97,28 @@ export default {
           from: { opacity: "0" },
           to: { opacity: "1" },
         },
+        "energy-flow": {
+          "0%": { strokeDashoffset: "200" },
+          "100%": { strokeDashoffset: "0" },
+        },
+        "shimmer": {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
+        "scan-line": {
+          "0%, 100%": { transform: "translateY(0%)", opacity: "0" },
+          "50%": { opacity: "0.4" },
+          "100%": { transform: "translateY(100%)", opacity: "0" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-up": "fade-up 0.6s ease-out forwards",
         "fade-in": "fade-in 0.5s ease-out forwards",
+        "energy-flow": "energy-flow 4s linear infinite",
+        "shimmer": "shimmer 3s linear infinite",
+        "scan-line": "scan-line 6s linear infinite",
       },
     },
   },
