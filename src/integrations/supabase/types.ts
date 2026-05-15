@@ -59,6 +59,36 @@ export type Database = {
         }
         Relationships: []
       }
+      deck_requests: {
+        Row: {
+          company: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          partnership_interest: string | null
+          role: string | null
+        }
+        Insert: {
+          company: string
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          partnership_interest?: string | null
+          role?: string | null
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          partnership_interest?: string | null
+          role?: string | null
+        }
+        Relationships: []
+      }
       diagnostic_leads: {
         Row: {
           annual_revenue: string | null
