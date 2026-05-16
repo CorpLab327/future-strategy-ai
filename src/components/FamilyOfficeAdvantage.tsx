@@ -1,21 +1,21 @@
 import { motion } from "framer-motion";
-import { Clock, Cpu, Users } from "lucide-react";
+import { Clock, Landmark, ShieldCheck } from "lucide-react";
 
 const traits = [
   {
     icon: Clock,
-    title: "Operational Time",
-    body: "We deploy our own hours alongside capital — embedded with founders across product, infrastructure, and go-to-market decisions.",
+    title: "Multi-Generational Horizon",
+    body: "Energy and infrastructure are decade-scale assets. We invest with the patience required to compound them — not the urgency of fund cycles.",
   },
   {
-    icon: Cpu,
-    title: "Technical Resources",
-    body: "Direct access to our proprietary AI stack, infrastructure assets, and operational data loops — the compounding edge of the O2O2O vertical.",
+    icon: Landmark,
+    title: "Institutional Discipline",
+    body: "Family office governance with the underwriting standards of an institutional renewable energy platform — diligence, structuring and risk priced like infrastructure.",
   },
   {
-    icon: Users,
-    title: "Engineering Teams",
-    body: "Dedicated in-house engineering capacity that ventures can leverage on demand — accelerating builds without burning permanent headcount.",
+    icon: ShieldCheck,
+    title: "Energy-First Discipline",
+    body: "Every infrastructure and technology bet must reinforce the energy thesis. Focus is the strategy — we say no to anything that doesn't sit on top of the grid we're building.",
   },
 ];
 
@@ -31,11 +31,11 @@ const FamilyOfficeAdvantage = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-20"
         >
-          <p className="text-xs font-medium text-accent tracking-widest uppercase mb-4">
-            Operational Alpha
+          <p className="text-xs font-medium text-primary tracking-widest uppercase mb-4">
+            Our Approach
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
-            We Invest More <span className="text-gradient-accent">Than Capital.</span>
+            A Family Office Built for <span className="text-gradient-blue">Infrastructure.</span>
           </h2>
           <p className="text-muted-foreground text-base max-w-2xl mx-auto mt-5 font-light leading-relaxed">
             As a Single Family Office, we are not bound by traditional fund cycles. We invest

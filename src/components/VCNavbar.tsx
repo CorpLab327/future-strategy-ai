@@ -3,11 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Strategy", href: "#trinity" },
-  { label: "Ecosystem", href: "#visualizer" },
-  { label: "Partnerships", href: "#advantage" },
-  { label: "Insights", href: "#diagnostic" },
-  { label: "Contact", href: "#contact" },
+  { label: "Investment Strategy", href: "#trinity" },
+  { label: "Energy Infrastructure", href: "#alpha" },
+  { label: "Future Economies", href: "#visualizer" },
+  { label: "Approach", href: "#advantage" },
+  { label: "Contact", href: "#diagnostic" },
 ];
 
 const VCNavbar = () => {
@@ -27,10 +27,10 @@ const VCNavbar = () => {
           className="flex items-center gap-3"
         >
           <span className="font-display text-lg font-bold text-foreground tracking-tight">
-            Corporate<span className="text-gradient-blue">Lab</span>
+            Corporate<span className="text-gradient-yellow">Lab</span>
           </span>
           <span className="hidden sm:inline text-[10px] font-medium text-muted-foreground tracking-wider uppercase border-l border-border pl-3">
-            Single Family Office
+            Family Office · Renewable Energy & Future Infrastructure
           </span>
         </button>
 

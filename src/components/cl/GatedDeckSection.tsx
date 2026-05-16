@@ -37,7 +37,7 @@ const GatedDeckSection = () => {
     }
     setLoading(true);
     try {
-      const { error } = await supabase.from("deck_requests").insert([parsed.data]);
+      const { error } = await supabase.from("deck_requests").insert([parsed.data as Required<typeof parsed.data>]);
       if (error) throw error;
       await supabase.functions.invoke("send-strategic-deck", { body: parsed.data });
       setSubmitted(true);
