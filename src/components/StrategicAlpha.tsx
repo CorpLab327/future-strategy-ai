@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Sun, Building2, Network } from "lucide-react";
+import energyField from "@/assets/cl-energy-field.jpg";
 
 const valueAdds = [
   {
@@ -24,8 +25,19 @@ const valueAdds = [
 
 const StrategicAlpha = () => {
   return (
-    <section className="py-32 relative bg-gradient-subtle">
-      <div className="container max-w-6xl px-6">
+    <section className="py-32 relative bg-gradient-subtle overflow-hidden">
+      <div className="absolute inset-0">
+        <img
+          src={energyField}
+          alt="Solar field with wind turbines at dawn"
+          width={1920}
+          height={1080}
+          loading="lazy"
+          className="w-full h-full object-cover opacity-[0.18]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/85 to-background" />
+      </div>
+      <div className="container max-w-6xl px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}

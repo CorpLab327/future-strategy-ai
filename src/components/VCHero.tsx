@@ -1,12 +1,28 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sun, Zap, Battery } from "lucide-react";
+import heroCity from "@/assets/cl-hero-city.jpg";
 
 const VCHero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-hero">
+      {/* Cinematic city + renewable infrastructure backdrop */}
+      <div className="absolute inset-0">
+        <img
+          src={heroCity}
+          alt="Asian metropolis skyline integrated with solar arrays and wind turbines at blue hour"
+          width={1920}
+          height={1080}
+          className="w-full h-full object-cover"
+        />
+        {/* White wash for elegance + legibility */}
+        <div className="absolute inset-0 bg-background/72" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/55 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-background/70" />
+      </div>
+
       {/* Engineering grid — infrastructure precision */}
       <div
-        className="absolute inset-0 opacity-[0.04]"
+        className="absolute inset-0 opacity-[0.05]"
         style={{
           backgroundImage:
             "linear-gradient(hsl(216 100% 50%) 1px, transparent 1px), linear-gradient(90deg, hsl(216 100% 50%) 1px, transparent 1px)",
