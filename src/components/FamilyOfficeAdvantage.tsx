@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Clock, Landmark, ShieldCheck } from "lucide-react";
+import infraImg from "@/assets/cl-infrastructure.jpg";
 
 const traits = [
   {
@@ -22,7 +23,17 @@ const traits = [
 const FamilyOfficeAdvantage = () => {
   return (
     <section id="advantage" className="py-32 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-glow-orange opacity-40" />
+      <div className="absolute inset-0">
+        <img
+          src={infraImg}
+          alt="Modern data center corridor"
+          width={1920}
+          height={1080}
+          loading="lazy"
+          className="w-full h-full object-cover opacity-[0.12]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-background" />
+      </div>
       <div className="container max-w-6xl px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
