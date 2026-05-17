@@ -4,75 +4,75 @@
 
 @layer base {
   :root {
-    /* Corporate Lab — Cinematic Family Office (matte black + blue/green/yellow) */
-    --background: 220 15% 5%;
-    --foreground: 210 20% 96%;
+    /* Corporate Lab — Light Family Office (white + institutional blue) */
+    --background: 0 0% 100%;
+    --foreground: 220 35% 10%;
 
-    --card: 220 14% 8%;
-    --card-foreground: 210 20% 96%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 35% 10%;
 
-    --popover: 220 14% 8%;
-    --popover-foreground: 210 20% 96%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 35% 10%;
 
-    --primary: 217 91% 55%;          /* institutional blue */
-    --primary-foreground: 220 20% 6%;
+    --primary: 217 91% 50%;          /* institutional blue */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 12% 12%;
-    --secondary-foreground: 210 15% 80%;
+    --secondary: 215 30% 96%;
+    --secondary-foreground: 220 30% 18%;
 
-    --muted: 220 12% 11%;
-    --muted-foreground: 215 12% 60%;
+    --muted: 215 25% 96%;
+    --muted-foreground: 220 12% 42%;
 
-    --accent: 152 76% 42%;           /* energy green */
-    --accent-foreground: 220 20% 6%;
+    --accent: 210 95% 45%;           /* deep azure accent */
+    --accent-foreground: 0 0% 100%;
 
-    --highlight: 48 96% 56%;         /* solar yellow */
-    --highlight-foreground: 220 20% 6%;
+    --highlight: 217 91% 55%;        /* unified blue highlight */
+    --highlight-foreground: 0 0% 100%;
 
-    --destructive: 0 75% 55%;
-    --destructive-foreground: 210 20% 96%;
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 220 12% 16%;
-    --input: 220 12% 14%;
-    --ring: 217 91% 55%;
+    --border: 215 25% 90%;
+    --input: 215 25% 92%;
+    --ring: 217 91% 50%;
 
     --radius: 0.5rem;
 
-    --electric-blue: 217 91% 55%;
-    --energy-green: 152 76% 42%;
-    --solar-yellow: 48 96% 56%;
-    --graphite: 220 10% 14%;
-    --surface: 220 14% 7%;
-    --surface-elevated: 220 12% 10%;
+    --electric-blue: 217 91% 50%;
+    --energy-green: 210 95% 45%;
+    --solar-yellow: 200 95% 55%;
+    --graphite: 220 15% 25%;
+    --surface: 0 0% 100%;
+    --surface-elevated: 215 30% 98%;
 
-    --gradient-hero: radial-gradient(ellipse at 50% 0%, hsl(217 91% 25% / 0.35) 0%, transparent 55%), radial-gradient(ellipse at 80% 100%, hsl(152 76% 25% / 0.25) 0%, transparent 55%), linear-gradient(180deg, hsl(220 15% 5%) 0%, hsl(220 18% 3%) 100%);
-    --gradient-blue: linear-gradient(135deg, hsl(217 91% 55%) 0%, hsl(220 90% 40%) 100%);
-    --gradient-green: linear-gradient(135deg, hsl(152 76% 42%) 0%, hsl(160 80% 32%) 100%);
-    --gradient-yellow: linear-gradient(135deg, hsl(48 96% 56%) 0%, hsl(38 92% 50%) 100%);
-    --gradient-trinity: linear-gradient(120deg, hsl(217 91% 55%) 0%, hsl(152 76% 42%) 50%, hsl(48 96% 56%) 100%);
-    --gradient-panel: linear-gradient(180deg, hsl(220 14% 9%) 0%, hsl(220 18% 6%) 100%);
-    --gradient-glow-blue: radial-gradient(ellipse at 50% 0%, hsl(217 91% 55% / 0.18) 0%, transparent 60%);
-    --gradient-glow-green: radial-gradient(ellipse at 50% 50%, hsl(152 76% 42% / 0.14) 0%, transparent 60%);
-    --gradient-glow-yellow: radial-gradient(ellipse at 50% 100%, hsl(48 96% 56% / 0.12) 0%, transparent 60%);
+    --gradient-hero: radial-gradient(ellipse at 50% 0%, hsl(217 91% 60% / 0.10) 0%, transparent 60%), radial-gradient(ellipse at 80% 100%, hsl(210 95% 55% / 0.08) 0%, transparent 60%), linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(215 35% 98%) 100%);
+    --gradient-blue: linear-gradient(135deg, hsl(217 91% 55%) 0%, hsl(220 90% 42%) 100%);
+    --gradient-green: linear-gradient(135deg, hsl(210 95% 50%) 0%, hsl(220 90% 40%) 100%);
+    --gradient-yellow: linear-gradient(135deg, hsl(200 95% 55%) 0%, hsl(217 91% 45%) 100%);
+    --gradient-trinity: linear-gradient(120deg, hsl(200 95% 55%) 0%, hsl(217 91% 50%) 50%, hsl(225 85% 42%) 100%);
+    --gradient-panel: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(215 30% 97%) 100%);
+    --gradient-glow-blue: radial-gradient(ellipse at 50% 0%, hsl(217 91% 55% / 0.12) 0%, transparent 60%);
+    --gradient-glow-green: radial-gradient(ellipse at 50% 50%, hsl(210 95% 50% / 0.10) 0%, transparent 60%);
+    --gradient-glow-yellow: radial-gradient(ellipse at 50% 100%, hsl(200 95% 55% / 0.10) 0%, transparent 60%);
 
-    --shadow-card: 0 1px 3px 0 hsl(220 30% 0% / 0.4), 0 8px 24px -4px hsl(220 30% 0% / 0.3);
-    --shadow-elevated: 0 8px 24px -4px hsl(220 30% 0% / 0.5), 0 24px 64px -8px hsl(220 30% 0% / 0.4);
-    --shadow-blue: 0 0 40px -8px hsl(217 91% 55% / 0.4);
-    --shadow-green: 0 0 40px -8px hsl(152 76% 42% / 0.35);
-    --shadow-yellow: 0 0 40px -8px hsl(48 96% 56% / 0.3);
+    --shadow-card: 0 1px 3px 0 hsl(220 40% 20% / 0.06), 0 8px 24px -4px hsl(220 40% 20% / 0.08);
+    --shadow-elevated: 0 8px 24px -4px hsl(220 40% 20% / 0.10), 0 24px 64px -8px hsl(220 40% 20% / 0.12);
+    --shadow-blue: 0 0 40px -8px hsl(217 91% 55% / 0.35);
+    --shadow-green: 0 0 40px -8px hsl(210 95% 50% / 0.30);
+    --shadow-yellow: 0 0 40px -8px hsl(200 95% 55% / 0.28);
 
     --font-display: 'Urbanist', system-ui, sans-serif;
     --font-body: 'Epilogue', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-    --sidebar-background: 220 14% 7%;
-    --sidebar-foreground: 210 20% 96%;
-    --sidebar-primary: 217 91% 55%;
-    --sidebar-primary-foreground: 220 20% 6%;
-    --sidebar-accent: 220 12% 12%;
-    --sidebar-accent-foreground: 210 15% 80%;
-    --sidebar-border: 220 12% 16%;
-    --sidebar-ring: 217 91% 55%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 35% 10%;
+    --sidebar-primary: 217 91% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 30% 96%;
+    --sidebar-accent-foreground: 220 30% 18%;
+    --sidebar-border: 215 25% 90%;
+    --sidebar-ring: 217 91% 50%;
   }
 }
 
@@ -209,13 +209,13 @@
   }
   .glass-light,
   .glass-dark {
-    background: hsl(220 15% 5% / 0.7);
+    background: hsl(0 0% 100% / 0.75);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     border-bottom: 1px solid hsl(var(--border) / 0.6);
   }
   .glass-card {
-    background: hsl(220 14% 9% / 0.6);
+    background: hsl(0 0% 100% / 0.7);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid hsl(var(--border) / 0.6);
