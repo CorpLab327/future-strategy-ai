@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 
 /**
  * Line-illustrated diagram of Corporate Lab's energy ecosystem.
@@ -12,12 +12,12 @@ const primary = "hsl(var(--primary))";
 const highlight = "hsl(var(--highlight))";
 const accent = "hsl(var(--accent))";
 
-const draw = {
+const draw: Variants = {
   hidden: { pathLength: 0, opacity: 0 },
   show: (i: number) => ({
     pathLength: 1,
     opacity: 1,
-    transition: { pathLength: { duration: 1.2, delay: i * 0.08, ease: "easeInOut" }, opacity: { duration: 0.2, delay: i * 0.08 } },
+    transition: { pathLength: { duration: 1.2, delay: i * 0.08, ease: "easeInOut" as const }, opacity: { duration: 0.2, delay: i * 0.08 } },
   }),
 };
 
