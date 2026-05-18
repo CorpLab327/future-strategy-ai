@@ -1,31 +1,6 @@
 import { motion } from "framer-motion";
-import { Sun, Server, Cpu, Wind, Users, LineChart, Gauge } from "lucide-react";
-import solarFarm from "@/assets/cl-solar-farm-ecosystem.jpg";
-
-// Hotspots positioned over the solar farm image (% based on 1920x1080)
-const hotspots = [
-  { x: 18, y: 38, icon: Sun, label: "Solar Generation", sub: "The Core Asset", tone: "highlight" as const },
-  { x: 62, y: 28, icon: Wind, label: "Wind & Storage", sub: "Hybrid Power", tone: "highlight" as const },
-  { x: 56, y: 55, icon: Server, label: "On-Site Data Center", sub: "Energy-Paired Compute", tone: "primary" as const },
-  { x: 82, y: 72, icon: Cpu, label: "AI Compute Cluster", sub: "Powered by the Field", tone: "accent" as const },
-  { x: 28, y: 78, icon: Gauge, label: "Smart Grid Node", sub: "Distribution Layer", tone: "primary" as const },
-];
-
-const toneText = {
-  highlight: "text-[hsl(var(--highlight))]",
-  primary: "text-primary",
-  accent: "text-accent",
-};
-const toneBorder = {
-  highlight: "border-[hsl(var(--highlight))]",
-  primary: "border-primary",
-  accent: "border-accent",
-};
-const toneBg = {
-  highlight: "bg-[hsl(var(--highlight))]",
-  primary: "bg-primary",
-  accent: "bg-accent",
-};
+import { Users, LineChart, Gauge } from "lucide-react";
+import EnergyEcosystemDiagram from "./cl/EnergyEcosystemDiagram";
 
 const lenses = [
   {
@@ -89,49 +64,15 @@ const StrategicAlpha = () => {
           </p>
         </motion.div>
 
-        {/* Annotated solar farm */}
+        {/* Line-illustrated energy ecosystem */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative rounded-2xl overflow-hidden border border-border shadow-card"
+          className="relative rounded-2xl overflow-hidden border border-border bg-card/40 shadow-card"
         >
-          <div className="relative aspect-[16/10] w-full">
-            <img
-              src={solarFarm}
-              alt="Aerial view of a solar farm with wind turbines and an integrated data center"
-              width={1920}
-              height={1200}
-              loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            {/* Subtle gradient for legibility */}
-            <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
-
-            {hotspots.map((h, i) => (
-              <motion.div
-                key={h.label}
-                initial={{ opacity: 0, scale: 0.6 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.2 + i * 0.12 }}
-                className="absolute -translate-x-1/2 -translate-y-1/2"
-                style={{ left: `${h.x}%`, top: `${h.y}%` }}
-              >
-                <div className="flex items-center gap-2">
-                  <div className={`relative w-9 h-9 rounded-full bg-background border-2 ${toneBorder[h.tone]} flex items-center justify-center shadow-md`}>
-                    <h.icon size={16} className={toneText[h.tone]} strokeWidth={1.8} />
-                    <span className={`absolute inset-0 rounded-full ${toneBg[h.tone]} opacity-30 animate-ping`} />
-                  </div>
-                  <div className="hidden sm:block bg-background/95 backdrop-blur border border-border rounded-md px-2.5 py-1.5 shadow-sm">
-                    <div className={`font-display text-[12px] font-bold leading-tight ${toneText[h.tone]}`}>{h.label}</div>
-                    <div className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{h.sub}</div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <EnergyEcosystemDiagram />
 
           {/* Caption strip */}
           <div className="bg-card/80 border-t border-border px-6 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
