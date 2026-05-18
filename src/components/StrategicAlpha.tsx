@@ -1,196 +1,203 @@
 import { motion } from "framer-motion";
-import { Sun, Building2, Cpu } from "lucide-react";
-import energyField from "@/assets/cl-energy-field.jpg";
+import { Sun, Server, Cpu, Wind, Users, LineChart, Gauge } from "lucide-react";
+import solarFarm from "@/assets/cl-solar-farm-ecosystem.jpg";
 
-const layers = [
+// Hotspots positioned over the solar farm image (% based on 1920x1080)
+const hotspots = [
+  { x: 18, y: 38, icon: Sun, label: "Solar Generation", sub: "The Core Asset", tone: "highlight" as const },
+  { x: 62, y: 28, icon: Wind, label: "Wind & Storage", sub: "Hybrid Power", tone: "highlight" as const },
+  { x: 56, y: 55, icon: Server, label: "On-Site Data Center", sub: "Energy-Paired Compute", tone: "primary" as const },
+  { x: 82, y: 72, icon: Cpu, label: "AI Compute Cluster", sub: "Powered by the Field", tone: "accent" as const },
+  { x: 28, y: 78, icon: Gauge, label: "Smart Grid Node", sub: "Distribution Layer", tone: "primary" as const },
+];
+
+const toneText = {
+  highlight: "text-[hsl(var(--highlight))]",
+  primary: "text-primary",
+  accent: "text-accent",
+};
+const toneBorder = {
+  highlight: "border-[hsl(var(--highlight))]",
+  primary: "border-primary",
+  accent: "border-accent",
+};
+const toneBg = {
+  highlight: "bg-[hsl(var(--highlight))]",
+  primary: "bg-primary",
+  accent: "bg-accent",
+};
+
+const lenses = [
   {
     n: "01",
-    icon: Sun,
-    title: "Renewable Energy",
-    role: "The Core",
-    chips: ["Solar", "Storage", "Smart Grids", "PPAs"],
-    tone: "highlight" as const,
+    icon: Users,
+    title: "Team",
+    lead: "Operators we trust to build for decades.",
+    points: [
+      "Founder and management track record",
+      "Domain expertise in energy or infrastructure",
+      "Alignment of incentives and ownership",
+      "Discipline under capital and regulatory pressure",
+    ],
   },
   {
     n: "02",
-    icon: Building2,
-    title: "Future Infrastructure",
-    role: "The Backbone",
-    chips: ["Smart Cities", "Data Centers", "Mobility", "Real Estate"],
-    tone: "primary" as const,
+    icon: LineChart,
+    title: "Financial Numbers",
+    lead: "Long-duration cash flows, not narrative growth.",
+    points: [
+      "Unit economics and contracted revenue",
+      "Project IRR, payback and risk-adjusted yield",
+      "Capital structure and refinancing pathway",
+      "Balance-sheet resilience through cycles",
+    ],
   },
   {
     n: "03",
-    icon: Cpu,
-    title: "Energy-Powered Economies",
-    role: "The Extension",
-    chips: ["AI Compute", "Automation", "Intelligent Systems", "Digital Economies"],
-    tone: "accent" as const,
+    icon: Gauge,
+    title: "Execution",
+    lead: "From permit to power-on, on time and on spec.",
+    points: [
+      "Project pipeline and milestone delivery",
+      "Permits, PPAs and regulatory readiness",
+      "Construction, EPC and operating partners",
+      "Measurable KPIs across the build cycle",
+    ],
   },
 ];
 
-const toneMap = {
-  highlight: {
-    ring: "ring-[hsl(var(--highlight)/0.35)]",
-    bg: "bg-[hsl(var(--highlight)/0.08)]",
-    text: "text-[hsl(var(--highlight))]",
-    dot: "bg-[hsl(var(--highlight))]",
-  },
-  primary: {
-    ring: "ring-primary/35",
-    bg: "bg-primary/8",
-    text: "text-primary",
-    dot: "bg-primary",
-  },
-  accent: {
-    ring: "ring-accent/35",
-    bg: "bg-accent/8",
-    text: "text-accent",
-    dot: "bg-accent",
-  },
-};
-
 const StrategicAlpha = () => {
   return (
-    <section className="py-28 relative bg-gradient-subtle overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src={energyField}
-          alt="Solar field with wind turbines at dawn"
-          width={1920}
-          height={1080}
-          loading="lazy"
-          className="w-full h-full object-cover opacity-[0.12]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-background" />
-      </div>
-
+    <section className="py-28 relative bg-background overflow-hidden">
       <div className="container max-w-6xl px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="max-w-3xl mb-14"
         >
-          <p className="eyebrow mb-4">Investment Strategy</p>
+          <p className="eyebrow mb-4">What We Invest In</p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-            Three Layers. <span className="text-gradient-yellow">One Energy Core.</span>
+            One field. <span className="text-primary">An entire economy on top of it.</span>
           </h2>
+          <p className="mt-5 text-base text-muted-foreground leading-relaxed">
+            Our investment universe lives inside a single image: a working solar farm.
+            The panels are the core asset. The infrastructure built on and around them —
+            data centers, AI compute, smart grids — is what turns clean energy into the
+            backbone of the next economy.
+          </p>
         </motion.div>
 
-        {/* Concentric energy diagram */}
-        <div className="relative mx-auto w-full max-w-[640px] aspect-square mb-20">
-          <svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full">
-            <defs>
-              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="hsl(var(--highlight))" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="hsl(var(--highlight))" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            <circle cx="200" cy="200" r="190" fill="none" stroke="hsl(var(--accent))" strokeOpacity="0.25" strokeDasharray="3 6" />
-            <circle cx="200" cy="200" r="130" fill="none" stroke="hsl(var(--primary))" strokeOpacity="0.3" strokeDasharray="3 6" />
-            <circle cx="200" cy="200" r="70" fill="url(#coreGlow)" />
-            <circle cx="200" cy="200" r="70" fill="none" stroke="hsl(var(--highlight))" strokeOpacity="0.5" />
-          </svg>
+        {/* Annotated solar farm */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="relative rounded-2xl overflow-hidden border border-border shadow-card"
+        >
+          <div className="relative aspect-[16/10] w-full">
+            <img
+              src={solarFarm}
+              alt="Aerial view of a solar farm with wind turbines and an integrated data center"
+              width={1920}
+              height={1200}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            {/* Subtle gradient for legibility */}
+            <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
 
-          {/* Core label */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center">
-              <Sun size={32} className="mx-auto text-[hsl(var(--highlight))]" strokeWidth={1.6} />
-              <div className="mt-2 font-display text-sm font-bold text-foreground">Energy</div>
-              <div className="text-[10px] font-mono tracking-widest text-muted-foreground uppercase">Core</div>
-            </div>
+            {hotspots.map((h, i) => (
+              <motion.div
+                key={h.label}
+                initial={{ opacity: 0, scale: 0.6 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.2 + i * 0.12 }}
+                className="absolute -translate-x-1/2 -translate-y-1/2"
+                style={{ left: `${h.x}%`, top: `${h.y}%` }}
+              >
+                <div className="flex items-center gap-2">
+                  <div className={`relative w-9 h-9 rounded-full bg-background border-2 ${toneBorder[h.tone]} flex items-center justify-center shadow-md`}>
+                    <h.icon size={16} className={toneText[h.tone]} strokeWidth={1.8} />
+                    <span className={`absolute inset-0 rounded-full ${toneBg[h.tone]} opacity-30 animate-ping`} />
+                  </div>
+                  <div className="hidden sm:block bg-background/95 backdrop-blur border border-border rounded-md px-2.5 py-1.5 shadow-sm">
+                    <div className={`font-display text-[12px] font-bold leading-tight ${toneText[h.tone]}`}>{h.label}</div>
+                    <div className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{h.sub}</div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
 
-          {/* Ring 02 label */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] pointer-events-none">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-background border border-primary/30 text-[10px] font-mono uppercase tracking-widest text-primary">
-              02 · Infrastructure
+          {/* Caption strip */}
+          <div className="bg-card/80 border-t border-border px-6 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[hsl(var(--highlight))]" />
+              <span className="text-muted-foreground"><span className="text-foreground font-semibold">Energy</span> — solar, wind, storage</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-primary" />
+              <span className="text-muted-foreground"><span className="text-foreground font-semibold">Infrastructure</span> — data centers, grid, real estate</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-accent" />
+              <span className="text-muted-foreground"><span className="text-foreground font-semibold">Future Economies</span> — AI compute, automation</span>
             </div>
           </div>
+        </motion.div>
 
-          {/* Ring 03 label */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] pointer-events-none">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-background border border-accent/30 text-[10px] font-mono uppercase tracking-widest text-accent">
-              03 · Economies
-            </div>
-          </div>
+        {/* Investment Lenses */}
+        <div className="mt-28">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="max-w-3xl mb-12"
+          >
+            <p className="eyebrow mb-4">Investment Strategy</p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+              Every project, evaluated through <span className="text-primary">three lenses.</span>
+            </h2>
+            <p className="mt-5 text-base text-muted-foreground leading-relaxed">
+              Before capital is committed, we examine every opportunity through the same
+              three filters — the people, the numbers, and the ability to deliver.
+            </p>
+          </motion.div>
 
-          {/* Orbiting icons */}
-          {[
-            { x: 200, y: 70, icon: Building2, tone: "primary" as const },
-            { x: 330, y: 200, icon: Building2, tone: "primary" as const },
-            { x: 200, y: 330, icon: Building2, tone: "primary" as const },
-            { x: 70, y: 200, icon: Building2, tone: "primary" as const },
-          ].map((p, i) => (
-            <motion.div
-              key={`infra-${i}`}
-              initial={{ opacity: 0, scale: 0.6 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.2 + i * 0.08 }}
-              className="absolute w-10 h-10 -ml-5 -mt-5 rounded-full bg-background border border-primary/40 flex items-center justify-center shadow-card"
-              style={{ left: `${(p.x / 400) * 100}%`, top: `${(p.y / 400) * 100}%` }}
-            >
-              <p.icon size={16} className="text-primary" strokeWidth={1.6} />
-            </motion.div>
-          ))}
-          {[
-            { x: 290, y: 90, icon: Cpu },
-            { x: 350, y: 290, icon: Cpu },
-            { x: 110, y: 310, icon: Cpu },
-            { x: 60, y: 110, icon: Cpu },
-          ].map((p, i) => (
-            <motion.div
-              key={`econ-${i}`}
-              initial={{ opacity: 0, scale: 0.6 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.5 + i * 0.08 }}
-              className="absolute w-9 h-9 -ml-[18px] -mt-[18px] rounded-full bg-background border border-accent/40 flex items-center justify-center shadow-card"
-              style={{ left: `${(p.x / 400) * 100}%`, top: `${(p.y / 400) * 100}%` }}
-            >
-              <p.icon size={14} className="text-accent" strokeWidth={1.6} />
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Compact legend cards — keywords only */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {layers.map((l, i) => {
-            const t = toneMap[l.tone];
-            return (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border rounded-2xl overflow-hidden">
+            {lenses.map((l, i) => (
               <motion.div
                 key={l.title}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className={`bento-card ring-1 ${t.ring}`}
+                className="bg-background p-8 hover:bg-card/60 transition-colors"
               >
-                <div className="flex items-center justify-between mb-5">
-                  <span className={`font-mono text-[11px] tracking-widest ${t.text}`}>{l.n}</span>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">{l.role}</span>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="font-mono text-[11px] tracking-widest text-primary">{l.n}</span>
+                  <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <l.icon size={20} strokeWidth={1.6} className="text-primary" />
+                  </div>
                 </div>
-                <div className={`w-11 h-11 rounded-lg ${t.bg} flex items-center justify-center mb-4`}>
-                  <l.icon size={20} strokeWidth={1.6} className={t.text} />
-                </div>
-                <h3 className="font-display text-base font-bold text-foreground mb-3">{l.title}</h3>
-                <div className="flex flex-wrap gap-1.5">
-                  {l.chips.map((c) => (
-                    <span
-                      key={c}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground/80 bg-secondary/60 border border-border rounded-full px-2.5 py-1"
-                    >
-                      <span className={`w-1 h-1 rounded-full ${t.dot}`} />
-                      {c}
-                    </span>
+                <h3 className="font-display text-xl font-bold text-foreground mb-2">{l.title}</h3>
+                <p className="text-sm text-foreground/80 mb-5 leading-relaxed">{l.lead}</p>
+                <ul className="space-y-2.5">
+                  {l.points.map((p) => (
+                    <li key={p} className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed">
+                      <span className="mt-1.5 w-1 h-1 rounded-full bg-primary/60 shrink-0" />
+                      <span>{p}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </motion.div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>
