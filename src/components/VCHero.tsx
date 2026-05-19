@@ -14,24 +14,22 @@ const VCHero = () => {
           height={1080}
           className="w-full h-full object-cover"
         />
-        {/* White wash for elegance + legibility */}
-        <div className="absolute inset-0 bg-background/72" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/55 to-background" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-background/70" />
+        {/* Strong white wash for institutional clarity */}
+        <div className="absolute inset-0 bg-background/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/70 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/40 to-background/80" />
       </div>
 
       {/* Engineering grid — infrastructure precision */}
       <div
-        className="absolute inset-0 opacity-[0.05]"
+        className="absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
-            "linear-gradient(hsl(216 100% 50%) 1px, transparent 1px), linear-gradient(90deg, hsl(216 100% 50%) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
+            "linear-gradient(hsl(214 88% 44%) 1px, transparent 1px), linear-gradient(90deg, hsl(214 88% 44%) 1px, transparent 1px)",
+          backgroundSize: "80px 80px",
         }}
       />
-      {/* Solar horizon glow */}
-      <div className="absolute inset-x-0 bottom-0 h-[55vh] bg-[radial-gradient(ellipse_at_50%_100%,hsl(48_96%_56%/0.18),transparent_60%)]" />
-      <div className="absolute inset-x-0 top-0 h-[40vh] bg-[radial-gradient(ellipse_at_50%_0%,hsl(217_91%_55%/0.15),transparent_60%)]" />
+      <div className="absolute inset-x-0 top-0 h-[40vh] bg-[radial-gradient(ellipse_at_50%_0%,hsl(214_88%_50%/0.08),transparent_60%)]" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
 
       <div className="container relative z-10 text-center max-w-5xl px-6 py-32">
@@ -43,7 +41,7 @@ const VCHero = () => {
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[hsl(var(--highlight))] animate-pulse" />
           <span className="text-xs font-medium text-muted-foreground tracking-wide">
-            Corporate Lab — Family Office · Renewable Energy & Future Infrastructure
+            Corporate Lab — Family Office · Renewable Infrastructure
           </span>
         </motion.div>
 
@@ -53,9 +51,9 @@ const VCHero = () => {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.04] tracking-tight mb-8"
         >
-          Powering the Infrastructure
+          Powering Future Economies
           <br />
-          of <span className="text-gradient-yellow">Tomorrow.</span>
+          Through <span className="text-gradient-blue">Renewable Infrastructure.</span>
         </motion.h1>
 
         <motion.p
@@ -65,8 +63,7 @@ const VCHero = () => {
           className="text-muted-foreground text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10 font-light"
         >
           Corporate Lab is a family office focused on renewable energy,
-          infrastructure, and the long-term future economies powered by
-          sustainable systems.
+          infrastructure, and the long-term future economies they power.
         </motion.p>
 
         <motion.div
@@ -80,7 +77,10 @@ const VCHero = () => {
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </a>
           <a href="#alpha" className="btn-secondary border-primary/30 hover:border-primary text-primary">
-            View Investment Strategy
+            Investment Strategy
+          </a>
+          <a href="#visualizer" className="btn-secondary border-primary/30 hover:border-primary text-primary">
+            Strategic Partnerships
           </a>
         </motion.div>
 
