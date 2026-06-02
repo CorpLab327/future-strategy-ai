@@ -14,7 +14,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 220 45% 11%;
 
-    --primary: 214 88% 44%;          /* Corporate Lab logo blue */
+    --primary: 217 100% 50%;         /* #0066FF Electric Blue */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 215 25% 97%;        /* soft silver */
@@ -23,10 +23,10 @@
     --muted: 215 20% 97%;            /* light gray */
     --muted-foreground: 220 14% 40%;
 
-    --accent: 220 70% 22%;           /* deep navy accent */
+    --accent: 217 100% 50%;          /* #0066FF */
     --accent-foreground: 0 0% 100%;
 
-    --highlight: 214 88% 48%;        /* premium blue highlight */
+    --highlight: 217 100% 50%;       /* #0066FF */
     --highlight-foreground: 0 0% 100%;
 
     --destructive: 0 75% 50%;
@@ -34,7 +34,7 @@
 
     --border: 215 22% 91%;
     --input: 215 22% 93%;
-    --ring: 214 88% 44%;
+    --ring: 217 100% 50%;
 
     --radius: 0.5rem;
 
@@ -61,8 +61,8 @@
     --shadow-green: 0 0 40px -8px hsl(214 88% 46% / 0.22);
     --shadow-yellow: 0 0 40px -8px hsl(210 90% 55% / 0.20);
 
-    --font-display: 'Urbanist', system-ui, sans-serif;
-    --font-body: 'Epilogue', system-ui, sans-serif;
+    --font-display: 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
     --sidebar-background: 0 0% 100%;
