@@ -60,6 +60,11 @@ const NexusDiagnostic = () => {
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [complete, setComplete] = useState(false);
+  const [showSubmit, setShowSubmit] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", company: "", message: "" });
+  const [files, setFiles] = useState<File[]>([]);
 
   const totalScore = answers.reduce((a, b) => a + b, 0);
   const compatibility = Math.min(Math.round((totalScore / maxScore) * 100), 100);
@@ -90,6 +95,89 @@ const NexusDiagnostic = () => {
     setAnswers([]);
     setSelected(null);
     setComplete(false);
+    setShowSubmit(false);
+    setSubmitted(false);
+    setFiles([]);
+    setForm({ name: "", email: "", company: "", message: "" });
+  };
+
+  const handleFiles = (selected: FileList | null) => {
+    if (!selected) return;
+    const allowed = ["pdf", "ppt", "pptx"];
+    const next: File[] = [];
+    for (const f of Array.from(selected)) {
+      const ext = f.name.split(".").pop()?.toLowerCase() ?? "";
+      if (!allowed.includes(ext)) {
+        toast.error(`${f.name}: only PDF, PPT, PPTX accepted`);
+        continue;
+      }
+      if (f.size > 25 * 1024 * 1024) {
+        toast.error(`${f.name}: max 25MB`);
+        continue;
+      }
+      next.push(f);
+    }
+    setFiles((prev) => [...prev, ...next].slice(0, 5));
+  };
+
+  const handleSubmitMaterials = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name || !form.email) {
+      toast.error("Please provide your name and email.");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const uploaded: { path: string; name: string }[] = [];
+      for (const f of files) {
+        const ext = f.name.split(".").pop()?.toLowerCase();
+        const safe = `${crypto.randomUUID()}.${ext}`;
+        const { error: upErr } = await supabase.storage
+          .from("pitch-decks")
+          .upload(safe, f, { contentType: f.type, upsert: false });
+        if (upErr) throw upErr;
+        uploaded.push({ path: safe, name: f.name });
+      }
+
+      const calculator_data = {
+        tool: "Strategic Alignment Diagnostic",
+        inputs: { Compatibility: `${compatibility}%`, Company: form.company || "—" },
+        results: questions.reduce<Record<string, string>>((acc, q, i) => {
+          acc[q.title] = q.options[
+            q.options.findIndex((o) => o.score === answers[i])
+          ]?.label ?? "—";
+          return acc;
+        }, {}),
+      };
+
+      const { error: insertErr } = await supabase.from("enquiries").insert({
+        name: form.name,
+        email: form.email,
+        pillar_interest: "Diagnostic Submission",
+        message: form.message || null,
+        calculator_data,
+      });
+      if (insertErr) throw insertErr;
+
+      await supabase.functions.invoke("send-enquiry-email", {
+        body: {
+          name: form.name,
+          email: form.email,
+          phone: null,
+          pillar_interest: `Diagnostic — ${compatibility}% Alignment`,
+          message: form.message,
+          calculator_data,
+          materials: uploaded,
+        },
+      });
+
+      setSubmitted(true);
+    } catch (err) {
+      console.error(err);
+      toast.error("Submission failed. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const progressPercent = complete ? 100 : (step / questions.length) * 100;
