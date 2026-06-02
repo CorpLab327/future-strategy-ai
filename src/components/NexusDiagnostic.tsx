@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ArrowLeft, CheckCircle, RotateCcw } from "lucide-react";
+import { ArrowRight, ArrowLeft, CheckCircle, RotateCcw, Upload, X, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 interface Question {
   title: string;
@@ -58,6 +60,11 @@ const NexusDiagnostic = () => {
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [complete, setComplete] = useState(false);
+  const [showSubmit, setShowSubmit] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", company: "", message: "" });
+  const [files, setFiles] = useState<File[]>([]);
 
   const totalScore = answers.reduce((a, b) => a + b, 0);
   const compatibility = Math.min(Math.round((totalScore / maxScore) * 100), 100);
@@ -88,6 +95,89 @@ const NexusDiagnostic = () => {
     setAnswers([]);
     setSelected(null);
     setComplete(false);
+    setShowSubmit(false);
+    setSubmitted(false);
+    setFiles([]);
+    setForm({ name: "", email: "", company: "", message: "" });
+  };
+
+  const handleFiles = (selected: FileList | null) => {
+    if (!selected) return;
+    const allowed = ["pdf", "ppt", "pptx"];
+    const next: File[] = [];
+    for (const f of Array.from(selected)) {
+      const ext = f.name.split(".").pop()?.toLowerCase() ?? "";
+      if (!allowed.includes(ext)) {
+        toast.error(`${f.name}: only PDF, PPT, PPTX accepted`);
+        continue;
+      }
+      if (f.size > 25 * 1024 * 1024) {
+        toast.error(`${f.name}: max 25MB`);
+        continue;
+      }
+      next.push(f);
+    }
+    setFiles((prev) => [...prev, ...next].slice(0, 5));
+  };
+
+  const handleSubmitMaterials = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name || !form.email) {
+      toast.error("Please provide your name and email.");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const uploaded: { path: string; name: string }[] = [];
+      for (const f of files) {
+        const ext = f.name.split(".").pop()?.toLowerCase();
+        const safe = `${crypto.randomUUID()}.${ext}`;
+        const { error: upErr } = await supabase.storage
+          .from("pitch-decks")
+          .upload(safe, f, { contentType: f.type, upsert: false });
+        if (upErr) throw upErr;
+        uploaded.push({ path: safe, name: f.name });
+      }
+
+      const calculator_data = {
+        tool: "Strategic Alignment Diagnostic",
+        inputs: { Compatibility: `${compatibility}%`, Company: form.company || "—" },
+        results: questions.reduce<Record<string, string>>((acc, q, i) => {
+          acc[q.title] = q.options[
+            q.options.findIndex((o) => o.score === answers[i])
+          ]?.label ?? "—";
+          return acc;
+        }, {}),
+      };
+
+      const { error: insertErr } = await supabase.from("enquiries").insert({
+        name: form.name,
+        email: form.email,
+        pillar_interest: "Diagnostic Submission",
+        message: form.message || null,
+        calculator_data,
+      });
+      if (insertErr) throw insertErr;
+
+      await supabase.functions.invoke("send-enquiry-email", {
+        body: {
+          name: form.name,
+          email: form.email,
+          phone: null,
+          pillar_interest: `Diagnostic — ${compatibility}% Alignment`,
+          message: form.message,
+          calculator_data,
+          materials: uploaded,
+        },
+      });
+
+      setSubmitted(true);
+    } catch (err) {
+      console.error(err);
+      toast.error("Submission failed. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const progressPercent = complete ? 100 : (step / questions.length) * 100;
@@ -246,18 +336,95 @@ const NexusDiagnostic = () => {
                     : "Your current profile suggests potential for future alignment. We welcome continued dialogue as your venture matures toward our core pillars."}
                 </p>
 
-                <div className="flex flex-col sm:flex-row justify-center gap-3">
-                  {isHighFit && (
-                    <a href="#contact" className="btn-primary inline-flex items-center gap-2">
+                {!showSubmit && !submitted && (
+                  <div className="flex flex-col sm:flex-row justify-center gap-3">
+                    <button onClick={() => setShowSubmit(true)} className="btn-primary inline-flex items-center gap-2">
                       Start the Conversation
                       <ArrowRight size={14} />
-                    </a>
-                  )}
-                  <button onClick={handleReset} className="btn-secondary inline-flex items-center gap-2">
-                    <RotateCcw size={14} />
-                    Retake Assessment
-                  </button>
-                </div>
+                    </button>
+                    <button onClick={handleReset} className="btn-secondary inline-flex items-center gap-2">
+                      <RotateCcw size={14} />
+                      Retake Assessment
+                    </button>
+                  </div>
+                )}
+
+                {showSubmit && !submitted && (
+                  <form onSubmit={handleSubmitMaterials} className="text-left mt-4 border-t border-border pt-8 space-y-4">
+                    <div>
+                      <h4 className="font-display text-lg font-bold text-foreground mb-1">Share your venture with the Lab</h4>
+                      <p className="text-xs text-muted-foreground font-light">
+                        Submit your pitch deck, financials, or other materials. A partner will review and respond within 24 hours.
+                      </p>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      <input required type="text" placeholder="Full name" value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        className="w-full bg-background border border-border rounded-md px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+                      <input required type="email" placeholder="Email" value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        className="w-full bg-background border border-border rounded-md px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+                    </div>
+                    <input type="text" placeholder="Company (optional)" value={form.company}
+                      onChange={(e) => setForm({ ...form, company: e.target.value })}
+                      className="w-full bg-background border border-border rounded-md px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+                    <textarea rows={3} placeholder="A short note about your venture (optional)" value={form.message}
+                      onChange={(e) => setForm({ ...form, message: e.target.value })}
+                      className="w-full bg-background border border-border rounded-md px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none" />
+
+                    <div>
+                      <label className="flex flex-col items-center justify-center gap-2 border border-dashed border-border rounded-md px-4 py-6 cursor-pointer hover:border-primary/40 transition-colors">
+                        <Upload size={18} className="text-muted-foreground" />
+                        <span className="text-sm text-foreground">Upload investment materials</span>
+                        <span className="text-[11px] text-muted-foreground">PDF, PPT, PPTX · up to 25MB · max 5 files</span>
+                        <input type="file" multiple accept=".pdf,.ppt,.pptx" className="hidden"
+                          onChange={(e) => handleFiles(e.target.files)} />
+                      </label>
+                      {files.length > 0 && (
+                        <ul className="mt-3 space-y-1.5">
+                          {files.map((f, i) => (
+                            <li key={i} className="flex items-center justify-between text-xs bg-secondary/30 rounded px-3 py-2">
+                              <span className="truncate text-foreground">{f.name}</span>
+                              <button type="button" onClick={() => setFiles(files.filter((_, j) => j !== i))}
+                                className="text-muted-foreground hover:text-foreground">
+                                <X size={14} />
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                      <button type="submit" disabled={submitting}
+                        className="btn-primary inline-flex items-center justify-center gap-2 disabled:opacity-50 flex-1">
+                        {submitting ? (<><Loader2 size={14} className="animate-spin" /> Submitting…</>) : (<>Send to Corporate Lab <ArrowRight size={14} /></>)}
+                      </button>
+                      <button type="button" onClick={() => setShowSubmit(false)} className="btn-secondary inline-flex items-center justify-center gap-2">
+                        Cancel
+                      </button>
+                    </div>
+                    <p className="text-[10px] text-muted-foreground/70 text-center">
+                      Materials are routed directly to info@corporatelab.io. Data handled per HK PDPO standards.
+                    </p>
+                  </form>
+                )}
+
+                {submitted && (
+                  <div className="border-t border-border pt-8 text-center">
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3">
+                      <CheckCircle size={22} className="text-primary" />
+                    </div>
+                    <h4 className="font-display text-lg font-bold text-foreground mb-1">Materials received.</h4>
+                    <p className="text-sm text-muted-foreground font-light max-w-sm mx-auto mb-5">
+                      A partner will review your submission and reach out within 24 hours via info@corporatelab.io.
+                    </p>
+                    <button onClick={handleReset} className="btn-secondary inline-flex items-center gap-2">
+                      <RotateCcw size={14} /> Start Over
+                    </button>
+                  </div>
+                )}
               </motion.div>
             )}
           </AnimatePresence>
