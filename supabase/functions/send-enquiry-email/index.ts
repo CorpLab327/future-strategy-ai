@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -47,7 +48,7 @@ serve(async (req) => {
   }
 
   try {
-    const { name, email, phone, pillar_interest, message, calculator_data } = await req.json();
+    const { name, email, phone, pillar_interest, message, calculator_data, materials } = await req.json();
 
     const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
     if (!RESEND_API_KEY) {
@@ -61,6 +62,36 @@ serve(async (req) => {
     const safePillar = escapeHtml(pillar_interest || "our services");
     const siteUrl = "https://corporatelab.io";
     const resultsTable = buildResultsTable(calculator_data);
+
+    // Build signed URLs for uploaded materials (admin-only)
+    let materialsHtml = "";
+    if (Array.isArray(materials) && materials.length > 0) {
+      try {
+        const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+        const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+        const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
+        const links: string[] = [];
+        for (const m of materials) {
+          if (!m?.path) continue;
+          const { data, error } = await admin.storage
+            .from("pitch-decks")
+            .createSignedUrl(m.path, 60 * 60 * 24 * 30); // 30 days
+          if (error) { console.error("Signed URL error:", error); continue; }
+          links.push(
+            `<tr><td style="padding:10px;border:1px solid #e2e8f0;font-size:13px;">${escapeHtml(m.name || m.path)}</td><td style="padding:10px;border:1px solid #e2e8f0;font-size:13px;"><a href="${data.signedUrl}" style="color:#0066FF;">Download</a></td></tr>`
+          );
+        }
+        if (links.length) {
+          materialsHtml = `
+          <table style="width:100%;border-collapse:collapse;margin:20px 0;">
+            <tr><td colspan="2" style="padding:12px;font-weight:700;font-size:14px;color:#0f172a;background:#eff6ff;border:1px solid #e2e8f0;">📎 Submitted Materials (links valid 30 days)</td></tr>
+            ${links.join("")}
+          </table>`;
+        }
+      } catch (e) {
+        console.error("Materials processing failed:", e);
+      }
+    }
 
     // ─── Email 1: Client — Strategic Growth Report ───
     const clientHtml = `
@@ -118,6 +149,8 @@ serve(async (req) => {
         </table>
 
         ${resultsTable}
+
+        ${materialsHtml}
 
         <hr style="border:none;border-top:1px solid #e2e8f0;margin:20px 0;" />
         <p style="font-size:10px;color:#94a3b8;">Automated lead notification from corporatelab.io · ${new Date().toISOString().slice(0, 10)}</p>
