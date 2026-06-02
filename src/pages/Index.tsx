@@ -1,8 +1,7 @@
 import VCNavbar from "@/components/VCNavbar";
 import VCHero from "@/components/VCHero";
-import O2OTrinity from "@/components/O2OTrinity";
-import StrategicAlpha from "@/components/StrategicAlpha";
-import O2O2OVisualizer from "@/components/O2O2OVisualizer";
+import ThesisSection from "@/components/cl/ThesisSection";
+import ValueStackSection from "@/components/cl/ValueStackSection";
 import NexusDiagnostic from "@/components/NexusDiagnostic";
 import VCFooter from "@/components/VCFooter";
 import SEOHead from "@/components/SEOHead";
@@ -27,14 +26,9 @@ const Index = () => {
       />
       <VCNavbar />
       <VCHero />
-      <O2OTrinity />
-      <div id="alpha">
-        <StrategicAlpha />
-      </div>
+      <ThesisSection />
+      <ValueStackSection />
       <FamilyOfficeAdvantage />
-      <div id="visualizer">
-        <O2O2OVisualizer />
-      </div>
       <NexusDiagnostic />
       <VCFooter />
     </div>

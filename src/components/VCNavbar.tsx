@@ -3,11 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Investment Strategy", href: "#trinity" },
-  { label: "Energy Infrastructure", href: "#alpha" },
-  { label: "Future Economies", href: "#visualizer" },
-  { label: "Approach", href: "#advantage" },
-  { label: "Contact", href: "#diagnostic" },
+  { label: "THESIS", href: "#thesis" },
+  { label: "THE STACK", href: "#stack" },
+  { label: "ADVANTAGE", href: "#advantage" },
+  { label: "CONTACT", href: "#diagnostic" },
 ];
 
 const VCNavbar = () => {
@@ -20,26 +19,21 @@ const VCNavbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-light">
-      <div className="container flex items-center justify-between h-16 md:h-[72px] max-w-6xl px-6">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md">
+      <div className="container flex items-center justify-between flex-nowrap h-16 md:h-[72px] max-w-7xl px-6 sm:px-10 whitespace-nowrap">
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="flex items-center gap-3"
+          className="font-display text-[15px] sm:text-base font-bold text-foreground tracking-tight shrink-0"
         >
-          <span className="font-display text-lg font-bold text-foreground tracking-tight">
-            Corporate<span className="text-gradient-yellow">Lab</span>
-          </span>
-          <span className="hidden sm:inline text-[10px] font-medium text-muted-foreground tracking-wider uppercase border-l border-border pl-3">
-            Family Office · Renewable Energy & Future Infrastructure
-          </span>
+          CORPORATE<span className="text-primary"> LAB</span>
         </button>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-8 lg:gap-12 shrink-0">
           {navLinks.map((link) => (
             <button
               key={link.label}
               onClick={() => handleClick(link.href)}
-              className="text-[13px] font-medium text-muted-foreground hover:text-primary transition-colors duration-300"
+              className="text-[11px] font-medium text-foreground/80 hover:text-primary transition-colors duration-300 uppercase tracking-[0.22em]"
             >
               {link.label}
             </button>
