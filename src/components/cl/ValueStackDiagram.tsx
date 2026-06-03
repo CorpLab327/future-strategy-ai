@@ -3,273 +3,249 @@ import { motion } from "framer-motion";
 const BLUE = "#0066FF";
 const INK = "#0A0A0A";
 const MUTE = "#6B7280";
-const FAINT = "#E5E7EB";
+const FAINT = "#D8DEE6";
+const PAPER = "#FAFAF7";
 
 type Tier = {
   code: string;
   label: string;
-  role: string;
-  yield: string;
+  caption: string;
   sectors: string[];
-  glyph: "app" | "node" | "panel";
 };
 
 const tiers: Tier[] = [
   {
     code: "T03",
     label: "APPLICATION",
-    role: "End-user economies built on the stack below.",
-    yield: "Consumer reach · Recurring revenue",
+    caption: "End-user economies — software, services, distribution.",
     sectors: ["Consumer SaaS", "Medical Services", "Fintech Platforms", "Vertical AI Apps"],
-    glyph: "app",
   },
   {
     code: "T02",
     label: "INTELLIGENCE",
-    role: "Compute, models and data orchestration layer.",
-    yield: "Operational leverage · Margin expansion",
+    caption: "Compute, models and data orchestration.",
     sectors: ["AI Compute Clusters", "Proprietary Models", "Data Orchestration", "Automation Logic"],
-    glyph: "node",
   },
   {
     code: "T01",
     label: "FOUNDATION",
-    role: "Physical assets powering everything above.",
-    yield: "Contracted cash flow · Long-duration",
+    caption: "Physical assets — long-duration, contracted, real.",
     sectors: ["Solar Farms", "Renewable Storage", "Data Centers", "Grid Infrastructure"],
-    glyph: "panel",
   },
 ];
 
-const TIER_H = 150;
-const GAP = 24;
-const PAD_TOP = 70;
-const W = 900;
-const BLOCK_W = 740;
-const BLOCK_X = (W - BLOCK_W) / 2;
-const H = PAD_TOP + tiers.length * TIER_H + (tiers.length - 1) * GAP + 90;
+// Architect-sketch geometry
+const W = 960;
+const H = 620;
+const MARGIN_X = 90;
+const TIER_H = 110;
+const GAP = 34;
+const TOP = 110;
+const BASE_W = W - MARGIN_X * 2; // foundation widest
+const STEP = 70; // each tier narrower than the one below
 
-const Glyph = ({ kind }: { kind: Tier["glyph"] }) => {
-  if (kind === "app") {
-    return (
-      <g>
-        <rect width="56" height="56" fill="none" stroke={BLUE} strokeWidth="1.25" />
-        <line x1="0" y1="14" x2="56" y2="14" stroke={BLUE} strokeWidth="1.25" />
-        <circle cx="7" cy="7" r="1.6" fill={BLUE} />
-        <circle cx="14" cy="7" r="1.6" fill={BLUE} />
-        <circle cx="21" cy="7" r="1.6" fill={BLUE} />
-        <rect x="8" y="22" width="18" height="12" fill="none" stroke={BLUE} strokeWidth="1" />
-        <rect x="30" y="22" width="18" height="12" fill="none" stroke={BLUE} strokeWidth="1" />
-        <rect x="8" y="38" width="40" height="10" fill="none" stroke={BLUE} strokeWidth="1" />
-      </g>
-    );
+// hand-drawn jitter
+const jitter = (seed: number, amp = 1.2) => {
+  const s = Math.sin(seed * 999.13) * 10000;
+  return ((s - Math.floor(s)) - 0.5) * 2 * amp;
+};
+
+// rough rectangle path (slightly wobbly) — feels hand-drawn
+const roughRect = (x: number, y: number, w: number, h: number, seed: number) => {
+  const j = (k: number) => jitter(seed + k, 1.4);
+  return [
+    `M ${x + j(1)} ${y + j(2)}`,
+    `L ${x + w + j(3)} ${y + j(4)}`,
+    `L ${x + w + j(5)} ${y + h + j(6)}`,
+    `L ${x + j(7)} ${y + h + j(8)}`,
+    `Z`,
+  ].join(" ");
+};
+
+// hatch lines inside a rect
+const Hatch = ({ x, y, w, h, gap = 8, seed = 0 }: { x: number; y: number; w: number; h: number; gap?: number; seed?: number }) => {
+  const lines = [];
+  for (let i = -h; i < w; i += gap) {
+    const x1 = x + i + jitter(seed + i, 0.6);
+    const y1 = y + h + jitter(seed + i + 1, 0.6);
+    const x2 = x + i + h + jitter(seed + i + 2, 0.6);
+    const y2 = y + jitter(seed + i + 3, 0.6);
+    lines.push(<line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={BLUE} strokeWidth="0.6" opacity="0.35" />);
   }
-  if (kind === "node") {
-    const nodes: [number, number][] = [
-      [8, 10], [48, 10], [28, 28], [8, 46], [48, 46],
-    ];
-    const edges: [number, number][] = [
-      [0, 2], [1, 2], [2, 3], [2, 4], [0, 1], [3, 4],
-    ];
-    return (
-      <g>
-        {edges.map(([a, b], i) => (
-          <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke={BLUE} strokeWidth="0.9" opacity={0.7} />
-        ))}
-        {nodes.map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r={i === 2 ? 3.4 : 2.6} fill={BLUE} />
-        ))}
-      </g>
-    );
-  }
-  return (
-    <g>
-      {/* solar array */}
-      {[0, 1, 2].map((r) =>
-        [0, 1, 2].map((c) => (
-          <rect
-            key={`${r}-${c}`}
-            x={c * 20}
-            y={r * 20}
-            width="16"
-            height="16"
-            fill="none"
-            stroke={BLUE}
-            strokeWidth="1"
-          />
-        ))
-      )}
-      <line x1="0" y1="60" x2="56" y2="60" stroke={BLUE} strokeWidth="1.25" />
-    </g>
-  );
+  return <g clipPath={`url(#clip-${seed})`}>{lines}</g>;
 };
 
 const ValueStackDiagram = () => {
   return (
-    <div className="w-full bg-white py-12 sm:py-16">
+    <div className="w-full bg-white py-10 sm:py-14">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="w-full h-auto"
         role="img"
-        aria-label="Corporate Lab Value Stack: Foundation, Intelligence, Application"
+        aria-label="Corporate Lab Value Stack — architect sketch"
+        style={{ fontFamily: "Inter, system-ui, sans-serif" }}
       >
-        {/* top rail */}
-        <line x1={BLOCK_X} y1={36} x2={BLOCK_X + BLOCK_W} y2={36} stroke={FAINT} strokeWidth="1" />
-        <text x={BLOCK_X} y={26} fill={MUTE} fontFamily="Inter, system-ui, sans-serif" fontSize="10" letterSpacing="3">
-          THE VALUE STACK
-        </text>
-        <text
-          x={BLOCK_X + BLOCK_W}
-          y={26}
-          fill={BLUE}
-          fontFamily="Inter, system-ui, sans-serif"
-          fontSize="10"
-          letterSpacing="3"
-          textAnchor="end"
-        >
-          CORPORATE LAB · VERTICAL INTEGRATION
-        </text>
+        <defs>
+          {tiers.map((_, i) => {
+            const tierW = BASE_W - i * STEP;
+            const x = (W - tierW) / 2;
+            const y = TOP + i * (TIER_H + GAP);
+            return (
+              <clipPath key={i} id={`clip-${i + 10}`}>
+                <rect x={x} y={y} width={tierW} height={TIER_H} />
+              </clipPath>
+            );
+          })}
+        </defs>
 
-        {/* capital flow rail (left) */}
-        <text x={28} y={PAD_TOP - 8} fill={MUTE} fontFamily="Inter, system-ui, sans-serif" fontSize="9" letterSpacing="2">
-          DOWNSTREAM ↑
-        </text>
-        <text
-          x={28}
-          y={PAD_TOP + tiers.length * TIER_H + (tiers.length - 1) * GAP + 18}
-          fill={MUTE}
-          fontFamily="Inter, system-ui, sans-serif"
-          fontSize="9"
-          letterSpacing="2"
-        >
-          ↑ CAPITAL · ENERGY · DATA
-        </text>
-        <motion.line
-          x1={50}
-          x2={50}
-          y1={PAD_TOP}
-          y2={PAD_TOP + tiers.length * TIER_H + (tiers.length - 1) * GAP}
-          stroke={BLUE}
-          strokeWidth="1"
-          strokeDasharray="2 5"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.4 }}
-        />
+        {/* Drafting sheet header */}
+        <g>
+          <line x1={MARGIN_X} y1={46} x2={W - MARGIN_X} y2={46} stroke={FAINT} strokeWidth="0.75" />
+          <line x1={MARGIN_X} y1={50} x2={W - MARGIN_X} y2={50} stroke={FAINT} strokeWidth="0.5" />
+          <text x={MARGIN_X} y={36} fill={MUTE} fontSize="10" letterSpacing="3">
+            FIG. 01 — THE VALUE STACK
+          </text>
+          <text x={W - MARGIN_X} y={36} fill={MUTE} fontSize="10" letterSpacing="3" textAnchor="end">
+            CORPORATE LAB · SCALE 1:1
+          </text>
+        </g>
 
-        {/* right rail: yield direction */}
-        <text
-          x={W - 28}
-          y={PAD_TOP - 8}
-          fill={MUTE}
-          fontFamily="Inter, system-ui, sans-serif"
-          fontSize="9"
-          letterSpacing="2"
-          textAnchor="end"
-        >
-          GROWTH MULTIPLE
-        </text>
-        <text
-          x={W - 28}
-          y={PAD_TOP + tiers.length * TIER_H + (tiers.length - 1) * GAP + 18}
-          fill={MUTE}
-          fontFamily="Inter, system-ui, sans-serif"
-          fontSize="9"
-          letterSpacing="2"
-          textAnchor="end"
-        >
-          DURABLE YIELD
-        </text>
+        {/* Left margin: capital flow */}
+        <g>
+          <line x1={MARGIN_X - 30} y1={TOP} x2={MARGIN_X - 30} y2={TOP + 3 * TIER_H + 2 * GAP} stroke={MUTE} strokeWidth="0.6" strokeDasharray="2 4" />
+          <polyline
+            points={`${MARGIN_X - 34},${TOP + 8} ${MARGIN_X - 30},${TOP} ${MARGIN_X - 26},${TOP + 8}`}
+            fill="none" stroke={MUTE} strokeWidth="0.8"
+          />
+          <text
+            x={MARGIN_X - 40}
+            y={TOP + (3 * TIER_H + 2 * GAP) / 2}
+            fill={MUTE}
+            fontSize="9"
+            letterSpacing="3"
+            transform={`rotate(-90, ${MARGIN_X - 40}, ${TOP + (3 * TIER_H + 2 * GAP) / 2})`}
+            textAnchor="middle"
+          >
+            CAPITAL · ENERGY · DATA
+          </text>
+        </g>
 
+        {/* Right margin: yield axis */}
+        <g>
+          <text x={W - MARGIN_X + 36} y={TOP + 6} fill={MUTE} fontSize="9" letterSpacing="2">GROWTH</text>
+          <text x={W - MARGIN_X + 36} y={TOP + 3 * TIER_H + 2 * GAP} fill={MUTE} fontSize="9" letterSpacing="2">YIELD</text>
+          <line x1={W - MARGIN_X + 24} y1={TOP} x2={W - MARGIN_X + 24} y2={TOP + 3 * TIER_H + 2 * GAP} stroke={MUTE} strokeWidth="0.5" />
+          {[0, 1, 2, 3].map((i) => (
+            <line
+              key={i}
+              x1={W - MARGIN_X + 20}
+              x2={W - MARGIN_X + 28}
+              y1={TOP + (i * (3 * TIER_H + 2 * GAP)) / 3}
+              y2={TOP + (i * (3 * TIER_H + 2 * GAP)) / 3}
+              stroke={MUTE}
+              strokeWidth="0.5"
+            />
+          ))}
+        </g>
+
+        {/* Tiers — sketched pyramid */}
         {tiers.map((tier, i) => {
-          const y = PAD_TOP + i * (TIER_H + GAP);
+          const tierW = BASE_W - i * STEP;
+          const x = (W - tierW) / 2;
+          const y = TOP + i * (TIER_H + GAP);
           return (
             <motion.g
-              key={tier.label}
-              initial={{ opacity: 0, y: 12 }}
+              key={tier.code}
+              initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: (tiers.length - 1 - i) * 0.15 }}
+              transition={{ duration: 0.6, delay: (tiers.length - 1 - i) * 0.15 }}
             >
-              {/* tier outer block */}
-              <rect x={BLOCK_X} y={y} width={BLOCK_W} height={TIER_H} fill="none" stroke={FAINT} strokeWidth="1" />
-              {/* accent bar */}
-              <rect x={BLOCK_X} y={y} width="4" height={TIER_H} fill={BLUE} />
+              {/* paper fill */}
+              <path d={roughRect(x, y, tierW, TIER_H, i * 7)} fill={PAPER} stroke="none" />
+              {/* hatch (only on foundation = densest) */}
+              {i === 2 && <Hatch x={x} y={y} w={tierW} h={TIER_H} gap={9} seed={i + 10} />}
+              {i === 1 && <Hatch x={x} y={y} w={tierW} h={TIER_H} gap={14} seed={i + 10} />}
+              {/* outline — drawn twice for hand-drawn weight */}
+              <path d={roughRect(x, y, tierW, TIER_H, i * 7 + 0.3)} fill="none" stroke={INK} strokeWidth="0.9" strokeLinejoin="round" />
+              <path d={roughRect(x, y, tierW, TIER_H, i * 7 + 1.1)} fill="none" stroke={INK} strokeWidth="0.5" strokeLinejoin="round" opacity="0.45" />
 
-              {/* header row */}
-              <text x={BLOCK_X + 26} y={y + 28} fill={BLUE} fontFamily="Inter, system-ui, sans-serif" fontSize="10" letterSpacing="3">
+              {/* dimension tick (left) */}
+              <line x1={x - 14} y1={y} x2={x - 6} y2={y} stroke={MUTE} strokeWidth="0.6" />
+              <line x1={x - 14} y1={y + TIER_H} x2={x - 6} y2={y + TIER_H} stroke={MUTE} strokeWidth="0.6" />
+              <line x1={x - 10} y1={y} x2={x - 10} y2={y + TIER_H} stroke={MUTE} strokeWidth="0.5" />
+
+              {/* tier code */}
+              <text x={x + 18} y={y + 26} fill={BLUE} fontSize="10" letterSpacing="3">
                 {tier.code}
               </text>
-              <text
-                x={BLOCK_X + 26}
-                y={y + 60}
-                fill={INK}
-                fontFamily="Inter, system-ui, sans-serif"
-                fontSize="26"
-                fontWeight={700}
-                letterSpacing="2"
-              >
+              {/* tier label */}
+              <text x={x + 18} y={y + 58} fill={INK} fontSize="22" fontWeight={700} letterSpacing="2">
                 {tier.label}
               </text>
-              <text x={BLOCK_X + 26} y={y + 84} fill={MUTE} fontFamily="Inter, system-ui, sans-serif" fontSize="12">
-                {tier.role}
-              </text>
-              <text
-                x={BLOCK_X + 26}
-                y={y + 104}
-                fill={BLUE}
-                fontFamily="Inter, system-ui, sans-serif"
-                fontSize="10"
-                letterSpacing="2"
-              >
-                {tier.yield.toUpperCase()}
+              {/* caption */}
+              <text x={x + 18} y={y + 80} fill={MUTE} fontSize="11">
+                {tier.caption}
               </text>
 
-              {/* mid divider */}
-              <line x1={BLOCK_X + 380} y1={y + 24} x2={BLOCK_X + 380} y2={y + TIER_H - 24} stroke={FAINT} strokeWidth="1" />
-
-              {/* sectors grid */}
+              {/* sector chips on right */}
               {tier.sectors.map((s, j) => {
                 const col = j % 2;
                 const row = Math.floor(j / 2);
-                const sx = BLOCK_X + 400 + col * 140;
-                const sy = y + 44 + row * 36;
+                const cw = 150;
+                const sx = x + tierW - 18 - (2 - col) * cw;
+                const sy = y + 36 + row * 28;
                 return (
                   <g key={s}>
-                    <rect x={sx} y={sy - 12} width="6" height="6" fill={BLUE} />
-                    <text x={sx + 14} y={sy - 6} fill={INK} fontFamily="Inter, system-ui, sans-serif" fontSize="12">
+                    <line x1={sx} y1={sy + 6} x2={sx + 10} y2={sy + 6} stroke={BLUE} strokeWidth="1" />
+                    <text x={sx + 16} y={sy + 10} fill={INK} fontSize="11">
                       {s}
                     </text>
                   </g>
                 );
               })}
 
-              {/* glyph far right */}
-              <g transform={`translate(${BLOCK_X + BLOCK_W - 80}, ${y + 44})`}>
-                <Glyph kind={tier.glyph} />
-              </g>
+              {/* leader line + label on right margin */}
+              <line
+                x1={x + tierW + 4}
+                y1={y + TIER_H / 2}
+                x2={W - MARGIN_X + 14}
+                y2={y + TIER_H / 2}
+                stroke={MUTE}
+                strokeWidth="0.5"
+                strokeDasharray="2 3"
+              />
             </motion.g>
           );
         })}
 
-        {/* connectors between tiers */}
+        {/* connectors between tiers — small construction marks */}
         {tiers.slice(0, -1).map((_, i) => {
-          const cy = PAD_TOP + (i + 1) * TIER_H + i * GAP + GAP / 2;
+          const cy = TOP + (i + 1) * TIER_H + i * GAP + GAP / 2;
           return (
-            <motion.g
-              key={i}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.5 + i * 0.15 }}
-            >
-              <line x1={W / 2} y1={cy - 8} x2={W / 2} y2={cy + 8} stroke={BLUE} strokeWidth="1.25" />
-              <line x1={W / 2 - 6} y1={cy + 2} x2={W / 2} y2={cy + 8} stroke={BLUE} strokeWidth="1.25" />
-              <line x1={W / 2 + 6} y1={cy + 2} x2={W / 2} y2={cy + 8} stroke={BLUE} strokeWidth="1.25" />
-            </motion.g>
+            <g key={i}>
+              <line x1={W / 2 - 14} y1={cy} x2={W / 2 + 14} y2={cy} stroke={BLUE} strokeWidth="0.6" />
+              <circle cx={W / 2} cy={cy} r="2" fill={BLUE} />
+              <text x={W / 2 + 22} y={cy + 3} fill={MUTE} fontSize="9" letterSpacing="2">
+                {i === 0 ? "MONETISE" : "ACTIVATE"}
+              </text>
+            </g>
           );
         })}
+
+        {/* Footer cartouche */}
+        <g transform={`translate(${MARGIN_X}, ${H - 40})`}>
+          <line x1="0" y1="0" x2={W - MARGIN_X * 2} y2="0" stroke={FAINT} strokeWidth="0.6" />
+          <text x="0" y="18" fill={MUTE} fontSize="9" letterSpacing="3">
+            DRAWN BY · CORPORATE LAB
+          </text>
+          <text x={(W - MARGIN_X * 2) / 2} y="18" fill={MUTE} fontSize="9" letterSpacing="3" textAnchor="middle">
+            VERTICAL INTEGRATION · ONE ECOSYSTEM
+          </text>
+          <text x={W - MARGIN_X * 2} y="18" fill={MUTE} fontSize="9" letterSpacing="3" textAnchor="end">
+            REV. 2026
+          </text>
+        </g>
       </svg>
     </div>
   );
