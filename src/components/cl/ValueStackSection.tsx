@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import ValueStackDiagram from "./ValueStackDiagram";
+import verticalIntegrationSketch from "@/assets/vertical-integration-sketch.png";
 
 const tierDetail = [
   {
@@ -65,7 +65,16 @@ const ValueStackSection = () => {
         </div>
 
         <div className="mt-16">
-          <ValueStackDiagram />
+          <motion.img
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            src={verticalIntegrationSketch}
+            alt="Vertical Integration: from foundational energy and infrastructure, through AI orchestration, to end-product applications — a closed-loop investment strategy."
+            className="w-full h-auto mx-auto"
+            loading="lazy"
+          />
         </div>
 
         {/* Tier detail row */}
