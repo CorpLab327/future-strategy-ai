@@ -14,20 +14,21 @@
     --popover: 0 0% 100%;
     --popover-foreground: 220 45% 11%;
 
-    --primary: 217 100% 50%;         /* #0066FF Electric Blue */
+    --primary: 220 62% 18%;          /* Navy */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 215 25% 97%;        /* soft silver */
-    --secondary-foreground: 220 35% 16%;
+    --secondary: 210 40% 97%;
+    --secondary-foreground: 220 45% 16%;
 
-    --muted: 215 20% 97%;            /* light gray */
+    --muted: 210 30% 97%;
     --muted-foreground: 220 14% 40%;
 
-    --accent: 217 100% 50%;          /* #0066FF */
+    --accent: 202 90% 55%;           /* Light Blue */
     --accent-foreground: 0 0% 100%;
 
-    --highlight: 217 100% 50%;       /* #0066FF */
+    --highlight: 202 90% 55%;
     --highlight-foreground: 0 0% 100%;
+    --gradient-navy-sky: linear-gradient(135deg, hsl(220 62% 16%) 0%, hsl(214 60% 30%) 50%, hsl(202 90% 60%) 100%);
 
     --destructive: 0 75% 50%;
     --destructive-foreground: 0 0% 100%;
