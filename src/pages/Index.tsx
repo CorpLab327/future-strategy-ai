@@ -11,7 +11,7 @@ const arenaImage = arenaImageAsset.url;
 import oemImageAsset from "@/assets/robot-bay.jpg.asset.json";
 const oemImage = oemImageAsset.url;
 import sandtable1Asset from "@/assets/battle-sandtable-1.jpg.asset.json";
-import sandtable2Asset from "@/assets/battle-sandtable-2.jpg.asset.json";
+import sandtableSketchAsset from "@/assets/battle-sandtable-sketch.jpg.asset.json";
 import arenaClip1Asset from "@/assets/battle-arena-01.mp4.asset.json";
 import arenaClip2Asset from "@/assets/battle-arena-02.mp4.asset.json";
 import arenaClip3Asset from "@/assets/battle-arena-03.mp4.asset.json";
@@ -19,7 +19,7 @@ import arenaPoster1Asset from "@/assets/battle-arena-01.jpg.asset.json";
 import arenaPoster2Asset from "@/assets/battle-arena-02.jpg.asset.json";
 import arenaPoster3Asset from "@/assets/battle-arena-03.jpg.asset.json";
 const sandtable1 = sandtable1Asset.url;
-const sandtable2 = sandtable2Asset.url;
+const sandtable2 = sandtableSketchAsset.url;
 const arenaClips = [arenaClip1Asset.url, arenaClip2Asset.url, arenaClip3Asset.url];
 const arenaPosters = [arenaPoster1Asset.url, arenaPoster2Asset.url, arenaPoster3Asset.url];
 
