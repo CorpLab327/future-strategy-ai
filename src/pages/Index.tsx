@@ -34,7 +34,7 @@ const copy = {
     oemCards: [["01", "Rapid MVP", "Hardware, software and interaction prototypes built as one system."], ["02", "Agile Production", "Quality-led small-batch manufacturing without massive minimums."], ["03", "Full-stack Delivery", "Mechanical, electronic and software integration through launch."]],
     caseTag: "ENGINEERING CASE FILE · GJS ROBOT", caseTitle: "Consumer robotics, production-ready.", caseBody: "Precision engineering transformed an advanced concept into reliable, manufacturable hardware.",
     contactTag: "INITIATE PROJECT", contactTitle: "What should we build together?", contactBody: "Tell us about your venue, product or robotics concept. Our team will reply directly.",
-    name: "Name", company: "Company", email: "Work email", arenaOption: "Robot Combat Arena", oemOption: "OEM / ODM Services", send: "Send enquiry", sending: "Transmitting…", success: "Signal received. Our engineering team will be in touch shortly.", footer: "Physical AI experiences and bespoke robotics engineering.", rights: "All rights reserved.", language: "繁中",
+    name: "Name", company: "Company", email: "Work email", arenaOption: "Robot Combat Arena", oemOption: "OEM / ODM Services", send: "Send enquiry", sending: "Transmitting…", success: "Signal received. Our engineering team will be in touch shortly.", footer: "Physical AI experiences and bespoke robotics engineering.", clipTag: "LIVE FOOTAGE · REAL DEPLOYMENT", clips: [["LIVE PLAY · CITY DIORAMA", "Children command robot units across the illuminated city diorama."], ["UNIT DEMO · FULL-SCALE MECH", "A full-scale arena mech demonstrates real movement on the battle sand table."], ["REAL PLAY · BATTLE TABLE", "Players battle in real time on the LED battle table."]], rights: "All rights reserved.", language: "繁中",
   },
   "zh-HK": {
     nav: ["機械人競技場", "OEM / ODM", "聯絡我們"], cta: "開展項目", status: "系統狀態 · 準備就緒", eyebrow: "人工智能機械人 · 實體智能",
@@ -48,7 +48,7 @@ const copy = {
     oemCards: [["01", "快速 MVP", "硬件、軟件及互動原型同步開發。"], ["02", "靈活生產", "以品質為先的小批量製造，毋須龐大最低訂購量。"], ["03", "全棧交付", "由機械、電子至軟件整合，全程支援產品推出。"]],
     caseTag: "工程案例 · GJS ROBOT", caseTitle: "讓消費級機械人達至量產標準。", caseBody: "透過精密工程，把先進概念轉化為可靠、可製造的硬件產品。",
     contactTag: "啟動項目", contactTitle: "我們可以一起創造甚麼？", contactBody: "告訴我們你的場地、產品或機械人構想，我們的團隊將直接回覆。",
-    name: "姓名", company: "公司", email: "工作電郵", arenaOption: "機械人戰鬥競技場", oemOption: "OEM／ODM 服務", send: "提交查詢", sending: "傳送中…", success: "訊息已接收，我們的工程團隊將很快與你聯絡。", footer: "實體 AI 體驗與客製化機械人工程。", rights: "版權所有。", language: "EN",
+    name: "姓名", company: "公司", email: "工作電郵", arenaOption: "機械人戰鬥競技場", oemOption: "OEM／ODM 服務", send: "提交查詢", sending: "傳送中…", success: "訊息已接收，我們的工程團隊將很快與你聯絡。", footer: "實體 AI 體驗與客製化機械人工程。", clipTag: "現場實錄 · 真實部署", clips: [["實時對戰 · 城市沙盤", "孩子們親手操控機械人，於燈光城市沙盤上作戰。"], ["單元演示 · 全尺寸機械人", "全尺寸競技機械人在戰鬥沙盤上實地演示。"], ["真實對戰 · LED 戰鬥桌", "玩家在 LED 戰鬥桌上實時操控對戰。"]], rights: "版權所有。", language: "EN",
   },
 } as const;
 
