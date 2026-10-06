@@ -94,7 +94,25 @@ const Contact = ({ t }: { t: Copy }) => {
   return <section id="contact" className="px-5 py-20 lg:px-8 lg:py-28"><motion.div {...reveal} className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2"><div><TechLabel>{t.contactTag}</TechLabel><h2 className="mt-4 max-w-xl font-display text-4xl font-bold leading-tight text-primary sm:text-5xl">{t.contactTitle}</h2><p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground">{t.contactBody}</p></div>{done ? <div className="flex min-h-64 items-center border border-accent bg-accent/5 p-8"><Check className="mr-4 text-accent"/><p className="text-lg font-medium text-primary">{t.success}</p></div> : <form onSubmit={submit} className="grid gap-4 border border-border bg-card p-6 sm:grid-cols-2 sm:p-8"><input required maxLength={100} aria-label={t.name} placeholder={t.name} className={input} value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/><input required maxLength={100} aria-label={t.company} placeholder={t.company} className={input} value={form.company} onChange={e=>setForm({...form,company:e.target.value})}/><input required type="email" maxLength={255} aria-label={t.email} placeholder={t.email} className={`${input} sm:col-span-2`} value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/><select className={`${input} sm:col-span-2`} value={form.interest} onChange={e=>setForm({...form,interest:e.target.value})}><option value="Robot Combat Arena">{t.arenaOption}</option><option value="OEM/ODM Services">{t.oemOption}</option></select><Button disabled={busy} size="lg" className="sm:col-span-2">{busy?t.sending:t.send}<ArrowRight/></Button></form>}</motion.div></section>;
 };
 
-const Footer = ({ t }: { t: Copy }) => <footer className="bg-primary px-5 py-14 text-primary-foreground lg:px-8"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row"><div><p className="font-display text-xl font-bold">CORPORATE <span className="text-accent">LAB</span></p><p className="mt-2 text-sm text-primary-foreground/60">{t.footer}</p></div><div className="flex flex-col gap-2 font-mono text-xs text-primary-foreground/70 sm:flex-row sm:gap-8"><button type="button" onClick={()=>scrollTo("arena")}>{t.nav[0]}</button><button type="button" onClick={()=>scrollTo("oem")}>{t.nav[1]}</button><a href="mailto:info@corporatelab.io">info@corporatelab.io</a></div></div><div className="mx-auto mt-12 flex max-w-7xl justify-between border-t border-primary-foreground/15 pt-6 font-mono text-[10px] text-primary-foreground/45"><span>© {new Date().getFullYear()} CORPORATE LAB</span><span>{t.rights}</span></div></footer>;
+const Footer = ({ t }: { t: Copy }) => (
+  <footer className="bg-primary px-5 py-14 text-primary-foreground lg:px-8">
+    <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center">
+      <div>
+        <p className="font-display text-xl font-bold">CORPORATE <span className="text-accent">LAB</span></p>
+        <p className="mt-2 text-sm text-primary-foreground/60">{t.footer}</p>
+      </div>
+      <nav className="flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-xs text-primary-foreground/70">
+        <button type="button" className="inline-flex items-center" onClick={()=>scrollTo("arena")}>{t.nav[0]}</button>
+        <button type="button" className="inline-flex items-center" onClick={()=>scrollTo("oem")}>{t.nav[1]}</button>
+        <a href="mailto:info@corporatelab.io" className="inline-flex items-center gap-1.5">info@corporatelab.io</a>
+      </nav>
+    </div>
+    <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-2 justify-between border-t border-primary-foreground/15 pt-6 font-mono text-[10px] text-primary-foreground/45 sm:flex-row">
+      <span>© {new Date().getFullYear()} CORPORATE LAB</span>
+      <span>{t.rights}</span>
+    </div>
+  </footer>
+);
 
 const Index = () => { const { language } = useLanguage(); const t = copy[language]; return <div className="min-h-screen bg-background"><SEOHead title={language === "en" ? "Corporate Lab | AI Robotics & OEM/ODM Engineering" : "Corporate Lab｜人工智能機械人與 OEM／ODM 工程"} description={language === "en" ? "Interactive robot combat arenas and end-to-end AI robotics engineering, from rapid MVP to flexible production." : "互動機械人戰鬥競技場及一站式人工智能機械人工程服務，由快速原型至靈活生產。"} path="/"/><Navbar t={t}/><main><Hero t={t}/><Capability t={t}/><Arena t={t}/><OEM t={t}/><Contact t={t}/></main><Footer t={t}/></div>; };
 export default Index;
