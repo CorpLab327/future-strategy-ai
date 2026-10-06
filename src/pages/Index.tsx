@@ -8,6 +8,10 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import arenaImage from "@/assets/corporate-lab-robot-arena.jpg";
 import oemImage from "@/assets/corporate-lab-oem-lab.jpg";
+import sandtable1Asset from "@/assets/battle-sandtable-1.jpg.asset.json";
+import sandtable2Asset from "@/assets/battle-sandtable-2.jpg.asset.json";
+const sandtable1 = sandtable1Asset.url;
+const sandtable2 = sandtable2Asset.url;
 
 const copy = {
   en: {
@@ -17,6 +21,7 @@ const copy = {
     masteryTag: "CORE CAPABILITY", masteryTitle: "One robotics stack. Infinite physical experiences.", masteryBody: "We combine mechanical engineering, embedded systems, AI logic and production under one roof—so ambitious robotics concepts move faster from sketch to reality.",
     arenaTag: "01 · ROBOT COMBAT ARENA", arenaTitle: "A live attraction built for participation.", arenaBody: "A mobile-controlled robot arena engineered to create foot traffic, repeat play and unforgettable venue moments.",
     arenaCards: [["TAILORED WORLDS", "Branded arenas, missions and interfaces for every venue."], ["PHONE-FIRST CONTROL", "Low-friction controls let players enter the action instantly."], ["MODULAR GAMEPLAY", "Combat, racing, education and custom scenarios on one platform."], ["VENUE READY", "Designed for malls, attractions, events and children's centres."]],
+    sandtableTag: "LIVE DEPLOYMENT · BATTLE SAND TABLE", sandtableCaption: "Visitors command robot units across the illuminated city diorama—every session draws a crowd.",
     oemTag: "02 · OEM / ODM ENGINEERING", oemTitle: "From proof of concept to production hardware.", oemBody: "An integrated engineering partner for AI companies that need speed, precision and flexible production volumes.",
     oemCards: [["01", "Rapid MVP", "Hardware, software and interaction prototypes built as one system."], ["02", "Agile Production", "Quality-led small-batch manufacturing without massive minimums."], ["03", "Full-stack Delivery", "Mechanical, electronic and software integration through launch."]],
     caseTag: "ENGINEERING CASE FILE · GJS ROBOT", caseTitle: "Consumer robotics, production-ready.", caseBody: "Precision engineering transformed an advanced concept into reliable, manufacturable hardware.",
@@ -29,7 +34,8 @@ const copy = {
     heroPrimary: "進入競技場", heroSecondary: "與我們共同開發", live: "競技單元 · 01", liveState: "系統運作中", metrics: ["模組化平台", "手機操控", "快速部署"],
     masteryTag: "核心能力", masteryTitle: "一套機械人技術棧，創造無限實體體驗。", masteryBody: "我們整合機械工程、嵌入式系統、AI 邏輯及生產能力，讓具突破性的機械人概念更快由構想到落地。",
     arenaTag: "01 · 機械人戰鬥競技場", arenaTitle: "為現場參與而設的互動體驗。", arenaBody: "以手機操控的機械人競技場，專為帶動人流、重複參與及創造難忘場地體驗而設。",
-    arenaCards: [["量身打造場景", "按場地品牌設計競技場、任務及操作介面。"], ["手機優先操控", "簡易直觀的控制方式，讓玩家即時投入戰鬥。"], ["模組化玩法", "同一平台支援戰鬥、賽車、教育及自訂情境。"], ["適合不同場地", "專為商場、主題景點、活動及兒童中心而設。"]],
+    arenaCards: [["量身打造場景", "按場地品牌設計競技場、任務及操作介面。"], ["手機優先操控", "簡易直觀的控制方式，讓玩家即時投入戰鬥。"], ["模組化玩法", "同一平台支援戰支援戰鬥、賽車、教育及自訂情境。"], ["適合不同場地", "專為商場、主題景點、活動及兒童中心而設。"]],
+    sandtableTag: "實戰部署 · 戰鬥沙盤", sandtableCaption: "玩家親手操控機械人單位，在燈光城市沙盤上實時對戰——每一場都吸引人群圍觀。",
     oemTag: "02 · OEM／ODM 工程", oemTitle: "由概念驗證走向量產硬件。", oemBody: "為追求速度、精準度及靈活產量的 AI 公司，提供一體化工程合作方案。",
     oemCards: [["01", "快速 MVP", "硬件、軟件及互動原型同步開發。"], ["02", "靈活生產", "以品質為先的小批量製造，毋須龐大最低訂購量。"], ["03", "全棧交付", "由機械、電子至軟件整合，全程支援產品推出。"]],
     caseTag: "工程案例 · GJS ROBOT", caseTitle: "讓消費級機械人達至量產標準。", caseBody: "透過精密工程，把先進概念轉化為可靠、可製造的硬件產品。",
