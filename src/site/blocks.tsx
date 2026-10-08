@@ -18,6 +18,7 @@ import poster1 from "@/assets/battle-arena-01.jpg.asset.json";
 import poster2 from "@/assets/battle-arena-02.jpg.asset.json";
 import poster3 from "@/assets/battle-arena-03.jpg.asset.json";
 import gankerImg from "@/assets/oem-ganker-ex.jpg.asset.json";
+import gankerDxImg from "@/assets/oem-ganker-dx.jpg.asset.json";
 import geioImg from "@/assets/oem-geio.jpg.asset.json";
 import jennaImg from "@/assets/oem-jin-ride-on.png.asset.json";
 
@@ -127,7 +128,7 @@ export const PackageSum = () => {
   );
 };
 
-export const RobotCard = ({ img, name, line, badge }: { img?: string; name: string; line: string; badge?: string }) => {
+export const RobotCard = ({ img, name, line, badge, features }: { img?: string; name: string; line: string; badge?: string; features?: string[] }) => {
   const t = useT();
   return (
     <motion.figure {...reveal} className="relative overflow-hidden rounded-2xl border border-border bg-card">
@@ -138,6 +139,7 @@ export const RobotCard = ({ img, name, line, badge }: { img?: string; name: stri
       <figcaption className="p-5">
         <h3 className="font-display text-xl font-bold uppercase">{name}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{line}</p>
+        {features && <ul className="mt-4 space-y-2 border-t border-border pt-4 text-sm text-foreground">{features.map((feature) => <li key={feature} className="flex items-start gap-2"><span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />{feature}</li>)}</ul>}
       </figcaption>
     </motion.figure>
   );
@@ -150,7 +152,7 @@ export const ArenaRobots = () => {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <RobotCard img={geioImg.url} name="GEIO" line={t("Shooting battles · vision AI", "射擊對戰 · 視覺 AI")} />
         <RobotCard img={gankerImg.url} name="GANKER EX" line={t("11-DOF bionic joints", "11 自由度仿生關節")} />
-        <RobotCard name="GANKER DX" line={t("Full-metal, arena-grade", "全金屬 · 競技級")} />
+        <RobotCard img={gankerDxImg.url} name="GANKER DX" line={t("Full-metal · customisable shell · competition servos", "全金屬 · 可客製外殼 · 競技級伺服")} />
         <motion.div {...reveal} className="relative flex flex-col justify-between rounded-2xl border border-accent/50 bg-card p-6">
           <span className="absolute right-4 top-4 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-bold uppercase text-accent-foreground">{t("Option", "選配")}</span>
           <Gamepad2 className="text-accent" size={40} />
@@ -388,4 +390,4 @@ export const NdaBadge = () => {
   return <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/50 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-primary"><Lock size={11} />{t("NDA available", "可簽保密協議")}</span>;
 };
 
-export { jennaImg, gankerImg, geioImg, TrendingDown };
+export { jennaImg, gankerImg, gankerDxImg, geioImg, TrendingDown };

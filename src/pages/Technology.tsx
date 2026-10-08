@@ -23,6 +23,13 @@ const Technology = () => {
   return (
     <Page title={t("Technology We Own | Corporate Lab", "自有核心技術｜Corporate Lab")} description={t("Exoskeleton control, batteries, servos, joint-drive chips, millisecond link and embedded AI — built in-house.", "外骨骼操控、電池、伺服、關節驅動晶片、毫秒級連接及嵌入式 AI——全部自家研發。")} path="/technology">
       <PageHero eyebrow={t("Technology", "核心技術")} title={t("Core technology we own — not buy", "核心技術，自有而非外購")} />
+      <Section eyebrow={t("Three technology pillars", "三大技術支柱")} title={t("Motion. Connection. Interaction.", "動作、連接、互動。") }>
+        <div className="grid gap-4 md:grid-cols-3">
+          <Tile icon={Cog} title={t("Robot motion systems", "機械人運動系統")} sub={t("In-house bionic joints, whole-body posture control and competition-grade servo drives.", "自家研發仿生關節、全身姿態控制及競技級伺服驅動。") } />
+          <Tile icon={Zap} title={t("High-speed transmission", "高速數據傳輸")} sub={t("A millisecond-latency operator-to-robot link, designed for fast-moving robot combat.", "操控者與機械人之間的毫秒級低延遲連接，專為高速對戰而設。") } />
+          <Tile icon={Eye} title={t("Multimodal interaction", "多模態人機互動")} sub={t("Puppet, motion-capture and exoskeleton control, integrated with embedded vision and natural-language voice.", "結合體感操控台、動作捕捉及外骨骼操控，整合嵌入式視覺與自然語言語音。") } />
+        </div>
+      </Section>
       <section className="px-5 pb-20 lg:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
           <div className="grid gap-3">{mods.slice(0, 3).map(Mod)}</div>
@@ -34,9 +41,9 @@ const Technology = () => {
       </section>
       <Section eyebrow={t("Control modes", "操控模式")} title={t("Three ways to drive", "三種操控方式")} alt>
         <div className="grid gap-4 md:grid-cols-3">
-          <Tile icon={Radio} title={t("Puppet rig", "體感操控台")} />
-          <Tile icon={ScanFace} title={t("Motion capture", "動作捕捉")} />
-          <Tile icon={Hand} title={t("Exoskeleton", "外骨骼")} badge={t("Patented", "專利")} accent />
+          <Tile icon={Radio} title={t("Puppet rig", "體感操控台")} sub={t("A bionic joint rig maps the operator's movement to the robot's arms, heading and travel.", "仿生關節操控台把操控者的動作映射至機械人的手臂、方向及移動。") } />
+          <Tile icon={ScanFace} title={t("Motion capture", "動作捕捉")} sub={t("Wearable sensors capture spatial movement and translate it into robot motion in real time.", "穿戴式感應器捕捉空間動作，實時轉化為機械人動作。") } />
+          <Tile icon={Hand} title={t("Exoskeleton", "外骨骼")} badge={t("Patented", "專利")} accent sub={t("Joint-angle sensing maps the operator's upper-limb posture directly to the robot.", "透過關節角度感應，把操控者的上肢姿態直接映射至機械人。") } />
         </div>
       </Section>
       <section className="px-5 py-20 lg:px-8">
