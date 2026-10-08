@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import {
   ArrowDown, ArrowRight, Battery, Building2, Castle, Coins, Crosshair, Cpu, Gamepad2, GraduationCap, Landmark, MapPin,
   PartyPopper, Plus, RefreshCw, Rocket, ShoppingBag, Smartphone, Sparkles, Swords, Trophy, Wifi, Wrench, Equal, Ticket,
-  Megaphone, TrendingDown, Hourglass, Hand, Bot, Globe2, Play,
+  Megaphone, TrendingDown, Hourglass, Hand, Bot, Globe2, Play, Lock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -388,7 +388,7 @@ export const PageHero = ({ eyebrow, title, sub, children }: { eyebrow?: string; 
 
 export const NdaBadge = () => {
   const t = useT();
-  return <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/50 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-primary">🔒 {t("NDA available", "可簽保密協議")}</span>;
+  return <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/50 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-primary"><Lock size={11} />{t("NDA available", "可簽保密協議")}</span>;
 };
 
 export { jennaImg, gankerImg, geioImg, TrendingDown };
