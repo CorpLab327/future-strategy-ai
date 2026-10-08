@@ -4,39 +4,39 @@
 
 @layer base {
   :root {
-    /* Robot Arena Battlefield — navy, off-white, cyan + orange */
+    /* Robot Arena Battlefield — white background, navy text, electric blue accents */
     --oem-blue: 225 81% 55%;
-    --background: 222 44% 9%;
-    --foreground: 43 26% 93%;
+    --background: 0 0% 100%;
+    --foreground: 212 78% 12%;
 
-    --card: 222 36% 13%;
-    --card-foreground: 43 26% 93%;
+    --card: 210 33% 98%;
+    --card-foreground: 212 78% 12%;
 
-    --popover: 222 36% 13%;
-    --popover-foreground: 43 26% 93%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 212 78% 12%;
 
-    --primary: 196 85% 62%;
-    --primary-foreground: 222 44% 9%;
+    --primary: 216 100% 50%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 222 30% 16%;
-    --secondary-foreground: 43 26% 93%;
+    --secondary: 210 30% 95%;
+    --secondary-foreground: 212 78% 12%;
 
-    --muted: 222 28% 15%;
-    --muted-foreground: 43 10% 68%;
+    --muted: 210 28% 96%;
+    --muted-foreground: 215 16% 42%;
 
-    --accent: 23 100% 62%;
-    --accent-foreground: 222 44% 9%;
+    --accent: 23 100% 50%;
+    --accent-foreground: 0 0% 100%;
 
-    --highlight: 202 90% 55%;
+    --highlight: 216 100% 50%;
     --highlight-foreground: 0 0% 100%;
     --gradient-navy-sky: linear-gradient(135deg, hsl(220 62% 16%) 0%, hsl(214 60% 30%) 50%, hsl(202 90% 60%) 100%);
 
     --destructive: 0 75% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 222 22% 22%;
-    --input: 222 22% 24%;
-    --ring: 196 85% 62%;
+    --border: 214 25% 88%;
+    --input: 214 25% 88%;
+    --ring: 216 100% 50%;
 
     --radius: 1rem;
 
