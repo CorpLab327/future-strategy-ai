@@ -11,6 +11,12 @@ import OemOdm from "./pages/OemOdm";
 import About from "./pages/About";
 import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
+import BlogPost from "./pages/BlogPost";
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminPosts from "./pages/admin/AdminPosts";
+import AdminEditor from "./pages/admin/AdminEditor";
+import { RequireAdmin } from "./blog/admin";
+import { Navigate } from "react-router-dom";
 import Privacy from "./pages/Privacy";
 import ScrollToTop from "./components/ScrollToTop";
 import { LanguageProvider } from "./contexts/LanguageContext";
@@ -33,6 +39,12 @@ const App = () => (
             <Route path="/oem-odm" element={<OemOdm />} />
             <Route path="/about" element={<About />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/category/:category" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin" element={<Navigate to="/admin/posts" replace />} />
+            <Route path="/admin/posts" element={<RequireAdmin><AdminPosts /></RequireAdmin>} />
+            <Route path="/admin/posts/:id" element={<RequireAdmin><AdminEditor /></RequireAdmin>} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<Index />} />

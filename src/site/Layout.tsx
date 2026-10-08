@@ -84,6 +84,7 @@ const Footer = () => {
           <Link to="/technology" className="hover:text-foreground">{t("Technology", "核心技術")}</Link>
           <Link to="/oem-odm" className="hover:text-foreground">{t("OEM & ODM", "OEM 及 ODM")}</Link>
           <Link to="/about" className="hover:text-foreground">{t("About", "關於我們")}</Link>
+          <Link to="/blog" className="hover:text-foreground">{t("Blog", "文章")}</Link>
           <Link to="/contact" className="hover:text-foreground">{t("Contact", "聯絡")}</Link>
         </div>
         <p className="text-sm text-muted-foreground">{t("Detailed IP schedules, certifications and factory audits available under NDA.", "詳細知識產權清單、認證及工廠審核報告，可於簽署保密協議後提供。")}</p>
@@ -96,17 +97,28 @@ const Footer = () => {
   );
 };
 
-interface PageProps { title: string; description: string; path: string; children: ReactNode; jsonLd?: object[]; image?: string; className?: string; }
+interface PageProps { title: string; description: string; path: string; children: ReactNode; jsonLd?: object[]; image?: string; className?: string; type?: string; noindex?: boolean; }
 
-const Page = ({ title, description, path, children, jsonLd = [], image = arenaHero.url, className = "" }: PageProps) => {
+const setTag = (attr: "name" | "property", key: string, content: string) => {
+  let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+  if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); }
+  el.content = content;
+};
+
+const Page = ({ title, description, path, children, jsonLd = [], image = arenaHero.url, className = "", type = "website", noindex = false }: PageProps) => {
   useEffect(() => {
-    let el = document.querySelector('meta[property="og:image"]') as HTMLMetaElement | null;
-    if (!el) { el = document.createElement("meta"); el.setAttribute("property", "og:image"); document.head.appendChild(el); }
-    el.content = image.startsWith("http") ? image : `${window.location.origin}${image}`;
-  }, [image]);
+    const img = image.startsWith("http") ? image : `${window.location.origin}${image}`;
+    setTag("property", "og:image", img);
+    setTag("property", "og:url", `https://www.corporatelab.io${path}`);
+    setTag("name", "twitter:card", "summary_large_image");
+    setTag("name", "twitter:title", title);
+    setTag("name", "twitter:description", description);
+    setTag("name", "twitter:image", img);
+    setTag("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
+  }, [image, path, title, description, noindex]);
   return (
     <div className={`min-h-screen bg-background text-foreground ${className}`}>
-      <SEOHead title={title} description={description} path={path} jsonLd={{ "@context": "https://schema.org", "@graph": [ORG_LD, ...jsonLd] }} />
+      <SEOHead title={title} description={description} path={path} type={type} jsonLd={{ "@context": "https://schema.org", "@graph": [ORG_LD, ...jsonLd] }} />
       <Nav />
       <main className="pt-16">{children}</main>
       <Footer />

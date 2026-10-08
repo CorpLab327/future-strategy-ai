@@ -1,0 +1,63 @@
+import { supabase } from "@/integrations/supabase/client";
+
+export const CATEGORIES = ["Robot Arena", "Venue Insights", "Robotics Engineering", "AI & Software", "Case Studies", "Company News"] as const;
+export type Category = (typeof CATEGORIES)[number];
+export const catSlug = (c: string) => c.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+export const catFromSlug = (s?: string) => CATEGORIES.find((c) => catSlug(c) === s);
+export const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 90);
+export const readingTime = (md: string) => `${Math.max(1, Math.round(md.split(/\s+/).filter(Boolean).length / 220))} min`;
+export const isArenaCat = (c: string) => c === "Robot Arena" || c === "Venue Insights";
+export const fmtDate = (d?: string | null, lang = "en") => d ? new Date(d).toLocaleDateString(lang === "zh-HK" ? "zh-HK" : "en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+
+export interface Author { id: string; name: string; role: string | null; avatar_url: string | null; bio: string | null }
+export interface Post {
+  id: string; title: string; slug: string; excerpt: string | null; cover_image_url: string | null; content: string; category: string;
+  tags: string[]; author_id: string | null; status: string; published_at: string | null; seo_title: string | null; seo_description: string | null;
+  created_at: string; updated_at: string; author?: Author | null;
+}
+
+const SELECT = "*, author:authors(*)";
+
+export const PAGE_SIZE = 9;
+
+export async function listPublished({ category, search, page = 1 }: { category?: string; search?: string; page?: number }) {
+  let q = supabase.from("posts").select(SELECT, { count: "exact" }).eq("status", "published").order("published_at", { ascending: false });
+  if (category) q = q.eq("category", category);
+  if (search) q = q.or(`title.ilike.%${search.replace(/[%,()]/g, "")}%,excerpt.ilike.%${search.replace(/[%,()]/g, "")}%`);
+  const from = (page - 1) * PAGE_SIZE;
+  const { data, count, error } = await q.range(from, from + PAGE_SIZE - 1);
+  if (error) throw error;
+  return { posts: (data ?? []) as unknown as Post[], count: count ?? 0 };
+}
+
+export async function latestPublished(n = 3) {
+  const { data } = await supabase.from("posts").select(SELECT).eq("status", "published").order("published_at", { ascending: false }).limit(n);
+  return (data ?? []) as unknown as Post[];
+}
+
+export async function getPostBySlug(slug: string) {
+  const { data, error } = await supabase.from("posts").select(SELECT).eq("slug", slug).maybeSingle();
+  if (error) throw error;
+  return data as unknown as Post | null;
+}
+
+export async function relatedPosts(p: Post) {
+  const { data } = await supabase.from("posts").select(SELECT).eq("status", "published").eq("category", p.category).neq("id", p.id).order("published_at", { ascending: false }).limit(3);
+  let list = (data ?? []) as unknown as Post[];
+  if (list.length < 3) {
+    const { data: more } = await supabase.from("posts").select(SELECT).eq("status", "published").neq("id", p.id).neq("category", p.category).order("published_at", { ascending: false }).limit(3 - list.length);
+    list = [...list, ...((more ?? []) as unknown as Post[])];
+  }
+  return list;
+}
+
+/** Uploads to the private blog-images bucket and returns a long-lived signed URL. */
+export async function uploadBlogImage(file: File) {
+  const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
+  const path = `${new Date().getFullYear()}/${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabase.storage.from("blog-images").upload(path, file, { contentType: file.type, upsert: false });
+  if (error) throw error;
+  const { data, error: e2 } = await supabase.storage.from("blog-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
+  if (e2 || !data) throw e2 ?? new Error("No URL");
+  return data.signedUrl;
+}
