@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import {
   ArrowDown, ArrowRight, Battery, Building2, Castle, Coins, Crosshair, Cpu, Gamepad2, GraduationCap, Landmark, MapPin,
   PartyPopper, Plus, RefreshCw, Rocket, ShoppingBag, Smartphone, Sparkles, Swords, Trophy, Wifi, Wrench, Equal, Ticket,
-  Megaphone, TrendingDown, Hourglass, Hand, Bot, Globe2, Play, Lock,
+  Megaphone, TrendingDown, Hourglass, Hand, Bot, Globe2, Lock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -245,9 +245,6 @@ export const Gallery = () => {
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 to-transparent p-4 pt-10 text-xs">{cap}</figcaption>
           </figure>
         ))}
-      </div>
-      <div className="mt-4 grid aspect-[21/9] place-items-center rounded-2xl border-2 border-dashed border-border text-center text-muted-foreground">
-        <div><Play className="mx-auto mb-3 text-primary" size={36} /><p className="font-mono text-xs uppercase tracking-wider">{t("Promo video — coming soon", "宣傳影片——即將推出")}</p></div>
       </div>
     </Section>
   );

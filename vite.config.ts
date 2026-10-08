@@ -20,7 +20,7 @@ const blogFeeds = (env: Record<string, string>): Plugin => ({
     try {
       const url = `${env.VITE_SUPABASE_URL}/rest/v1/posts?select=title,slug,excerpt,published_at,updated_at&status=eq.published&published_at=lte.${new Date().toISOString()}&order=published_at.desc`;
       const res = await fetch(url, { headers: { apikey: env.VITE_SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${env.VITE_SUPABASE_PUBLISHABLE_KEY}` } });
-      if (res.ok) posts = await res.json();
+      if (res.ok) posts = (await res.json()) as FeedPost[];
     } catch { /* build continues without posts */ }
 
     const urls = [
