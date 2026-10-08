@@ -4,27 +4,28 @@
 
 @layer base {
   :root {
-    /* Corporate Lab Robotics — precision white + electric blue */
-    --background: 0 0% 100%;
-    --foreground: 220 45% 11%;
+    /* Robot Arena Battlefield — navy, off-white, cyan + orange */
+    --oem-blue: 225 81% 55%;
+    --background: 222 44% 9%;
+    --foreground: 43 26% 93%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 220 45% 11%;
+    --card: 222 36% 13%;
+    --card-foreground: 43 26% 93%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 45% 11%;
+    --popover: 222 36% 13%;
+    --popover-foreground: 43 26% 93%;
 
-    --primary: 211 78% 12%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 196 85% 62%;
+    --primary-foreground: 222 44% 9%;
 
-    --secondary: 210 40% 97%;
-    --secondary-foreground: 220 45% 16%;
+    --secondary: 222 30% 16%;
+    --secondary-foreground: 43 26% 93%;
 
-    --muted: 210 30% 97%;
-    --muted-foreground: 220 14% 40%;
+    --muted: 222 28% 15%;
+    --muted-foreground: 43 10% 68%;
 
-    --accent: 216 100% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 23 100% 62%;
+    --accent-foreground: 222 44% 9%;
 
     --highlight: 202 90% 55%;
     --highlight-foreground: 0 0% 100%;
@@ -33,11 +34,11 @@
     --destructive: 0 75% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 215 22% 91%;
-    --input: 215 22% 93%;
-    --ring: 216 100% 50%;
+    --border: 222 22% 22%;
+    --input: 222 22% 24%;
+    --ring: 196 85% 62%;
 
-    --radius: 0.5rem;
+    --radius: 1rem;
 
     --electric-blue: 214 88% 44%;
     --energy-green: 210 80% 40%;
@@ -62,8 +63,8 @@
     --shadow-green: 0 0 40px -8px hsl(214 88% 46% / 0.22);
     --shadow-yellow: 0 0 40px -8px hsl(210 90% 55% / 0.20);
 
-    --font-display: 'Space Grotesk', 'Noto Sans TC', system-ui, sans-serif;
-    --font-body: 'DM Sans', 'Noto Sans TC', system-ui, sans-serif;
+    --font-display: 'Oswald', 'Noto Sans TC', system-ui, sans-serif;
+    --font-body: 'Rubik', 'Noto Sans TC', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
     --sidebar-background: 0 0% 100%;
@@ -100,6 +101,7 @@
 }
 
 @layer utilities {
+  .theme-oem { --primary: 225 81% 55%; --primary-foreground: 43 26% 96%; --ring: 225 81% 55%; --accent: 225 81% 68%; }
   .font-mono {
     font-family: var(--font-mono);
   }
