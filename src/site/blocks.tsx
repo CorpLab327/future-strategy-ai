@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import {
   ArrowDown, ArrowRight, Battery, Building2, Castle, Coins, Crosshair, Cpu, Gamepad2, GraduationCap, Landmark, MapPin,
   PartyPopper, Plus, RefreshCw, Rocket, ShoppingBag, Smartphone, Sparkles, Swords, Trophy, Wifi, Wrench, Equal, Ticket,
-  Megaphone, TrendingDown, Hourglass, Hand, Bot, Globe2, Play, Lock,
+  Megaphone, TrendingDown, Hourglass, Hand, Bot, Globe2, Lock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
