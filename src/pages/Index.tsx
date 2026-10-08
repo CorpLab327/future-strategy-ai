@@ -6,6 +6,9 @@ import Page from "@/site/Layout";
 import { useT } from "@/site/i18n";
 import { ArenaRobots, AsSeenOn, EarnHub, Fits, Gallery, Journey, OemTeaser, PackageSum, Packages, Problem, Rollout, TrackRecord, Uptime, Worlds } from "@/site/blocks";
 import QuoteForm from "@/site/QuoteForm";
+import { useQuery } from "@tanstack/react-query";
+import { latestPublished } from "@/blog/api";
+import PostCard from "@/blog/PostCard";
 import arenaHero from "@/assets/arena-event.jpg.asset.json";
 
 export const arenaProductLd = [
@@ -23,6 +26,23 @@ export const FinalCTA = () => {
           <a href="mailto:info@corporatelab.io" className="mt-6 inline-block text-lg text-primary">info@corporatelab.io</a>
         </div>
         <QuoteForm />
+      </div>
+    </section>
+  );
+};
+
+const Insights = () => {
+  const t = useT();
+  const { data = [] } = useQuery({ queryKey: ["latest-posts"], queryFn: () => latestPublished(3) });
+  if (data.length === 0) return null;
+  return (
+    <section className="px-5 py-20 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-10 flex items-end justify-between gap-4">
+          <h2 className="font-display text-3xl font-bold uppercase sm:text-5xl">{t("Insights", "洞察")}</h2>
+          <Button asChild variant="outline" className="rounded-full"><Link to="/blog">{t("All posts", "所有文章")}<ArrowRight /></Link></Button>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">{data.map((p) => <PostCard key={p.id} p={p} />)}</div>
       </div>
     </section>
   );
@@ -65,6 +85,7 @@ const Index = () => {
       <EarnHub />
       <Rollout />
       <OemTeaser />
+      <Insights />
       <FinalCTA />
     </Page>
   );
