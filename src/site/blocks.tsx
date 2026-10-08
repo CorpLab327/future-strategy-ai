@@ -246,9 +246,6 @@ export const Gallery = () => {
           </figure>
         ))}
       </div>
-      <div className="mt-4 grid aspect-[21/9] place-items-center rounded-2xl border-2 border-dashed border-border text-center text-muted-foreground">
-        <div><Play className="mx-auto mb-3 text-primary" size={36} /><p className="font-mono text-xs uppercase tracking-wider">{t("Promo video — coming soon", "宣傳影片——即將推出")}</p></div>
-      </div>
     </Section>
   );
 };
