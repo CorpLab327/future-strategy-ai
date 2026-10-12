@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { Battery, Cog, Cpu, Eye, Hand, Radio, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useT } from "./i18n";
-import ganker from "@/assets/oem-ganker-ex.jpg.asset.json";
+import humanoid from "@/assets/oem-humanoid.png";
 
 export default function OemTechnologyMap() {
   const t = useT();
@@ -21,21 +21,20 @@ export default function OemTechnologyMap() {
   return (
     <div>
       <div className="oem-tech-map">
-        <svg className="oem-tech-lines text-primary" viewBox="0 0 1000 480" preserveAspectRatio="none" aria-hidden="true">
-          <g fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M420 155 L345 80 H275 M405 240 H275 M420 330 L345 400 H275 M580 155 L655 80 H725 M595 240 H725 M580 330 L655 400 H725" />
+        <svg className="oem-tech-lines text-primary" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke">
+            <path d="M465 275 V205 L250 120 M535 275 V205 L750 120 M445 490 H280 M555 490 H720 M465 720 V785 L250 880 M535 720 V785 L750 880" />
           </g>
-          <g fill="currentColor">{[[275,80],[275,240],[275,400],[725,80],[725,240],[725,400]].map(([cx,cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="4" />)}</g>
+          <g fill="currentColor">{[[465,275],[535,275],[445,490],[555,490],[465,720],[535,720]].map(([cx,cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="4" />)}</g>
         </svg>
         <figure className="oem-tech-robot">
-          <img src={ganker.url} alt={t("GANKER EX — example robotics platform", "GANKER EX — 機械人平台示例")} className="aspect-square w-full object-contain" />
-          <figcaption className="mt-4 text-center font-mono text-xs text-muted-foreground">GANKER EX · {t("Platform example", "平台示例")}</figcaption>
+          <img src={humanoid} alt={t("Humanoid robot technology illustration", "人形機械人技術示意圖")} loading="lazy" width={768} height={1024} className="h-full w-full object-contain" />
+          <figcaption className="mt-2 text-center font-mono text-[10px] text-muted-foreground">{t("Concept illustration", "概念示意圖")}</figcaption>
         </figure>
-        <svg className="oem-tech-mobile-lines text-primary" viewBox="0 0 320 80" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M160 0 L20 70 M160 0 L76 70 M160 0 L132 70 M160 0 L188 70 M160 0 L244 70 M160 0 L300 70" /></g></svg>
         {modules.map(({ icon: Icon, name }, i) => (
           <Button key={name} variant="ghost" aria-pressed={selected === i} onClick={() => setSelected(i)} className={`oem-tech-node oem-tech-node-${i} h-auto min-h-20 justify-start gap-3 whitespace-normal rounded-lg border px-4 py-5 text-left ${selected === i ? "border-primary bg-primary/5 text-primary" : "border-border bg-background text-foreground"}`}>
             <Icon size={24} className="shrink-0 text-primary" />
-            <span><span className="mb-1 block font-mono text-[10px] text-muted-foreground">0{i + 1}</span><span className="font-display text-lg uppercase">{name}</span></span>
+            <span><span className="mb-1 block font-mono text-[10px] text-muted-foreground">0{i + 1}</span><span className="oem-tech-node-label font-display uppercase">{name}</span></span>
           </Button>
         ))}
       </div>
