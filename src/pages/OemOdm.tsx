@@ -1,22 +1,25 @@
 import { Fragment } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen, Bot, Box, Brain, Factory, Lightbulb, Rocket, Sparkles, Truck, Wrench } from "lucide-react";
+import { ArrowRight, BookOpen, Bot, Rocket, Sparkles, Wrench } from "lucide-react";
 import Page from "@/site/Layout";
 import { useT } from "@/site/i18n";
 import { NdaBadge, PageHero, Section, Tile, reveal } from "@/site/blocks";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
+import OemTechnologyMap from "@/site/OemTechnologyMap";
 
 const OemOdm = ({ home = false }: { home?: boolean }) => {
   const t = useT();
-  const path: [React.ElementType, string][] = [
-    [Lightbulb, t("Idea", "構想")], [Wrench, t("Engineering", "工程")], [Brain, t("AI software", "AI 軟件")],
-    [Truck, t("Supply chain", "供應鏈")], [Factory, t("Mass production", "量產")], [Box, t("Product", "產品")],
-  ];
   const stages = [t("Concept", "概念"), t("Design", "設計"), t("Engineering", "工程"), t("Software", "軟件"), t("Tooling", "模具"), t("Production", "生產")];
-  const process = [t("Discover", "探索"), t("Design", "設計"), t("Prototype", "原型"), t("Validate", "驗證"), t("Pilot run", "試產"), t("Produce", "量產")];
-  const stairs: [string, string][] = [
-    [t("Prototype Sprint", "原型衝刺"), "HK$[__]"], [t("ODM Full Build", "ODM 全案開發"), "HK$[__]"], [t("OEM Production", "OEM 生產"), t("HK$[__]/unit · MOQ [__]", "HK$[__]／件 · 最低訂量 [__]")],
+  const process = [
+    [t("Discover", "探索"), t("2 weeks", "2 週")], [t("Design", "設計"), t("3 weeks", "3 週")],
+    [t("Prototype", "原型"), t("8 weeks", "8 週")], [t("Validate", "驗證"), t("4 weeks", "4 週")],
+    [t("Pilot run", "試產"), t("8 weeks", "8 週")], [t("Mass production", "量產"), t("Quoted separately", "另行報價")],
+  ];
+  const stairs: [string, string, string][] = [
+    [t("Design → Prototype", "設計 → 原型"), "USD 300,000–500,000", t("OEM design and prototype development", "OEM 設計及原型開發")],
+    [t("Validate → Pilot run", "驗證 → 試產"), "USD 500,000–700,000", t("Validation, pilot run and mass-production readiness", "驗證、試產及量產準備")],
+    [t("OEM Production", "OEM 生產"), t("Quoted separately", "另行報價"), t("First run: MOQ 50 units · Subsequent runs: MOQ 200 units", "首批最低訂量：50 件 · 後續批次最低訂量：200 件")],
   ];
   const rows: [string, string, string, string][] = [
     [t("Own core tech", "自有核心技術"), t("Rarely", "甚少"), t("No", "沒有"), t("Yes — patented modules", "有——專利模組")],
@@ -36,14 +39,8 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
 <Page className="theme-oem" title={t("AI Robot OEM & ODM | Corporate Lab", "AI 機械人 OEM 及 ODM｜Corporate Lab")} description={t("Your robot idea, built — engineering, AI software, supply chain and mass production by the team behind GANKER and GEIO.", "由 GANKER 及 GEIO 團隊把你的機械人構想變成產品：工程、AI 軟件、供應鏈及量產。")} path={home ? "/" : "/oem-odm"}>
       <PageHero eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("Your robot idea, built — by the team behind GANKER and GEIO", "你的機械人構想，由 GANKER 及 GEIO 團隊實現")}>{cta}</PageHero>
 
-      <Section eyebrow={t("The path", "產品之路")} title={t("Four walls between an idea and a product", "由構想到產品的四道牆")} alt>
-        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {path.map(([Icon, l], i) => (
-            <motion.div {...reveal} key={l} className={`rounded-2xl border p-5 text-center ${i === 0 || i === 5 ? "border-primary bg-primary/10" : "border-border bg-card"}`}>
-              <Icon className="mx-auto text-primary" size={26} /><p className="mt-3 font-display text-base font-bold uppercase">{l}</p>
-            </motion.div>
-          ))}
-        </div>
+      <Section eyebrow={t("Modular expertise", "模組化技術")} title={t("Six technologies. Your starting point.", "六大技術，由你選擇起點。")}>
+        <OemTechnologyMap />
       </Section>
 
       <Section eyebrow="ODM vs OEM" title={t("Where you start decides what we do", "你的起點決定我們的分工")}>
@@ -56,18 +53,20 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         </div></div>
       </Section>
 
-      <Section eyebrow={t("Process", "流程")} title={t("Gated at every step", "每一步設把關")} alt>
+      <Section eyebrow={t("OEM timeline", "OEM 時間表")} title={t("From discovery to production", "由探索到量產")} alt>
         <div className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-center">
-          {process.map((p, i) => (
+          {process.map(([p, duration], i) => (
             <Fragment key={p}>
               <motion.div {...reveal} className="flex-1 rounded-2xl border border-border bg-card p-4 text-center">
                 <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span><p className="mt-1 font-display text-lg font-bold uppercase">{p}</p>
+                 <p className="mt-3 text-sm font-medium text-primary">{duration}</p>
               </motion.div>
               {i < 5 && <span title="Go / no-go" className="mx-auto h-4 w-4 shrink-0 rotate-45 border-2 border-primary bg-background" />}
             </Fragment>
           ))}
         </div>
         <p className="mt-4 flex items-center gap-2 font-mono text-xs uppercase text-muted-foreground"><span className="h-3 w-3 rotate-45 border-2 border-primary" />{t("Go / no-go gate", "通過／停止關卡")}</p>
+        <p className="mt-6 max-w-3xl text-sm text-muted-foreground">{t("Prototype target: approximately 12 weeks. The stages above total 13 weeks if sequential; the project schedule is agreed during discovery.", "原型目標：約 12 週。以上階段若順序進行共需 13 週；項目時間表於探索階段確認。")}</p>
       </Section>
 
       <Section eyebrow={t("Who we serve", "服務對象")} title={t("Built for builders", "為創造者而設")}>
@@ -77,16 +76,18 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         </div>
       </Section>
 
-      <Section eyebrow={t("Packages", "方案")} title={t("Step up as you scale", "按規模逐步升級")} alt>
-        <div className="grid items-end gap-4 md:grid-cols-3">
-          {stairs.map(([n, p], i) => (
-            <motion.div {...reveal} key={n} className="rounded-3xl border border-border bg-card p-6" style={{ minHeight: `${12 + i * 4}rem` }}>
+      <Section eyebrow={t("OEM investment · USD", "OEM 投資 · 美元")} title={t("A clear budget for each phase", "每個階段，預算清晰")} alt>
+        <div className="grid gap-4 md:grid-cols-3">
+          {stairs.map(([n, p, detail], i) => (
+            <motion.div {...reveal} key={n} className="rounded-2xl border border-border bg-card p-6">
               <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
               <p className="mt-2 font-display text-2xl font-bold uppercase">{n}</p>
-              <p className="mt-2 text-lg text-primary">{p}</p>
+              <p className="mt-4 text-lg font-medium text-primary">{p}</p>
+              <p className="mt-3 text-sm text-muted-foreground">{detail}</p>
             </motion.div>
           ))}
         </div>
+        <p className="mt-5 text-sm text-muted-foreground">{t("All prices in USD. Production unit pricing, individual modules and ODM projects are quoted separately.", "所有價格以美元計算。生產單價、個別模組及 ODM 項目另行報價。")}</p>
       </Section>
 
       <Section eyebrow={t("Platform applications", "平台應用")} title={t("From combat robots to everyday applications", "從競技機械人到日常應用")}>
