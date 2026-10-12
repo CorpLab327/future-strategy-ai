@@ -7,7 +7,7 @@ import { NdaBadge, PageHero, Section, Tile, reveal } from "@/site/blocks";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
 
-const OemOdm = () => {
+const OemOdm = ({ home = false }: { home?: boolean }) => {
   const t = useT();
   const path: [React.ElementType, string][] = [
     [Lightbulb, t("Idea", "構想")], [Wrench, t("Engineering", "工程")], [Brain, t("AI software", "AI 軟件")],
@@ -33,8 +33,8 @@ const OemOdm = () => {
     </div>
   );
   return (
-    <Page className="theme-oem" title={t("AI Robot OEM & ODM | Corporate Lab", "AI 機械人 OEM 及 ODM｜Corporate Lab")} description={t("Your robot idea, built — engineering, AI software, supply chain and mass production by the team behind GANKER and GEIO.", "由 GANKER 及 GEIO 團隊把你的機械人構想變成產品：工程、AI 軟件、供應鏈及量產。")} path="/oem-odm">
-      <PageHero eyebrow={t("OEM & ODM · Second service", "OEM 及 ODM")} title={t("Your robot idea, built — by the team behind GANKER and GEIO", "你的機械人構想，由 GANKER 及 GEIO 團隊實現")}>{cta}</PageHero>
+<Page className="theme-oem" title={t("AI Robot OEM & ODM | Corporate Lab", "AI 機械人 OEM 及 ODM｜Corporate Lab")} description={t("Your robot idea, built — engineering, AI software, supply chain and mass production by the team behind GANKER and GEIO.", "由 GANKER 及 GEIO 團隊把你的機械人構想變成產品：工程、AI 軟件、供應鏈及量產。")} path={home ? "/" : "/oem-odm"}>
+      <PageHero eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("Your robot idea, built — by the team behind GANKER and GEIO", "你的機械人構想，由 GANKER 及 GEIO 團隊實現")}>{cta}</PageHero>
 
       <Section eyebrow={t("The path", "產品之路")} title={t("Four walls between an idea and a product", "由構想到產品的四道牆")} alt>
         <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -89,7 +89,7 @@ const OemOdm = () => {
         </div>
       </Section>
 
-      <Section eyebrow={t("Platform applications", "平台應用")} title={t("Beyond the battlefield", "從戰場走向更多應用")}>
+      <Section eyebrow={t("Platform applications", "平台應用")} title={t("From combat robots to everyday applications", "從競技機械人到日常應用")}>
         <div className="grid gap-4 md:grid-cols-3">
           <Tile icon={Wrench} title={t("Service robot joints", "服務型機械人關節")} sub={t("Core-joint development focused on precision, responsive motion, safety and modular maintenance.", "核心關節研發聚焦精準控制、快速響應、安全及模組化維護。") } />
           <Tile icon={Bot} title={t("Housekeeping robotics", "家居服務機械人")} badge={t("In development", "研發中")} sub={t("A development programme exploring autonomous navigation, object recognition and natural-language control for the home.", "研發項目探索家居自主導航、物件識別及自然語言操控。") } />
