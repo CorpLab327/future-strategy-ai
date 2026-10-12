@@ -31,6 +31,7 @@ export default function OemTechnologyMap() {
           <img src={ganker.url} alt={t("GANKER EX — example robotics platform", "GANKER EX — 機械人平台示例")} className="aspect-square w-full object-contain" />
           <figcaption className="mt-4 text-center font-mono text-xs text-muted-foreground">GANKER EX · {t("Platform example", "平台示例")}</figcaption>
         </figure>
+        <svg className="oem-tech-mobile-lines text-primary" viewBox="0 0 320 80" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M160 0 L20 70 M160 0 L76 70 M160 0 L132 70 M160 0 L188 70 M160 0 L244 70 M160 0 L300 70" /></g></svg>
         {modules.map(({ icon: Icon, name }, i) => (
           <Button key={name} variant="ghost" aria-pressed={selected === i} onClick={() => setSelected(i)} className={`oem-tech-node oem-tech-node-${i} h-auto min-h-20 justify-start gap-3 whitespace-normal rounded-lg border px-4 py-5 text-left ${selected === i ? "border-primary bg-primary/5 text-primary" : "border-border bg-background text-foreground"}`}>
             <Icon size={24} className="shrink-0 text-primary" />
