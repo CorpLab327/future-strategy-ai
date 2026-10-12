@@ -6,24 +6,22 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useT } from "./i18n";
 
-const TYPES = ["arena-standard", "arena-tailor", "oem", "odm", "prototype", "other"] as const;
+const TYPES = ["oem", "odm", "prototype", "other"] as const;
 type EnquiryType = (typeof TYPES)[number];
 const TYPE_LABEL: Record<EnquiryType, string> = {
-  "arena-standard": "Robot Arena – Standard", "arena-tailor": "Robot Arena – Tailor-made", oem: "OEM", odm: "ODM", prototype: "Prototype", other: "Other",
+  oem: "OEM", odm: "ODM", prototype: "Prototype", other: "Other",
 };
 
 const QuoteForm = ({ full = false, defaultType }: { full?: boolean; defaultType?: EnquiryType }) => {
   const t = useT();
   const [params] = useSearchParams();
-  const initial = (TYPES as readonly string[]).includes(params.get("type") ?? "") ? (params.get("type") as EnquiryType) : defaultType ?? "arena-standard";
-  const [f, setF] = useState({ name: "", company: "", email: "", phone: "", type: initial, venueType: "", venueSize: "", timeline: "", message: "", nda: false });
+  const initial = (TYPES as readonly string[]).includes(params.get("type") ?? "") ? (params.get("type") as EnquiryType) : defaultType ?? "odm";
+  const [f, setF] = useState({ name: "", company: "", email: "", phone: "", type: initial, timeline: "", message: "", nda: false });
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
-  const isArena = f.type.startsWith("arena");
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
 
   const labels: Record<EnquiryType, string> = {
-    "arena-standard": t("Robot Arena – Standard", "機械人競技場－標準版"), "arena-tailor": t("Robot Arena – Tailor-made", "機械人競技場－度身訂造"),
     oem: "OEM", odm: "ODM", prototype: t("Prototype", "原型開發"), other: t("Other", "其他"),
   };
 
@@ -32,7 +30,6 @@ const QuoteForm = ({ full = false, defaultType }: { full?: boolean; defaultType?
     setBusy(true);
     const lines = [
       `Company: ${f.company}`, f.phone && `Phone: ${f.phone}`,
-      isArena && f.venueType && `Venue type: ${f.venueType}`, isArena && f.venueSize && `Venue size: ${f.venueSize}`,
       f.timeline && `Timeline: ${f.timeline}`, `NDA requested: ${f.nda ? "Yes" : "No"}`, f.message && `\n${f.message}`,
     ].filter(Boolean).join("\n");
     try {
@@ -64,17 +61,6 @@ const QuoteForm = ({ full = false, defaultType }: { full?: boolean; defaultType?
       <select aria-label={t("Enquiry type", "查詢類別")} className={`${input} ${full ? "sm:col-span-2" : ""}`} value={f.type} onChange={set("type")}>
         {TYPES.map((k) => <option key={k} value={k}>{labels[k]}</option>)}
       </select>
-      {full && isArena && (
-        <>
-          <select aria-label={t("Venue type", "場地類型")} className={input} value={f.venueType} onChange={set("venueType")}>
-            <option value="">{t("Venue type", "場地類型")}</option>
-            <option value="Mall">{t("Mall", "商場")}</option><option value="Theme park">{t("Theme park", "主題樂園")}</option>
-            <option value="Kids' centre">{t("Kids' centre", "兒童中心")}</option><option value="STEM centre">{t("STEM centre", "STEM 中心")}</option>
-            <option value="Other">{t("Other", "其他")}</option>
-          </select>
-          <input maxLength={60} placeholder={t("Venue size (m²)", "場地面積（平方米）")} aria-label={t("Venue size", "場地面積")} className={input} value={f.venueSize} onChange={set("venueSize")} />
-        </>
-      )}
       {full && <input maxLength={100} placeholder={t("Timeline (e.g. Q2 2027)", "時間表（例如 2027 第二季）")} aria-label={t("Timeline", "時間表")} className={`${input} sm:col-span-2`} value={f.timeline} onChange={set("timeline")} />}
       <textarea maxLength={2000} rows={full ? 5 : 3} placeholder={t("Message", "訊息")} aria-label={t("Message", "訊息")} className={`${input} sm:col-span-2`} value={f.message} onChange={set("message")} />
       {full && (

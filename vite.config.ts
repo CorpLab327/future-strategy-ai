@@ -4,7 +4,7 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 
 const SITE = "https://www.corporatelab.io";
-const STATIC_ROUTES = ["/", "/robot-arena", "/robots", "/technology", "/oem-odm", "/about", "/blog", "/contact", "/privacy"];
+const STATIC_ROUTES = ["/", "/robots", "/technology", "/about", "/blog", "/contact", "/privacy"];
 const CATEGORIES = ["Robot Arena", "Venue Insights", "Robotics Engineering", "AI & Software", "Case Studies", "Company News"];
 const catSlug = (c: string) => c.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -31,7 +31,7 @@ const blogFeeds = (env: Record<string, string>): Plugin => ({
     this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n` });
 
     const items = posts.map((p) => `    <item><title>${esc(p.title)}</title><link>${SITE}/blog/${p.slug}</link><guid>${SITE}/blog/${p.slug}</guid><pubDate>${new Date(p.published_at).toUTCString()}</pubDate><description>${esc(p.excerpt ?? "")}</description></item>`);
-    this.emitFile({ type: "asset", fileName: "rss.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>Corporate Lab Blog</title>\n    <link>${SITE}/blog</link>\n    <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml"/>\n    <description>Robot arenas, venues, robotics engineering and AI.</description>\n    <language>en</language>\n${items.join("\n")}\n  </channel>\n</rss>\n` });
+    this.emitFile({ type: "asset", fileName: "rss.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>Corporate Lab Blog</title>\n    <link>${SITE}/blog</link>\n    <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml"/>\n    <description>Robotics engineering, OEM/ODM and AI.</description>\n    <language>en</language>\n${items.join("\n")}\n  </channel>\n</rss>\n` });
   },
 });
 
