@@ -37,7 +37,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
   );
   return (
 <Page className="theme-oem" title={t("AI Robot OEM & ODM | Corporate Lab", "AI 機械人 OEM 及 ODM｜Corporate Lab")} description={t("Your robot idea, built — engineering, AI software, supply chain and mass production by the team behind GANKER and GEIO.", "由 GANKER 及 GEIO 團隊把你的機械人構想變成產品：工程、AI 軟件、供應鏈及量產。")} path={home ? "/" : "/oem-odm"}>
-      <PageHero eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("Your robot idea, built — by the team behind GANKER and GEIO", "你的機械人構想，由 GANKER 及 GEIO 團隊實現")}>{cta}</PageHero>
+      <PageHero eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("Your robot idea, built", "你的機械人構想，由我們實現")}>{cta}</PageHero>
 
       <Section eyebrow={t("Modular expertise", "模組化技術")} title={t("Six technologies. Your starting point.", "六大技術，由你選擇起點。")}>
         <OemTechnologyMap />
