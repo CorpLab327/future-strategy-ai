@@ -1,6 +1,6 @@
-# Brochure content update
+# OEM service design and commercial terms
 
-- [x] Add concise robot capabilities and the missing GANKER DX photo.
-- [x] Explain technology pillars and control modes in both languages.
-- [x] Add relevant OEM/ODM applications, distinguishing development from production.
-- [x] Verify updated pages and bilingual layouts.
+- [ ] Add central GANKER EX with six independently available technical modules.
+- [ ] Update all pricing to USD, phased OEM budgets, stage timings and production MOQs.
+- [ ] Verify English and Traditional Chinese pages and diagram layout.
+- [ ] Select technology showcase photos/videos from the ZIP (waiting for upload).
