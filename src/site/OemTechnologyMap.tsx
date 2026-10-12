@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Battery, Cog, Cpu, Eye, Hand, Radio, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useT } from "./i18n";
@@ -6,6 +7,7 @@ import ganker from "@/assets/oem-ganker-ex.jpg.asset.json";
 
 export default function OemTechnologyMap() {
   const t = useT();
+  const { pathname } = useLocation();
   const [selected, setSelected] = useState(0);
   const modules = [
     { icon: Hand, name: t("Exoskeleton control", "外骨骼操控"), detail: t("Joint-angle sensing translates human posture into robot movement.", "關節角度感應，把人體姿態轉化為機械人動作。") },
@@ -38,7 +40,7 @@ export default function OemTechnologyMap() {
       </div>
       <div className="mt-8 flex flex-col justify-between gap-5 border-t border-border pt-6 sm:flex-row sm:items-center">
         <div aria-live="polite"><h3 className="font-display text-xl uppercase">{active?.name}</h3><p className="mt-2 max-w-xl text-sm text-muted-foreground">{active?.detail}</p></div>
-        <Button asChild variant="outline" className="shrink-0"><a href="#discovery">{t("Discuss this module", "洽談此模組")}<ArrowRight size={16} /></a></Button>
+        <Button asChild variant="outline" className="shrink-0"><a href={pathname === "/technology" ? "/#discovery" : "#discovery"}>{t("Discuss this module", "洽談此模組")}<ArrowRight size={16} /></a></Button>
       </div>
       <p className="mt-6 text-sm font-medium text-primary">{t("One module. A few systems. Or the whole robot.", "一個模組、幾套系統，或整部機械人。")}</p>
     </div>

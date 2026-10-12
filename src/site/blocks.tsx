@@ -269,8 +269,8 @@ export const Fits = () => {
 export const Packages = () => {
   const t = useT();
   const pk = [
-    { name: t("Standard", "標準版"), price: "HK$[__]", items: [t("Theme from our library", "從場景庫選擇主題"), t("Fixed size [__] m²", "固定面積 [__] 平方米"), t("[__] robots, [__] stations", "[__] 部機械人，[__] 個操控台"), t("Ready in [__] weeks", "[__] 星期內完成")], type: "arena-standard" },
-    { name: t("Tailor-made", "度身訂造"), price: t("from HK$[__]", "HK$[__] 起"), items: [t("Custom world or landmark", "自訂場景或地標"), t("Sized to your space", "按場地尺寸設計"), t("Your branding built in", "融入你的品牌"), t("Ready in [__] weeks", "[__] 星期內完成")], type: "arena-tailor", featured: true },
+    { name: t("Standard", "標準版"), price: "USD [__]", items: [t("Theme from our library", "從場景庫選擇主題"), t("Fixed size [__] m²", "固定面積 [__] 平方米"), t("[__] robots, [__] stations", "[__] 部機械人，[__] 個操控台"), t("Ready in [__] weeks", "[__] 星期內完成")], type: "arena-standard" },
+    { name: t("Tailor-made", "度身訂造"), price: t("from USD [__]", "USD [__] 起"), items: [t("Custom world or landmark", "自訂場景或地標"), t("Sized to your space", "按場地尺寸設計"), t("Your branding built in", "融入你的品牌"), t("Ready in [__] weeks", "[__] 星期內完成")], type: "arena-tailor", featured: true },
   ];
   return (
     <Section eyebrow={t("Packages", "方案")} title={t("One-time purchase. Yours to run.", "一次性購買，由你營運。")}>
