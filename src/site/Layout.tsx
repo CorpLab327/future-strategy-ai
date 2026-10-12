@@ -21,10 +21,8 @@ const Nav = () => {
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
   const links: [string, string][] = [
-    ["/robot-arena", t("Robot Arena", "機械人競技場")],
     ["/robots", t("Robots", "機械人")],
     ["/technology", t("Technology", "核心技術")],
-    ["/oem-odm", t("OEM & ODM", "OEM 及 ODM")],
     ["/about", t("About", "關於我們")],
     ["/blog", t("Blog", "文章")],
     ["/contact", t("Contact", "聯絡")],
@@ -47,7 +45,7 @@ const Nav = () => {
             <Languages />{t("繁中", "EN")}
           </Button>
           <Button asChild size="sm" className="hidden rounded-full sm:inline-flex">
-            <Link to="/contact?type=arena-standard">{t("Get an arena quote", "索取競技場報價")}<ArrowRight /></Link>
+            <Link to="/contact?type=odm">{t("Start your project", "開展你的項目")}<ArrowRight /></Link>
           </Button>
           <button className="p-2 text-foreground xl:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu">
             {open ? <X size={20} /> : <Menu size={20} />}
@@ -60,7 +58,7 @@ const Nav = () => {
             <Link key={to} to={to} className="block border-b border-border/50 py-3 text-sm text-foreground">{label}</Link>
           ))}
           <Button asChild className="mt-4 w-full rounded-full">
-            <Link to="/contact?type=arena-standard">{t("Get an arena quote", "索取競技場報價")}</Link>
+            <Link to="/contact?type=odm">{t("Start your project", "開展你的項目")}</Link>
           </Button>
         </div>
       )}
@@ -75,14 +73,12 @@ const Footer = () => {
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <p className="font-display text-xl font-bold uppercase">Corporate <span className="text-primary">Lab</span></p>
-          <p className="mt-3 max-w-sm text-sm text-muted-foreground">{t("Robot Arena Battlefield — by the team behind GANKER and GEIO.", "機械人戰鬥競技場——由 GANKER 及 GEIO 團隊打造。")}</p>
+          <p className="mt-3 max-w-sm text-sm text-muted-foreground">{t("AI robot OEM & ODM — by the team behind GANKER and GEIO.", "AI 機械人 OEM 及 ODM——由 GANKER 及 GEIO 團隊打造。")}</p>
           <a href="mailto:info@corporatelab.io" className="mt-4 inline-block text-sm text-primary">info@corporatelab.io</a>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm text-muted-foreground">
-          <Link to="/robot-arena" className="hover:text-foreground">{t("Robot Arena", "機械人競技場")}</Link>
           <Link to="/robots" className="hover:text-foreground">{t("Robots", "機械人")}</Link>
           <Link to="/technology" className="hover:text-foreground">{t("Technology", "核心技術")}</Link>
-          <Link to="/oem-odm" className="hover:text-foreground">{t("OEM & ODM", "OEM 及 ODM")}</Link>
           <Link to="/about" className="hover:text-foreground">{t("About", "關於我們")}</Link>
           <Link to="/blog" className="hover:text-foreground">{t("Blog", "文章")}</Link>
           <Link to="/contact" className="hover:text-foreground">{t("Contact", "聯絡")}</Link>
