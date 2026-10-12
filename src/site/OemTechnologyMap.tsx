@@ -5,13 +5,13 @@ import gankerEx from "@/assets/oem-ganker-ex.jpg.asset.json";
 import gankerDx from "@/assets/oem-ganker-dx.jpg.asset.json";
 import geio from "@/assets/oem-geio.jpg.asset.json";
 
-/** Realistic mechanical humanoid line art — modeled on the reference slide robot. */
+/** Mechanical line art traced in proportion to the supplied robot reference. */
 function HumanoidVector({ activePart }: { activePart: number | null }) {
   const partClass = (part: number) =>
     `oem-bot-part ${activePart === null ? "" : activePart === part ? "oem-bot-part-active" : "oem-bot-part-dim"}`;
   const stroke = "hsl(var(--primary))";
   return (
-    <svg viewBox="0 0 320 440" className="h-full w-full" role="img" aria-label="Humanoid robot technology illustration">
+    <svg viewBox="0 0 320 480" className="h-full w-full" role="img" aria-label="Humanoid robot technology illustration">
       <defs>
         <linearGradient id="oemBotBody" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="hsl(var(--primary) / 0.12)" />
@@ -20,44 +20,41 @@ function HumanoidVector({ activePart }: { activePart: number | null }) {
       </defs>
       {/* backdrop rings */}
       <g fill="none" stroke={stroke} opacity="0.14">
-        <circle cx="160" cy="236" r="150" strokeWidth="1" strokeDasharray="3 7" />
-        <circle cx="160" cy="236" r="112" strokeWidth="1" strokeDasharray="1 6" />
+        <ellipse cx="160" cy="240" rx="156" ry="233" strokeWidth=".7" />
+        <ellipse cx="160" cy="240" rx="128" ry="189" strokeWidth=".7" strokeDasharray="3 8" />
+        <path d="M160 0 V480" strokeWidth=".7" strokeDasharray="8 6" />
       </g>
       {/* head — vision & voice AI (module 0): dome head, visor slit, ear pods, antenna */}
       <g className={partClass(0)}>
-        <path d="M134 80 V62 Q134 38 160 38 Q186 38 186 62 V80 Q186 90 176 90 H144 Q134 90 134 80 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.75" strokeLinejoin="round" />
-        <rect x="122" y="58" width="10" height="18" rx="3" fill="none" stroke={stroke} strokeWidth="1.5" />
-        <rect x="188" y="58" width="10" height="18" rx="3" fill="none" stroke={stroke} strokeWidth="1.5" />
-        <path d="M144 66 H176" stroke={stroke} strokeWidth="4" strokeLinecap="round" />
-        <path d="M148 76 H172" stroke={stroke} strokeWidth="1" opacity="0.45" />
-        <line x1="160" y1="38" x2="160" y2="26" stroke={stroke} strokeWidth="1.5" />
-        <circle cx="160" cy="24" r="2.5" fill={stroke} />
+        <path d="M130 65 V45 C130 25 143 18 160 18 C178 18 190 28 190 47 V67 L178 78 L164 82 L143 78 Z" fill="none" stroke={stroke} strokeWidth="1.25" strokeLinejoin="round" />
+        <path d="M130 46 L157 51 L183 47" fill="none" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M126 44 H134 V63 H126 Z M190 44 H195 V62 H190" fill="none" stroke={stroke} strokeWidth="1.25" />
+        <circle cx="130" cy="49" r="11" fill="none" stroke={stroke} strokeWidth=".8" opacity=".6" />
+        <circle cx="130" cy="49" r="3.5" fill={stroke} />
       </g>
       {/* torso — battery systems (module 3): neck, chest plate with reactor core, abdomen slats, pelvis */}
       <g className={partClass(3)}>
-        <rect x="150" y="90" width="20" height="14" rx="2" fill="none" stroke={stroke} strokeWidth="1.5" />
-        <path d="M118 112 H202 V164 L190 198 H130 L118 164 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.75" strokeLinejoin="round" />
-        <path d="M112 116 Q160 102 208 116" fill="none" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M140 112 L150 130 H170 L180 112" fill="none" stroke={stroke} strokeWidth="1" opacity="0.6" />
-        <path d="M160 124 L179 135 V157 L160 168 L141 157 V135 Z" fill="none" stroke={stroke} strokeWidth="1.75" strokeLinejoin="round" />
-        <path d="M160 133 L171 140 V153 L160 160 L149 153 V140 Z" fill={stroke} opacity="0.25" />
-        <circle cx="160" cy="146" r="4" fill={stroke} />
-        <rect x="132" y="176" width="56" height="10" rx="5" fill="none" stroke={stroke} strokeWidth="1.5" />
-        <rect x="136" y="190" width="48" height="10" rx="5" fill="none" stroke={stroke} strokeWidth="1.5" />
-        <rect x="140" y="204" width="40" height="10" rx="5" fill="none" stroke={stroke} strokeWidth="1.5" />
-        <path d="M128 222 H192 L182 244 H138 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.75" strokeLinejoin="round" />
-        <path d="M150 222 H170 L166 238 H154 Z" fill="none" stroke={stroke} strokeWidth="1" opacity="0.6" />
+        <path d="M151 82 V96 M169 82 V96 M149 87 H171 M149 92 H171" fill="none" stroke={stroke} strokeWidth="1" />
+        <path d="M105 105 L136 96 H179 L213 106 L206 155 L193 194 L180 211 H140 L126 199 L111 157 Z" fill="none" stroke={stroke} strokeWidth="1.25" strokeLinejoin="round" />
+        <path d="M120 119 L137 108 H179 L200 119 L195 141 L177 151 H144 L125 140 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.25" />
+        <path d="M153 122 L161 118 L169 122 V131 L161 136 L153 131 Z" fill="none" stroke={stroke} strokeWidth="1.25" />
+        <circle cx="161" cy="127" r="4" fill="none" stroke={stroke} strokeWidth="1" />
+        <circle cx="174" cy="128" r="5" fill={stroke} opacity=".25" />
+        <path d="M143 160 H178 L182 169 H138 Z M141 179 H179 L183 188 H137 Z M144 197 H176 L178 204 H142 Z" fill="none" stroke={stroke} strokeWidth="1.25" />
+        <path d="M140 215 H180 L190 229 L185 239 L160 244 L137 238 L130 228 Z" fill="none" stroke={stroke} strokeWidth="1.25" />
       </g>
       {/* arms — exoskeleton control (module 1): tapered upper arms, forearms, articulated hands */}
       <g className={partClass(1)}>
-        <path d="M112 114 L104 122 L96 174 L110 178 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.75" strokeLinejoin="round" />
-        <path d="M208 114 L216 122 L224 174 L210 178 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.75" strokeLinejoin="round" />
+        <path d="M94 108 L108 101 L119 106 L117 124 L99 129 L91 124 Z M201 105 L213 101 L227 108 L230 123 L215 128 L203 123 Z" fill="none" stroke={stroke} strokeWidth="1.25" />
+        <path d="M96 135 L110 131 L108 178 L100 180 Z" fill="none" stroke={stroke} strokeWidth="1.25" strokeLinejoin="round" />
+        <path d="M211 131 L225 135 L221 179 L213 180 Z" fill="none" stroke={stroke} strokeWidth="1.25" strokeLinejoin="round" />
         <path d="M108 184 L94 180 L88 232 L104 236 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.75" strokeLinejoin="round" />
         <path d="M212 184 L226 180 L232 232 L216 236 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.75" strokeLinejoin="round" />
         <path d="M98 140 H106 M222 140 H214 M96 206 H106 M224 206 H214" stroke={stroke} strokeWidth="1" opacity="0.5" />
-        <path d="M86 242 H106 L104 264 H88 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" />
-        <path d="M234 242 H214 L216 264 H232 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" />
-        <path d="M92 264 V274 M97 264 V276 M102 264 V274 M228 264 V274 M223 264 V276 M218 264 V274" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M92 246 H103 L106 256 L103 263 H91 L88 256 Z M217 246 H228 L232 256 L229 263 H217 L214 256 Z" fill="none" stroke={stroke} strokeWidth="1.25" />
+        <path d="M91 258 L87 276 M96 260 V280 M101 259 L104 277 M104 249 L112 263 M229 258 L233 276 M224 260 V280 M219 259 L216 277 M217 249 L209 263" fill="none" stroke={stroke} strokeWidth="1" strokeLinecap="round" />
+        <circle cx="94" cy="260" r="15" fill="none" stroke={stroke} strokeWidth=".7" opacity=".55" />
+        <circle cx="226" cy="260" r="15" fill="none" stroke={stroke} strokeWidth=".7" opacity=".55" />
       </g>
       {/* joints & servos (module 2): ringed shoulder, elbow, hip and knee joints */}
       <g className={partClass(2)}>
@@ -81,19 +78,18 @@ function HumanoidVector({ activePart }: { activePart: number | null }) {
         <path d="M136 250 L152 250 L150 314 L138 314 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.75" strokeLinejoin="round" />
         <path d="M168 250 L184 250 L182 314 L170 314 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.75" strokeLinejoin="round" />
         <path d="M139 268 H149 M171 268 H181 M139 294 H149 M171 294 H181" stroke={stroke} strokeWidth="1" opacity="0.5" />
-        <path d="M136 322 L152 322 L149 392 L139 392 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.75" strokeLinejoin="round" />
-        <path d="M168 322 L184 322 L181 392 L171 392 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.75" strokeLinejoin="round" />
-        <path d="M136 346 H152 M168 346 H184 M136 368 H152 M168 368 H184" stroke={stroke} strokeWidth="1" opacity="0.5" />
-        <path d="M133 396 H153 L157 424 H127 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" />
-        <path d="M167 396 H187 L193 424 H163 Z" fill="url(#oemBotBody)" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" />
-        <path d="M131 414 H157 M163 414 H189" stroke={stroke} strokeWidth="1" opacity="0.5" />
+        <path d="M131 336 H151 L149 420 L144 433 H139 L134 422 Z M170 336 H190 L187 422 L182 433 H177 L172 420 Z" fill="none" stroke={stroke} strokeWidth="1.25" />
+        <path d="M141 347 V411 M180 347 V411 M134 359 H139 M134 367 H139 M134 375 H139 M183 359 H188 M183 367 H188 M183 375 H188" fill="none" stroke={stroke} strokeWidth="1" />
+        <circle cx="141" cy="439" r="4" fill="none" stroke={stroke} strokeWidth="1" />
+        <circle cx="180" cy="439" r="4" fill="none" stroke={stroke} strokeWidth="1" />
+        <path d="M127 446 H151 L155 460 L123 462 Z M168 446 H191 L196 462 L164 460 Z" fill="none" stroke={stroke} strokeWidth="1.25" />
       </g>
       {/* link waves — millisecond link (module 4): signal arcs */}
       <g className={partClass(4)}>
-        <path d="M116 52 Q102 68 116 84" fill="none" stroke={stroke} strokeWidth="1.75" strokeLinecap="round" />
-        <path d="M104 42 Q84 68 104 94" fill="none" stroke={stroke} strokeWidth="1.75" strokeLinecap="round" opacity="0.7" />
-        <path d="M204 52 Q218 68 204 84" fill="none" stroke={stroke} strokeWidth="1.75" strokeLinecap="round" />
-        <path d="M216 42 Q236 68 216 94" fill="none" stroke={stroke} strokeWidth="1.75" strokeLinecap="round" opacity="0.7" />
+        <circle cx="141" cy="327" r="15" fill="none" stroke={stroke} strokeWidth=".7" opacity=".6" />
+        <circle cx="180" cy="327" r="15" fill="none" stroke={stroke} strokeWidth=".7" opacity=".6" />
+        <circle cx="141" cy="327" r="3" fill={stroke} />
+        <circle cx="180" cy="327" r="3" fill={stroke} />
       </g>
     </svg>
   );
