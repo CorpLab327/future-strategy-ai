@@ -1,5 +1,9 @@
 # OEM service design and commercial terms
 
+- [x] Rebuild About as a bilingual, company-only story with gold SVG illustrations and reduced-motion support.
+- [x] Verify About layout, language switch, reduced motion and OEM closing link.
+- [ ] Enable About's Arena button after user provides the published separate Arena website URL; no published destination was available in the project listing.
+
 - [x] Retain the central humanoid illustration and selectable matching body parts.
 - [x] Replace six modules with robot control, communication, integrated joints and skeletal structure on both pages.
 - [x] Update all pricing to USD, phased OEM budgets, stage timings and production MOQs.
