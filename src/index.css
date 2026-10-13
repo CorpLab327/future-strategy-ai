@@ -310,7 +310,6 @@
 .prose-blog td { @apply border-b border-border p-3 text-muted-foreground; }
 
 /* About page now shares the site's white/blue theme. */
-.about-page {
 .about-inner { max-width: 1200px; margin: 0 auto; }
 .about-section { padding: 88px 32px; }
 .about-heading { font-size: 40px; line-height: 1.2; font-weight: 500; }
