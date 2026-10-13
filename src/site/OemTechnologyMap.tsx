@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useT } from "./i18n";
+import robotControlVideo from "@/assets/oem/oem-robot-control.mp4.asset.json";
+import communicationVideo from "@/assets/oem/oem-communication.mp4.asset.json";
+import jointsImage from "@/assets/oem/oem-integrated-joints.jpg.asset.json";
+import skeletonImage from "@/assets/oem/oem-skeletal-structure.jpg.asset.json";
 
 /** Mechanical line art traced in proportion to the supplied robot reference. */
 function HumanoidVector({ activePart }: { activePart: number | null }) {
@@ -95,12 +99,13 @@ function HumanoidVector({ activePart }: { activePart: number | null }) {
 export default function OemTechnologyMap() {
   const t = useT();
   const [selected, setSelected] = useState<number | null>(null);
-  const modules = [
-    { name: t("Robot control", "機器人控制") },
-    { name: t("Communication", "通訊") },
-    { name: t("Integrated joints", "一體化關節") },
-    { name: t("Skeletal structure", "骨架結構") },
+  const modules: { name: string; media: { type: "video" | "image"; src: string; focus?: string } }[] = [
+    { name: t("Robot control", "機器人控制"), media: { type: "video", src: robotControlVideo.url, focus: "center 78%" } },
+    { name: t("Communication", "通訊"), media: { type: "video", src: communicationVideo.url } },
+    { name: t("Integrated joints", "一體化關節"), media: { type: "image", src: jointsImage.url } },
+    { name: t("Skeletal structure", "骨架結構"), media: { type: "image", src: skeletonImage.url } },
   ];
+  const active = selected === null ? null : modules[selected];
   return (
     <div>
       <div className="oem-tech-map" onMouseLeave={() => setSelected(null)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setSelected(null); }}>
@@ -110,9 +115,18 @@ export default function OemTechnologyMap() {
           </g>
           <g fill="currentColor">{[[480,220],[480,720],[545,550],[520,340]].map(([cx,cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="4" />)}</g>
         </svg>
-        <figure className="oem-tech-robot">
+        <figure className={`oem-tech-robot ${active ? "oem-tech-robot-split" : ""}`}>
           <HumanoidVector activePart={selected} />
         </figure>
+        {active && (
+          <figure key={active.media.src} className="oem-tech-showcase overflow-hidden rounded-xl border border-primary/30 bg-background shadow-lg">
+            {active.media.type === "video" ? (
+              <video src={active.media.src} className="h-full w-full object-cover" style={{ objectPosition: active.media.focus ?? "center" }} autoPlay muted loop playsInline preload="auto" aria-label={active.name} />
+            ) : (
+              <img src={active.media.src} alt={active.name} className="h-full w-full object-contain" />
+            )}
+          </figure>
+        )}
         {modules.map(({ name }, i) => (
           <Button key={name} variant="ghost" aria-pressed={selected === i} onMouseEnter={() => setSelected(i)} onFocus={() => setSelected(i)} onClick={() => setSelected(i)} className={`oem-tech-node oem-tech-node-${i} h-auto justify-start gap-3 whitespace-normal rounded-none border px-4 py-5 text-left hover:bg-primary/5 hover:text-primary ${selected === i ? "border-primary bg-primary/5 text-primary" : "border-border bg-background text-foreground"}`}>
             <span className="shrink-0 font-mono text-xs text-primary">0{i + 1}</span>
