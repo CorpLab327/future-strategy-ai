@@ -33,7 +33,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
   const rows: [string, string, string, string][] = [
     [t("Own core tech", "自有核心技術"), t("Rarely", "甚少"), t("No", "沒有"), t("Yes — patented modules", "有——專利模組")],
     [t("AI software in-house", "自家 AI 軟件"), t("No", "沒有"), t("Sometimes", "有時"), t("Yes", "有")],
-    [t("Shenzhen mass production", "深圳量產"), t("Yes", "有"), t("No", "沒有"), t("Yes", "有")],
+    [t("Own mass-production line", "自家量產線"), t("Yes", "有"), t("No", "沒有"), t("Yes", "有")],
     [t("Own robots already in market", "自家機械人已上市"), t("No", "沒有"), t("No", "沒有"), t("Yes — GANKER, GEIO, Jenna AI", "有——GANKER、GEIO、Jenna AI")],
     [t("Hong Kong contracts & IP terms", "香港合約及知識產權條款"), t("Rarely", "甚少"), t("Sometimes", "有時"), t("Yes", "有")],
   ];
