@@ -12,10 +12,8 @@ import f1553 from "@/assets/oem/factory-p1553.jpg.asset.json";
 import f1554 from "@/assets/oem/factory-p1554.jpg.asset.json";
 import f1660 from "@/assets/oem/factory-p1660.jpg.asset.json";
 import f1552 from "@/assets/oem/factory-p1552.jpg.asset.json";
-import f1550 from "@/assets/oem/factory-p1550.jpg.asset.json";
-import f1551 from "@/assets/oem/factory-p1551.jpg.asset.json";
 
-const factoryPhotos = [f1661, f1553, f1554, f1660, f1552, f1550, f1551].map((a) => a.url);
+const factoryPhotos = [f1661, f1553, f1554, f1660, f1552].map((a) => a.url);
 
 const OemOdm = ({ home = false }: { home?: boolean }) => {
   const t = useT();
