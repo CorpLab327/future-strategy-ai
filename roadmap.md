@@ -12,4 +12,6 @@
 - [x] Verify four-module labels and hover/focus highlighting in English and Traditional Chinese on both pages.
 - [x] Inspect and place clean supplied media (branded warehouse photo, PDFs and three long promo films excluded).
 - [x] Hover-triggered video/photo per module plus production gallery.
+- [x] Remove the "Platform applications" section (service robot joints, housekeeping robotics, Jenna AI) from the OEM page and home page.
+
 - [ ] Long promo films (500-870 MB, heavily branded) not used; need clean short cuts from the user.
