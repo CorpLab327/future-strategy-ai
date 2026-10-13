@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useT } from "./i18n";
+import robotControlVideo from "@/assets/oem/oem-robot-control.mp4.asset.json";
+import communicationVideo from "@/assets/oem/oem-communication.mp4.asset.json";
+import jointsImage from "@/assets/oem/oem-integrated-joints.jpg.asset.json";
+import skeletonImage from "@/assets/oem/oem-skeletal-structure.jpg.asset.json";
 
 /** Mechanical line art traced in proportion to the supplied robot reference. */
 function HumanoidVector({ activePart }: { activePart: number | null }) {
@@ -95,12 +99,13 @@ function HumanoidVector({ activePart }: { activePart: number | null }) {
 export default function OemTechnologyMap() {
   const t = useT();
   const [selected, setSelected] = useState<number | null>(null);
-  const modules = [
-    { name: t("Robot control", "機器人控制") },
-    { name: t("Communication", "通訊") },
-    { name: t("Integrated joints", "一體化關節") },
-    { name: t("Skeletal structure", "骨架結構") },
+  const modules: { name: string; media: { type: "video" | "image"; src: string } }[] = [
+    { name: t("Robot control", "機器人控制"), media: { type: "video", src: robotControlVideo.url } },
+    { name: t("Communication", "通訊"), media: { type: "video", src: communicationVideo.url } },
+    { name: t("Integrated joints", "一體化關節"), media: { type: "image", src: jointsImage.url } },
+    { name: t("Skeletal structure", "骨架結構"), media: { type: "image", src: skeletonImage.url } },
   ];
+  const active = selected === null ? null : modules[selected];
   return (
     <div>
       <div className="oem-tech-map" onMouseLeave={() => setSelected(null)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setSelected(null); }}>
