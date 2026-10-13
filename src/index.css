@@ -342,9 +342,10 @@
 .about-circuit-art { position: absolute; inset: 0; width: 100%; height: 100%; color: hsl(var(--primary)); opacity: .12; z-index: -1; animation: about-drift 24s ease-in-out infinite; }
 @keyframes about-turn { 0%,100% { transform: perspective(800px) rotateY(-12deg) rotateZ(-1deg); } 50% { transform: perspective(800px) rotateY(12deg) rotateZ(1deg); } }
 @keyframes about-draw { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
-@keyframes about-morph {
-  0%,15%,100% { d: path('M135 35L141 53L159 47L215 0Z M148 47L202 0 M148 65L152 80L202 65 M132 80L140 122L218 80 M151 122L160 148 M199 122L208 148 M119 88L127 118 M231 88L239 118'); opacity: .25; }
-  35%,80% { d: path('M135 35H215V65H135Z M148 47H202 M148 65V80H202V65 M132 80H218V122H132Z M151 122V148 M199 122V148 M119 88V118 M231 88V118'); opacity: 1; }
+@keyframes about-drawloop {
+  0%,10% { stroke-dashoffset: 520; opacity: .35; }
+  40%,80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 520; opacity: .35; }
 }
 @keyframes about-pencil { 0%,15%,100% { opacity: 1; transform: translate(0,0); } 35%,80% { opacity: .15; transform: translate(12px,-8px); } }
 @keyframes about-appear { 0%,10%,100% { opacity: .1; } 30%,80% { opacity: 1; } }
