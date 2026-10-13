@@ -13,5 +13,6 @@
 - [x] Inspect and place clean supplied media (branded warehouse photo, PDFs and three long promo films excluded).
 - [x] Hover-triggered video/photo per module plus production gallery.
 - [x] Remove the "Platform applications" section (service robot joints, housekeeping robotics, Jenna AI) from the OEM page and home page.
+- [x] Drop the footer GANKER/GEIO sentence, then replace the address and city line with "Corporate Lab operates under Suenos Group Limited." in both languages.
 
 - [ ] Long promo films (500-870 MB, heavily branded) not used; need clean short cuts from the user.
