@@ -1,4 +1,3 @@
-import { MessageCircle } from "lucide-react";
 import Page from "@/site/Layout";
 import { useT } from "@/site/i18n";
 import { NdaBadge, PageHero } from "@/site/blocks";
@@ -14,11 +13,8 @@ const Contact = () => {
           <div className="space-y-5">
             <a href="mailto:info@corporatelab.io" className="block font-display text-2xl text-primary">info@corporatelab.io</a>
             <p className="text-muted-foreground">www.corporatelab.io</p>
+            <p className="text-sm text-muted-foreground">{t("Every enquiry reaches our engineering team directly.", "所有查詢均由工程團隊直接接收。")}</p>
             <NdaBadge />
-            {/* WhatsApp placeholder: replace [number] with the real number */}
-            <a href="#" aria-label="WhatsApp" className="flex w-fit items-center gap-2 rounded-full border border-border px-5 py-3 text-sm hover:border-primary">
-              <MessageCircle size={18} className="text-primary" />WhatsApp · +852 [number]
-            </a>
           </div>
           <QuoteForm full />
         </div>

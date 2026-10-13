@@ -30,7 +30,7 @@ const Nav = () => {
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
-        <Link to="/" className="font-display text-lg font-bold uppercase tracking-wide text-foreground">
+        <Link to="/" onClick={(e) => { if (pathname === "/") { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); } }} className="font-display text-lg font-bold uppercase tracking-wide text-foreground">
           Corporate <span className="text-primary">Lab</span>
         </Link>
         <div className="hidden items-center gap-6 xl:flex">
