@@ -27,8 +27,10 @@ const Nav = () => {
     ["/blog", t("Blog", "文章")],
     ["/contact", t("Contact", "聯絡")],
   ];
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => { const f = () => setScrolled(window.scrollY > 40); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-xl">
+    <nav className={`fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-xl transition-colors duration-300 ${pathname === "/" && !scrolled && !open ? "nav-over-hero" : ""}`}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
         <Link to="/" onClick={(e) => { if (pathname === "/") { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); } }} className="font-display text-lg font-bold uppercase tracking-wide text-foreground">
           Corporate <span className="text-primary">Lab</span>

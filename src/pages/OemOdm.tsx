@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Bot, Rocket, Sparkles, Wrench } from "lucide-react";
 import Page from "@/site/Layout";
 import { useT } from "@/site/i18n";
+import { HeroVideo } from "@/site/HeroVideo";
 import { NdaBadge, PageHero, Section, Tile, reveal } from "@/site/blocks";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
@@ -44,7 +45,13 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
   );
   return (
 <Page className="theme-oem" title={t("AI Robot OEM & ODM | Corporate Lab", "AI 機械人 OEM 及 ODM｜Corporate Lab")} description={t("Your robot idea, built — engineering, AI software, supply chain and mass production from one team.", "由單一團隊把你的機械人構想變成產品：工程、AI 軟件、供應鏈及量產。")} path={home ? "/" : "/oem-odm"}>
-      <PageHero eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("Your robot idea, built", "你的機械人構想，由我們實現")}>{cta}</PageHero>
+      <HeroVideo eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("Your robot idea, built", "你的機械人構想，由我們實現")}>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <Button asChild size="lg" className="rounded-full"><a href="#discovery">{t("Book a discovery call (NDA available)", "預約初步洽談（可簽保密協議）")}<ArrowRight /></a></Button>
+          <Button asChild size="lg" variant="outline" className="rounded-full border-hero-foreground/40 bg-transparent text-hero-foreground hover:bg-hero-foreground/10 hover:text-hero-foreground"><Link to="/technology">{t("Our technology", "核心技術")}</Link></Button>
+        </div>
+      </HeroVideo>
+      <div id="after-hero" />
 
       <Section eyebrow={t("Modular expertise", "模組化技術")} title={t("Four technologies. Your starting point.", "四大技術，由你選擇起點。")}> 
         <OemTechnologyMap />
