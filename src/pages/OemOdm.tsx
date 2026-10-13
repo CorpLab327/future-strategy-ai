@@ -7,6 +7,15 @@ import { NdaBadge, PageHero, Section, Tile, reveal } from "@/site/blocks";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
 import OemTechnologyMap from "@/site/OemTechnologyMap";
+import f1661 from "@/assets/oem/factory-p1661.jpg.asset.json";
+import f1553 from "@/assets/oem/factory-p1553.jpg.asset.json";
+import f1554 from "@/assets/oem/factory-p1554.jpg.asset.json";
+import f1660 from "@/assets/oem/factory-p1660.jpg.asset.json";
+import f1552 from "@/assets/oem/factory-p1552.jpg.asset.json";
+import f1550 from "@/assets/oem/factory-p1550.jpg.asset.json";
+import f1551 from "@/assets/oem/factory-p1551.jpg.asset.json";
+
+const factoryPhotos = [f1661, f1553, f1554, f1660, f1552, f1550, f1551].map((a) => a.url);
 
 const OemOdm = ({ home = false }: { home?: boolean }) => {
   const t = useT();
@@ -67,6 +76,16 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         </div>
         <p className="mt-4 flex items-center gap-2 font-mono text-xs uppercase text-muted-foreground"><span className="h-3 w-3 rotate-45 border-2 border-primary" />{t("Go / no-go gate", "通過／停止關卡")}</p>
         <p className="mt-6 max-w-3xl text-sm text-muted-foreground">{t("Prototype target: approximately 12 weeks. The stages above total 13 weeks if sequential; the project schedule is agreed during discovery.", "原型目標：約 12 週。以上階段若順序進行共需 13 週；項目時間表於探索階段確認。")}</p>
+      </Section>
+
+      <Section eyebrow={t("Production", "生產")} title={t("From prototype to production line", "由原型到生產線")} alt>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {factoryPhotos.map((src, i) => (
+            <motion.figure {...reveal} key={src} className={`overflow-hidden rounded-xl border border-border ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
+              <img src={src} alt={t("Robot assembly line", "機械人組裝生產線")} loading="lazy" className="h-full min-h-40 w-full object-cover" />
+            </motion.figure>
+          ))}
+        </div>
       </Section>
 
       <Section eyebrow={t("Who we serve", "服務對象")} title={t("Built for builders", "為創造者而設")}>
