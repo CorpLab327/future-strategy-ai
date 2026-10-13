@@ -115,13 +115,6 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         <p className="mt-5 text-sm text-muted-foreground">{t("All prices in USD. Production unit pricing, individual modules and ODM projects are quoted separately.", "所有價格以美元計算。生產單價、個別模組及 ODM 項目另行報價。")}</p>
       </Section>
 
-      <Section eyebrow={t("Platform applications", "平台應用")} title={t("From combat robots to everyday applications", "從競技機械人到日常應用")}>
-        <div className="grid gap-4 md:grid-cols-3">
-          <Tile icon={Wrench} title={t("Service robot joints", "服務型機械人關節")} sub={t("Core-joint development focused on precision, responsive motion, safety and modular maintenance.", "核心關節研發聚焦精準控制、快速響應、安全及模組化維護。") } />
-          <Tile icon={Bot} title={t("Housekeeping robotics", "家居服務機械人")} badge={t("In development", "研發中")} sub={t("A development programme exploring autonomous navigation, object recognition and natural-language control for the home.", "研發項目探索家居自主導航、物件識別及自然語言操控。") } />
-          <Tile icon={Sparkles} title="Jenna AI" badge={t("In production", "已量產")} sub={t("A conversational ride-on companion combining movement and LLM voice interaction; in mass production since 2025.", "結合動作與大語言模型語音互動的乘騎伙伴；2025 年起量產。") } />
-        </div>
-      </Section>
 
       <Section eyebrow={t("Comparison", "比較")} title={t("The only partner with all five", "唯一五項兼備的伙伴")}>
         <div className="hidden overflow-hidden rounded-2xl border border-border md:block">
