@@ -115,9 +115,18 @@ export default function OemTechnologyMap() {
           </g>
           <g fill="currentColor">{[[480,220],[480,720],[545,550],[520,340]].map(([cx,cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="4" />)}</g>
         </svg>
-        <figure className="oem-tech-robot">
+        <figure className={`oem-tech-robot ${active ? "oem-tech-robot-split" : ""}`}>
           <HumanoidVector activePart={selected} />
         </figure>
+        {active && (
+          <figure key={active.media.src} className="oem-tech-showcase overflow-hidden rounded-xl border border-primary/30 bg-background shadow-lg">
+            {active.media.type === "video" ? (
+              <video src={active.media.src} className="h-full w-full object-cover" autoPlay muted loop playsInline preload="auto" aria-label={active.name} />
+            ) : (
+              <img src={active.media.src} alt={active.name} className="h-full w-full object-contain" />
+            )}
+          </figure>
+        )}
         {modules.map(({ name }, i) => (
           <Button key={name} variant="ghost" aria-pressed={selected === i} onMouseEnter={() => setSelected(i)} onFocus={() => setSelected(i)} onClick={() => setSelected(i)} className={`oem-tech-node oem-tech-node-${i} h-auto justify-start gap-3 whitespace-normal rounded-none border px-4 py-5 text-left hover:bg-primary/5 hover:text-primary ${selected === i ? "border-primary bg-primary/5 text-primary" : "border-border bg-background text-foreground"}`}>
             <span className="shrink-0 font-mono text-xs text-primary">0{i + 1}</span>
