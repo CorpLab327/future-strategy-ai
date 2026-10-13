@@ -19,6 +19,11 @@ export default {
         mono: ["var(--font-mono)"],
       },
       colors: {
+        hero: {
+          DEFAULT: "hsl(var(--hero-bg))",
+          foreground: "hsl(var(--hero-fg))",
+          accent: "hsl(var(--hero-accent))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
