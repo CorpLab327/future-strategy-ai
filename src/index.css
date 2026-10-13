@@ -331,10 +331,11 @@
 .about-hero-drawing { display: flex; justify-content: flex-end; max-width: 1400px; margin: 0 auto; }
 .about-robot-art { height: 100%; width: 54%; max-width: 650px; }
 .about-robot-turn { transform-origin: 280px 300px; animation: about-turn 24s ease-in-out infinite; }
-.about-timeline-icon { width: 76px; height: 76px; margin-bottom: 26px; color: hsl(var(--primary)); }
-.about-timeline li::after { content: ''; position: absolute; top: 107px; left: 0; right: -40px; height: 1px; background: hsl(var(--primary) / .35); }
+.about-timeline-icon { width: 76px; height: 76px; margin-bottom: 46px; color: hsl(var(--primary)); }
+.about-timeline li p { margin-top: 0; }
+.about-timeline li::after { content: ''; position: absolute; top: 97px; left: 0; right: -40px; height: 1px; background: hsl(var(--primary) / .35); }
 .about-timeline li:last-child::after { right: 0; }
-.about-timeline-marker { position: absolute; top: 103px; left: 3px; height: 9px; width: 9px; transform: rotate(45deg); background: hsl(var(--primary)); }
+.about-timeline-marker { position: absolute; top: 93px; left: 3px; height: 9px; width: 9px; transform: rotate(45deg); background: hsl(var(--primary)); }
 .about-card-art { color: hsl(var(--primary)); height: 160px; width: 100%; }
 .about-value-icon { color: hsl(var(--primary)); width: 70px; height: 70px; }
 .about-value { transition: translate .3s ease, border-color .3s ease; }
@@ -347,8 +348,8 @@
 .about-city-robot-2 { animation-delay: 2s; }
 .about-city-robot-3 { animation-delay: 3s; }
 .about-delta-map { width: 100%; color: hsl(var(--primary)); }
-.about-map-label { font-family: var(--font-body); font-size: 16px; }
-.about-map-caption { font-family: var(--font-mono); font-size: 9px; }
+.about-map-label { font-family: var(--font-body); font-size: 22px; }
+.about-map-caption { font-family: var(--font-mono); font-size: 14px; }
 .about-map-link { animation: about-flow 8s linear infinite; }
 .about-map-dot { filter: drop-shadow(0 0 5px hsl(var(--primary) / .5)); }
 .about-circuit-art { position: absolute; inset: 0; width: 100%; height: 100%; color: hsl(var(--primary)); opacity: .12; z-index: -1; animation: about-drift 24s ease-in-out infinite; }

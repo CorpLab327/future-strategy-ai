@@ -6,9 +6,6 @@ import Page from "@/site/Layout";
 import { BlueprintRobot, CircuitArt, DeltaMap, MissionArt, TimelineArt, ValueArt, VisionArt } from "@/site/AboutArt";
 import { useT } from "@/site/i18n";
 
-// The Arena is a separate project; never route this button to the OEM homepage.
-const ARENA_URL = "https://id-preview--bd84e839-9e99-4a4d-997c-384ef9479ecb.lovable.app/robot-arena";
-
 const About = () => {
   const t = useT();
   const reduced = useReducedMotion();
@@ -67,11 +64,11 @@ const About = () => {
 
         <section className="about-section border-t border-border" aria-labelledby="locations-heading"><div className="about-inner grid items-center gap-8 lg:grid-cols-[1fr_1.3fr]">
           <motion.div {...reveal}><p className="about-eyebrow">04 / {t("Two cities. One team.", "兩座城市，一個團隊。")}</p><h2 id="locations-heading" className="about-heading mt-4">{t("Hong Kong trust, Shenzhen speed", "香港信譽，深圳速度")}</h2><p className="mt-6 leading-8 text-muted-foreground">{t("Contracts and IP protection under Hong Kong law. Engineering and production in Shenzhen. You get the best of both, an hour apart.", "合約及知識產權受香港法律保障。工程及生產於深圳進行。一小時之隔，讓你兼得兩地優勢。")}</p></motion.div>
-          <motion.div {...reveal} role="img" aria-label={t("Pearl River Delta: Hong Kong for contracts and IP; Shenzhen for engineering and production", "珠江三角洲：香港負責合約及知識產權，深圳負責工程及生產")}><DeltaMap hk={t("Hong Kong", "香港")} sz={t("Shenzhen", "深圳")} /></motion.div>
+          <motion.div {...reveal} role="img" aria-label={t("Pearl River Delta: Hong Kong for contracts and IP; Shenzhen for engineering and production", "珠江三角洲：香港負責合約及知識產權，深圳負責工程及生產")}><DeltaMap hk={t("Hong Kong", "香港")} sz={t("Shenzhen", "深圳")} hkCaption={t("Contracts · IP", "合約 · 知識產權")} szCaption={t("Engineering · Production", "工程 · 生產")} /></motion.div>
         </div></section>
 
         <section className="relative isolate overflow-hidden border-t border-border px-6 py-20 text-center lg:py-24"><CircuitArt /><div className="relative mx-auto max-w-3xl"><p className="about-eyebrow mb-5">{t("What comes next", "下一步")}</p><h2 className="font-display text-4xl sm:text-5xl">{t("Have a robot in mind?", "有機械人的構想？")}</h2><div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-          <Button asChild variant="outline" size="lg" className="border-primary/50 bg-background"><a href={ARENA_URL} target="_blank" rel="noopener noreferrer">{t("Explore Robot Arena", "探索 Robot Arena")}<ArrowUpRight /></a></Button>
+          <Button disabled variant="outline" size="lg" className="border-primary/50 bg-background">{t("Explore Robot Arena", "探索 Robot Arena")}<ArrowUpRight /></Button>
           <Button asChild size="lg"><Link to="/oem-odm">{t("Explore OEM & ODM", "探索 OEM 及 ODM")}<ArrowRight /></Link></Button>
         </div></div></section>
       </div>

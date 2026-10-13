@@ -54,12 +54,12 @@ export const VisionArt = () => (
   </LineArt>
 );
 
-export const DeltaMap = ({ hk, sz }: { hk: string; sz: string }) => (
+export const DeltaMap = ({ hk, sz, hkCaption, szCaption }: { hk: string; sz: string; hkCaption: string; szCaption: string }) => (
   <LineArt viewBox="0 0 600 320" className="about-delta-map">
     <path opacity=".3" d="M15 50L70 36L116 59L153 35L191 46L213 76L260 58L307 84L345 58L392 71L430 57L485 87L520 76L578 109M18 86L70 95L100 135L140 121L177 148L193 195L166 244L207 267L238 250L267 282L298 257L333 268L370 235L410 252L440 220L489 226L518 195L560 207L585 169M193 195L239 149L278 163L286 208L267 282M333 268L354 192L390 171L432 181L440 220M230 108L239 149M313 111L278 163M390 171L410 118M226 286L240 298L252 292M319 286L335 296L349 285" />
     <path className="about-map-link" d="M347 147Q425 156 405 238" strokeDasharray="5 7" />
     <g className="about-map-dot"><circle cx="347" cy="147" r="5" fill="currentColor" /><circle cx="347" cy="147" r="13" opacity=".25" /><circle cx="405" cy="238" r="5" fill="currentColor" /><circle cx="405" cy="238" r="13" opacity=".25" /></g>
-    <g stroke="none" fill="currentColor" className="about-map-label"><text x="325" y="114" textAnchor="end">{sz}</text><text x="325" y="134" textAnchor="end" className="about-map-caption">Engineering · Production</text><text x="429" y="263">{hk}</text><text x="429" y="283" className="about-map-caption">Contracts · IP</text></g>
+    <g stroke="none" fill="currentColor" className="about-map-label"><text x="325" y="108" textAnchor="end">{sz}</text><text x="325" y="134" textAnchor="end" className="about-map-caption">{szCaption}</text><text x="429" y="257">{hk}</text><text x="429" y="283" className="about-map-caption">{hkCaption}</text></g>
   </LineArt>
 );
 
