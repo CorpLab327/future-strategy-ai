@@ -328,7 +328,7 @@
 .about-value { transition: translate .3s ease, border-color .3s ease; }
 .about-value:hover { translate: 0 -5px; border-color: hsl(var(--primary) / .6); }
 .about-value:hover .about-value-icon path, .about-value:hover .about-value-icon circle, .about-value:hover .about-value-icon rect { stroke-dasharray: 400; animation: about-draw 1.2s ease both; }
-.about-sketch-morph { animation: about-morph 9s ease-in-out infinite; }
+.about-sketch-morph { stroke-dasharray: 520; animation: about-drawloop 9s ease-in-out infinite; }
 .about-pencil { animation: about-pencil 9s ease-in-out infinite; }
 .about-city-robot { animation: about-appear 8s ease-in-out infinite; }
 .about-city-robot-1 { animation-delay: 1s; }
