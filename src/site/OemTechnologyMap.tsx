@@ -99,8 +99,8 @@ function HumanoidVector({ activePart }: { activePart: number | null }) {
 export default function OemTechnologyMap() {
   const t = useT();
   const [selected, setSelected] = useState<number | null>(null);
-  const modules: { name: string; media: { type: "video" | "image"; src: string } }[] = [
-    { name: t("Robot control", "機器人控制"), media: { type: "video", src: robotControlVideo.url } },
+  const modules: { name: string; media: { type: "video" | "image"; src: string; focus?: string } }[] = [
+    { name: t("Robot control", "機器人控制"), media: { type: "video", src: robotControlVideo.url, focus: "center 78%" } },
     { name: t("Communication", "通訊"), media: { type: "video", src: communicationVideo.url } },
     { name: t("Integrated joints", "一體化關節"), media: { type: "image", src: jointsImage.url } },
     { name: t("Skeletal structure", "骨架結構"), media: { type: "image", src: skeletonImage.url } },
@@ -121,7 +121,7 @@ export default function OemTechnologyMap() {
         {active && (
           <figure key={active.media.src} className="oem-tech-showcase overflow-hidden rounded-xl border border-primary/30 bg-background shadow-lg">
             {active.media.type === "video" ? (
-              <video src={active.media.src} className="h-full w-full object-cover" autoPlay muted loop playsInline preload="auto" aria-label={active.name} />
+              <video src={active.media.src} className="h-full w-full object-cover" style={{ objectPosition: active.media.focus ?? "center" }} autoPlay muted loop playsInline preload="auto" aria-label={active.name} />
             ) : (
               <img src={active.media.src} alt={active.name} className="h-full w-full object-contain" />
             )}
