@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Bot, Rocket, Sparkles, Wrench } from "lucide-react";
 import Page from "@/site/Layout";
 import { useT } from "@/site/i18n";
