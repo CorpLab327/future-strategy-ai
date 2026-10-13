@@ -309,20 +309,7 @@
 .prose-blog th { @apply border-b border-border bg-card p-3 text-left font-display uppercase; }
 .prose-blog td { @apply border-b border-border p-3 text-muted-foreground; }
 
-/* About's editorial palette is isolated from the white/blue public site. */
-.about-page {
-  --background: 228 19% 5.3%;
-  --foreground: 40 19% 92%;
-  --primary: 39.6 45.7% 61%;
-  --primary-foreground: 228 19% 5.3%;
-  --card: 228 14% 7.5%;
-  --card-foreground: 40 19% 92%;
-  --muted-foreground: 40 8% 68%;
-  --border: 39.6 15% 20%;
-  --accent: 39.6 20% 15%;
-  --accent-foreground: 40 19% 92%;
-  --ring: 39.6 45.7% 61%;
-}
+/* About page now shares the site's white/blue theme. */
 .about-inner { max-width: 1200px; margin: 0 auto; }
 .about-section { padding: 88px 32px; }
 .about-heading { font-size: 40px; line-height: 1.2; font-weight: 500; }
