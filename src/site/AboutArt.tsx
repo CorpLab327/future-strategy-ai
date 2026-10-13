@@ -40,17 +40,16 @@ export const TimelineArt = ({ index }: { index: number }) => (
 
 export const MissionArt = () => (
   <LineArt viewBox="0 0 360 160" className="about-card-art">
-    <path opacity=".25" d="M30 138H330M45 25V138" strokeDasharray="3 7" />
-    <path className="about-sketch-morph" d="M135 35H215V65H135Z M148 47H202 M148 65V80H202V65 M132 80H218V122H132Z M151 122V148 M199 122V148 M119 88V118 M231 88V118" />
-    <path className="about-pencil" d="M63 100L57 118L75 112L115 72L103 60Z M63 100L75 112M103 60L110 53L122 65L115 72" />
-    <circle cx="175" cy="102" r="10" />
+    <g opacity=".22"><path d="M30 140H330M60 20V140" strokeDasharray="3 7" /><circle cx="180" cy="80" r="62" strokeDasharray="2 8" /></g>
+    <path className="about-sketch-morph" d="M166 34L160 42V56L166 63H194L200 56V42L194 34Z M163 46L169 43H191L197 46V52H163Z M168 63V70 M192 63V70 M158 72L150 80L156 108L166 116H194L204 108L210 80L202 72Z M164 78H196L201 88L195 104H165L159 88Z M172 84L180 80L188 84V94L180 98L172 94Z M166 116V138 M194 116V138 M150 84V104 M210 84V104" />
+    <path className="about-pencil" d="M86 118L82 132L95 127L124 98L115 89Z M86 118L95 127M115 89L120 84L129 93L124 98" />
   </LineArt>
 );
 
 export const VisionArt = () => (
   <LineArt viewBox="0 0 360 160" className="about-card-art">
-    <path d="M12 145H348M22 145V65H91V145M31 65V51H82V65M107 145V58L148 35L189 58V145M206 145V83H267V145M201 83L211 65H262L272 83M286 145V29H337V145M297 42H326M297 54H326M297 66H326" />
-    {[51, 139, 232, 304].map((x, i) => <g key={x} className={`about-city-robot about-city-robot-${i}`}><path d={`M${x} 102h14v12h-14z m-3 16h20v16h-20z m4 16v7 m12 -7v7`} /><path d={`M${x + 3} 107h8`} /></g>)}
+    <path d="M16 142H344M34 142V74H96V142M44 74V60H86V74M118 142V64L152 44L186 64V142M208 142V88H262V142M203 88L212 72H258L267 88M288 142V38H332V142M296 52H324M296 63H324M296 74H324" />
+    {[65, 152, 235, 310].map((x, i) => <g key={x} className={`about-city-robot about-city-robot-${i}`}><circle cx={x} cy={105} r="4.5" /><path d={`M${x - 6} 113h12v11h-12z m2 11v6 m8 -6v6 m-13 -15v8 m14 -8v8`} /></g>)}
   </LineArt>
 );
 
