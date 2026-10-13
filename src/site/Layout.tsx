@@ -118,7 +118,7 @@ const Page = ({ title, description, path, children, jsonLd = [], image = arenaHe
     <div className={`min-h-screen bg-background text-foreground ${className}`}>
       <SEOHead title={title} description={description} path={path} type={type} jsonLd={{ "@context": "https://schema.org", "@graph": [ORG_LD, ...jsonLd] }} />
       <Nav />
-      <main className="pt-16">{children}</main>
+      <main className={path === "/" ? "" : "pt-16"}>{children}</main>
       <Footer />
     </div>
   );
