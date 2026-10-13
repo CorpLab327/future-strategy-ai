@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Bot, Rocket, Sparkles, Wrench } from "lucide-react";
+import { ArrowRight, BookOpen, Bot, Rocket, Sparkles } from "lucide-react";
 import Page from "@/site/Layout";
 import { useT } from "@/site/i18n";
 import { HeroVideo } from "@/site/HeroVideo";
@@ -114,6 +114,8 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         </div>
         <p className="mt-5 text-sm text-muted-foreground">{t("All prices in USD. Production unit pricing, individual modules and ODM projects are quoted separately.", "所有價格以美元計算。生產單價、個別模組及 ODM 項目另行報價。")}</p>
       </Section>
+
+
 
 
       <Section eyebrow={t("Comparison", "比較")} title={t("The only partner with all five", "唯一五項兼備的伙伴")}>
