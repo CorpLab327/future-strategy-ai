@@ -3,6 +3,7 @@
 - [x] Rebuild About as a bilingual, company-only story with gold SVG illustrations and reduced-motion support.
 - [x] Verify About layout, language switch, reduced motion and OEM closing link.
 - [ ] Enable About's Arena button after user provides the published separate Arena website URL; no published destination was available in the project listing.
+- [x] Route every enquiry to the owner address: test submission stored and removed, placeholder WhatsApp channel dropped, article call to action pointed at the homepage enquiry form, brand mark scrolls to the top of the homepage.
 
 - [x] Retain the central humanoid illustration and selectable matching body parts.
 - [x] Replace six modules with robot control, communication, integrated joints and skeletal structure on both pages.
