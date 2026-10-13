@@ -75,7 +75,6 @@ const Footer = () => {
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <p className="font-display text-xl font-bold uppercase">Corporate <span className="text-primary">Lab</span></p>
-          <p className="mt-3 max-w-sm text-sm text-muted-foreground">{t("AI robot OEM & ODM — by the team behind GANKER and GEIO.", "AI 機械人 OEM 及 ODM——由 GANKER 及 GEIO 團隊打造。")}</p>
           <a href="mailto:info@corporatelab.io" className="mt-4 inline-block text-sm text-primary">info@corporatelab.io</a>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm text-muted-foreground">
