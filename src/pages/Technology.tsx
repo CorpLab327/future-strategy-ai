@@ -8,7 +8,7 @@ import { PageHero, Section, Tile, reveal } from "@/site/blocks";
 const Technology = () => {
   const t = useT();
   return (
-    <Page title={t("Technology We Own | Corporate Lab", "自有核心技術｜Corporate Lab")} description={t("Exoskeleton control, batteries, servos, joint-drive chips, millisecond link and embedded AI — built in-house.", "外骨骼操控、電池、伺服、關節驅動晶片、毫秒級連接及嵌入式 AI——全部自家研發。")} path="/technology">
+    <Page title={t("Core Technology | Corporate Lab", "核心技術｜Corporate Lab")} description={t("Robot control, communication, integrated joints and skeletal structure for your OEM/ODM project.", "機器人控制、通訊、一體化關節及骨架結構，支援你的 OEM／ODM 項目。")} path="/technology">
       <PageHero eyebrow={t("Technology", "核心技術")} title={t("Core technology we own — not buy", "核心技術，自有而非外購")} />
       <Section eyebrow={t("Three technology pillars", "三大技術支柱")} title={t("Motion. Connection. Interaction.", "動作、連接、互動。") }>
         <div className="grid gap-4 md:grid-cols-3">
@@ -17,7 +17,7 @@ const Technology = () => {
           <Tile icon={Eye} title={t("Multimodal interaction", "多模態人機互動")} sub={t("Puppet, motion-capture and exoskeleton control, integrated with embedded vision and natural-language voice.", "結合體感操控台、動作捕捉及外骨骼操控，整合嵌入式視覺與自然語言語音。") } />
         </div>
       </Section>
-      <Section eyebrow={t("Modular expertise", "模組化技術")} title={t("Six technologies. Your starting point.", "六大技術，由你選擇起點。") }>
+      <Section eyebrow={t("Modular expertise", "模組化技術")} title={t("Four technologies. Your starting point.", "四大技術，由你選擇起點。") }>
         <OemTechnologyMap />
       </Section>
       <Section eyebrow={t("Control modes", "操控模式")} title={t("Three ways to drive", "三種操控方式")} alt>

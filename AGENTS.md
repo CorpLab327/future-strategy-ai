@@ -1,7 +1,7 @@
 ## Architecture rules
 
 - Global locale state lives in `LanguageContext`; persist the visitor's English or Traditional Chinese choice so every localized surface stays consistent. Page copy is written inline as paired strings via `useT()` from `src/site/i18n.ts`.
-- The OEM six-module diagram lives in shared `OemTechnologyMap`, with three labels per side, a proportional connector canvas and hover/focus/tap media selection, so home and technology pages share the same accessible showcase.
+- The OEM module diagram lives in shared `OemTechnologyMap`, with a proportional connector canvas and hover/focus/tap selection, so home and technology pages share the same accessible showcase; only inspected, debranded media may be attached to modules.
 - Public pages share `src/site/Layout.tsx` (nav, footer, SEO/JSON-LD) and reusable sections in `src/site/blocks.tsx`, so the arena story stays identical on the homepage and its detail page.
 - Only the routes defined in `App.tsx` exist; any other URL resolves to the homepage so outdated positioning cannot surface.
 - The OEM/ODM surface is themed by the `.theme-oem` class overriding CSS tokens, keeping it visually related but secondary to the arena.
