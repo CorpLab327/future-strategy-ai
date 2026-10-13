@@ -8,7 +8,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
 import Markdown, { extractToc } from "@/blog/Markdown";
 import PostCard, { CatChip } from "@/blog/PostCard";
-import { catSlug, fmtDate, getPostBySlug, isArenaCat, readingTime, relatedPosts } from "@/blog/api";
+import { catSlug, fmtDate, getPostBySlug, readingTime, relatedPosts } from "@/blog/api";
 
 const BlogPost = () => {
   const t = useT();
@@ -27,7 +27,6 @@ const BlogPost = () => {
   const url = `https://www.corporatelab.io/blog/${post.slug}`;
   const toc = extractToc(post.content);
   const enc = encodeURIComponent(url);
-  const arena = isArenaCat(post.category);
   const ld = { "@type": "Article", headline: post.title, description: post.seo_description ?? post.excerpt ?? "", image: post.cover_image_url ?? undefined, datePublished: post.published_at ?? undefined, dateModified: post.updated_at, author: post.author ? { "@type": "Person", name: post.author.name } : undefined, mainEntityOfPage: url, publisher: { "@type": "Organization", name: "Corporate Lab" } };
 
   return (
@@ -70,10 +69,10 @@ const BlogPost = () => {
           </div>
         </div>
 
-        <div className={`mx-auto mt-16 flex max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl p-8 md:flex-row md:items-center sm:p-10 ${arena ? "bg-primary text-primary-foreground" : "theme-oem bg-primary text-primary-foreground"}`}>
-          <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl">{arena ? t("Bring the battlefield to your venue", "把戰場帶到你的場地") : t("Building your own robot?", "想打造自己的機械人？")}</h2>
+        <div className="theme-oem mx-auto mt-16 flex max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl bg-primary p-8 text-primary-foreground md:flex-row md:items-center sm:p-10">
+          <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl">{t("Building your own robot?", "想打造自己的機械人？")}</h2>
           <Button asChild size="lg" variant="secondary" className="rounded-full">
-            <Link to={arena ? "/contact?type=arena-standard" : "/oem-odm#discovery"}>{arena ? t("Get an arena quote", "索取競技場報價") : t("Book an OEM/ODM discovery call", "預約 OEM／ODM 初步洽談")}<ArrowRight /></Link>
+            <Link to="/#discovery">{t("Book an OEM/ODM discovery call", "預約 OEM／ODM 初步洽談")}<ArrowRight /></Link>
           </Button>
         </div>
       </article>
