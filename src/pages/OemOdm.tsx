@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen, Bot, Rocket, Sparkles } from "lucide-react";
 import Page from "@/site/Layout";
 import { useT } from "@/site/i18n";
 import { HeroVideo } from "@/site/HeroVideo";
-import { NdaBadge, PageHero, Section, Tile, reveal } from "@/site/blocks";
+import { NdaBadge, Section, Tile, reveal } from "@/site/blocks";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
 import OemTechnologyMap from "@/site/OemTechnologyMap";
@@ -46,7 +46,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
   );
   return (
 <Page className="theme-oem" title={t("AI Robot OEM & ODM | Corporate Lab", "AI 機械人 OEM 及 ODM｜Corporate Lab")} description={t("Your robot idea, built — engineering, AI software, supply chain and mass production from one team.", "由單一團隊把你的機械人構想變成產品：工程、AI 軟件、供應鏈及量產。")} path={home ? "/" : "/oem-odm"}>
-      <HeroVideo eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("Your robot idea, built", "你的機械人構想，由我們實現")}>
+      <HeroVideo eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("Custom robots, from idea to production.", "訂製機械人，從構想到量產。")}>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Button asChild size="lg" className="rounded-full"><a href="#discovery">{t("Book a discovery call (NDA available)", "預約初步洽談（可簽保密協議）")}<ArrowRight /></a></Button>
           <Button asChild size="lg" variant="outline" className="rounded-full border-hero-foreground/40 bg-transparent text-hero-foreground hover:bg-hero-foreground/10 hover:text-hero-foreground"><Link to="/technology">{t("Our technology", "核心技術")}</Link></Button>
@@ -54,11 +54,21 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
       </HeroVideo>
       <div id="after-hero" />
 
-      <Section eyebrow={t("Modular expertise", "模組化技術")} title={t("Four technologies. Your starting point.", "四大技術，由你選擇起點。")}> 
+      <Section title={t("Build on four core technologies.", "以四大核心技術，打造你的機械人。")}> 
         <OemTechnologyMap />
       </Section>
 
-      <Section eyebrow="ODM vs OEM" title={t("Where you start decides what we do", "你的起點決定我們的分工")}>
+      <Section title={t("From prototype to production line.", "由原型走向生產線。") } alt>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {factoryPhotos.map((src, i) => (
+            <motion.figure {...reveal} key={src} className={`overflow-hidden rounded-xl border border-border ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
+              <img src={src} alt={t("Robot assembly line", "機械人組裝生產線")} loading="lazy" className="h-full min-h-40 w-full object-cover" />
+            </motion.figure>
+          ))}
+        </div>
+      </Section>
+
+      <Section title={t("Your starting point defines our OEM or ODM service.", "你的起點，決定我們的 OEM 或 ODM 分工。") }>
         <div className="overflow-x-auto"><div className="min-w-[640px]">
           <div className="grid grid-cols-6 gap-2">{stages.map((s) => <span key={s} className="rounded-full border border-border py-2 text-center font-mono text-[11px] uppercase">{s}</span>)}</div>
           <div className="mt-4 grid grid-cols-6 gap-2">
@@ -68,7 +78,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         </div></div>
       </Section>
 
-      <Section eyebrow={t("OEM timeline", "OEM 時間表")} title={t("From discovery to production", "由探索到量產")} alt>
+      <Section title={t("Follow a clear path from discovery to production.", "沿清晰的時間表，由探索邁向量產。") } alt>
         <div className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-center">
           {process.map(([p, duration], i) => (
             <Fragment key={p}>
@@ -84,24 +94,14 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         <p className="mt-6 max-w-3xl text-sm text-muted-foreground">{t("Prototype target: approximately 12 weeks. The stages above total 13 weeks if sequential; the project schedule is agreed during discovery.", "原型目標：約 12 週。以上階段若順序進行共需 13 週；項目時間表於探索階段確認。")}</p>
       </Section>
 
-      <Section eyebrow={t("Production", "生產")} title={t("From prototype to production line", "由原型到生產線")} alt>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {factoryPhotos.map((src, i) => (
-            <motion.figure {...reveal} key={src} className={`overflow-hidden rounded-xl border border-border ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
-              <img src={src} alt={t("Robot assembly line", "機械人組裝生產線")} loading="lazy" className="h-full min-h-40 w-full object-cover" />
-            </motion.figure>
-          ))}
-        </div>
-      </Section>
-
-      <Section eyebrow={t("Who we serve", "服務對象")} title={t("Built for builders", "為創造者而設")}>
+      <Section title={t("We build for teams with a robot in mind.", "為心中有機械人構想的團隊而打造。") }>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Tile icon={Rocket} title={t("Startups", "初創企業")} /><Tile icon={Sparkles} title={t("IP brands", "IP 品牌")} />
           <Tile icon={BookOpen} title={t("Education", "教育")} /><Tile icon={Bot} title={t("Service robots", "服務型機械人")} />
         </div>
       </Section>
 
-      <Section eyebrow={t("OEM investment · USD", "OEM 投資 · 美元")} title={t("A clear budget for each phase", "每個階段，預算清晰")} alt>
+      <Section title={t("Plan each phase with a clear budget in USD.", "以美元規劃每個階段的清晰預算。") } alt>
         <div className="grid gap-4 md:grid-cols-3">
           {stairs.map(([n, p, detail], i) => (
             <motion.div {...reveal} key={n} className="rounded-2xl border border-border bg-card p-6">
@@ -118,7 +118,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
 
 
 
-      <Section eyebrow={t("Comparison", "比較")} title={t("The only partner with all five", "唯一五項兼備的伙伴")}>
+      <Section title={t("One partner brings all five capabilities together.", "一個伙伴，集齊五大能力。") }>
         <div className="hidden overflow-hidden rounded-2xl border border-border md:block">
           <table className="w-full text-left text-sm">
             <thead className="bg-card"><tr><th className="p-4" />{cols.map((c, i) => <th key={c} className={`p-4 font-display uppercase ${i === 2 ? "text-primary" : ""}`}>{c}</th>)}</tr></thead>
@@ -137,7 +137,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
 
       <section id="discovery" className="scroll-mt-20 px-5 py-20 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
-          <div><h2 className="font-display text-4xl font-bold uppercase sm:text-5xl">{t("Book a discovery call", "預約初步洽談")}</h2><div className="mt-5"><NdaBadge /></div></div>
+          <div><h2 className="font-display text-4xl font-bold uppercase sm:text-5xl">{t("Start your robot project with a discovery call.", "從初步洽談，展開你的機械人項目。")}</h2><div className="mt-5"><NdaBadge /></div></div>
           <QuoteForm full defaultType="odm" />
         </div>
       </section>
