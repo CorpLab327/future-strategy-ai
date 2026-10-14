@@ -1,7 +1,7 @@
 # OEM service design and commercial terms
 
-- [ ] Complete premium five-stage robot assembly hero with real bilingual labels; inspect half-second frames and provide contact sheet.
-- [ ] Place factory gallery after module expertise; use one-sentence homepage section headings and the requested hero headline.
+- [ ] Complete premium five-stage robot assembly hero with real bilingual labels; inspect half-second frames and provide contact sheet. Blocked by credits: first shot saved as a project asset, joints/armour and final-pose shots not generated; existing hero unchanged.
+- [x] Place factory gallery after module expertise; use one-sentence homepage section headings and the requested hero headline.
 
 - [x] Rebuild About as a bilingual, company-only story with gold SVG illustrations and reduced-motion support.
 - [x] Verify About layout, language switch, reduced motion and OEM closing link.
