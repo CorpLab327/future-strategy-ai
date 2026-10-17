@@ -1,6 +1,7 @@
 # OEM service design and commercial terms
 
-- [ ] Complete premium five-stage robot assembly hero with real bilingual labels; inspect half-second frames and provide contact sheet. Shots A, B and C are saved, but C leaves the chest panels open; its corrected replacement is credit-blocked (about 3.05 credits). Labels, final loop and full frame inspection remain unfinished; existing hero unchanged.
+- [ ] Complete and publish available five-stage assembly hero with real bilingual labels and checked contact sheet; user approved using available shots despite unfinished chest armour.
+- [ ] Address critical file-read findings before publishing, as requested.
 - [x] Place factory gallery after module expertise; use one-sentence homepage section headings and the requested hero headline.
 
 - [x] Rebuild About as a bilingual, company-only story with gold SVG illustrations and reduced-motion support.
