@@ -8,6 +8,13 @@
       "when": 1791437965588,
       "tag": "0000_blog_cms",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792206920714,
+      "tag": "0001_restrict_blog_image_reads_to_admins",
+      "breakpoints": true
     }
   ]
 }
