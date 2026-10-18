@@ -1,6 +1,6 @@
 # OEM service design and commercial terms
 
-- [ ] Complete and publish available five-stage assembly hero with real bilingual labels and checked contact sheet; user approved using available shots despite unfinished chest armour.
+- [ ] Replace the homepage video with the client's verbatim live BlueprintHeroAnimation, preserve all existing headline/buttons/content, add Manrope 600/700, verify motion and still fallback, then publish.
 - [ ] Address critical file-read findings before publishing, as requested.
 - [x] Place factory gallery after module expertise; use one-sentence homepage section headings and the requested hero headline.
 
