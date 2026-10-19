@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useT } from "./i18n";
-import arenaHero from "@/assets/arena-event.jpg.asset.json";
+import oemCover from "@/assets/oem-blueprint-cover.jpg.asset.json";
 
 export const ORG_LD = {
   "@type": "Organization",
@@ -102,9 +102,9 @@ const setTag = (attr: "name" | "property", key: string, content: string) => {
   el.content = content;
 };
 
-const Page = ({ title, description, path, children, jsonLd = [], image = arenaHero.url, className = "", type = "website", noindex = false }: PageProps) => {
+const Page = ({ title, description, path, children, jsonLd = [], image = oemCover.url, className = "", type = "website", noindex = false }: PageProps) => {
   useEffect(() => {
-    const img = image.startsWith("http") ? image : `${window.location.origin}${image}`;
+    const img = image.startsWith("http") ? image : `https://www.corporatelab.io${image}`;
     setTag("property", "og:image", img);
     setTag("property", "og:url", `https://www.corporatelab.io${path}`);
     setTag("name", "twitter:card", "summary_large_image");
