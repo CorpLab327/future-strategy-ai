@@ -1,5 +1,7 @@
 # OEM service design and commercial terms
 
+- [ ] Rebuild only Robots as a bilingual five-chapter scroll story with pinned visuals, mobile chapter visuals, journey strip and enquiry form; verify chapter changes, reduced motion and enquiry navigation.
+
 - [x] Replace outdated battlefield search/link-preview metadata and old cover with the current OEM/ODM identity and blueprint robot; live update requires publishing.
 
 - [ ] Replace the homepage video with the client's verbatim live BlueprintHeroAnimation, preserve all existing headline/buttons/content, add Manrope 600/700, verify motion and still fallback, then publish.
