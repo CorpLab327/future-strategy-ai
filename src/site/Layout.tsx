@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowRight, Languages, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
+import { SITE_ORIGIN } from "@/site/seoRoutes";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useT } from "./i18n";
 import oemCover from "@/assets/oem-blueprint-cover.jpg.asset.json";
@@ -94,7 +95,7 @@ const Footer = () => {
   );
 };
 
-interface PageProps { title: string; description: string; path: string; children: ReactNode; jsonLd?: object[]; image?: string; className?: string; type?: string; noindex?: boolean; }
+interface PageProps { title: string; description: string; path: string; children: ReactNode; jsonLd?: object[]; image?: string; className?: string; type?: string; noindex?: boolean; noCanonical?: boolean; }
 
 const setTag = (attr: "name" | "property", key: string, content: string) => {
   let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
@@ -102,20 +103,24 @@ const setTag = (attr: "name" | "property", key: string, content: string) => {
   el.content = content;
 };
 
-const Page = ({ title, description, path, children, jsonLd = [], image = oemCover.url, className = "", type = "website", noindex = false }: PageProps) => {
+const Page = ({ title, description, path, children, jsonLd = [], image = oemCover.url, className = "", type = "website", noindex = false, noCanonical = false }: PageProps) => {
   useEffect(() => {
-    const img = image.startsWith("http") ? image : `https://www.corporatelab.io${image}`;
+    const img = image.startsWith("http") ? image : `${SITE_ORIGIN}${image}`;
     setTag("property", "og:image", img);
-    setTag("property", "og:url", `https://www.corporatelab.io${path}`);
+    if (noCanonical) {
+      document.querySelector('meta[property="og:url"]')?.remove();
+    } else {
+      setTag("property", "og:url", `${SITE_ORIGIN}${path}`);
+    }
     setTag("name", "twitter:card", "summary_large_image");
     setTag("name", "twitter:title", title);
     setTag("name", "twitter:description", description);
     setTag("name", "twitter:image", img);
     setTag("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
-  }, [image, path, title, description, noindex]);
+  }, [image, path, title, description, noindex, noCanonical]);
   return (
     <div className={`min-h-screen bg-background text-foreground ${className}`}>
-      <SEOHead title={title} description={description} path={path} type={type} jsonLd={{ "@context": "https://schema.org", "@graph": [ORG_LD, ...jsonLd] }} />
+      <SEOHead title={title} description={description} path={path} type={type} noCanonical={noCanonical} jsonLd={{ "@context": "https://schema.org", "@graph": [ORG_LD, ...jsonLd] }} />
       <Nav />
       <main className={path === "/" ? "" : "pt-16"}>{children}</main>
       <Footer />
