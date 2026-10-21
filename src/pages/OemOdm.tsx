@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Bot, Rocket, Sparkles } from "lucide-react";
 import Page from "@/site/Layout";
+import { SEO_ROUTES } from "@/site/seoRoutes";
 import { useT } from "@/site/i18n";
 import { HeroVideo } from "@/site/HeroVideo";
 import { NdaBadge, Section, Tile, reveal } from "@/site/blocks";

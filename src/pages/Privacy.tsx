@@ -1,4 +1,5 @@
 import Page from "@/site/Layout";
+import { SEO_ROUTES } from "@/site/seoRoutes";
 import { useT } from "@/site/i18n";
 import { PageHero } from "@/site/blocks";
 

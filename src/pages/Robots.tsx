@@ -64,7 +64,7 @@ export default function Robots() {
   ];
   const icons = [Lightbulb, Pencil, Bot, Factory, PackageCheck];
   const timings = [t("Quote in 5 days", "5 天內報價"), t("2 + 3 weeks", "2 + 3 週"), t("~12 weeks", "約 12 週"), t("4 + 8 weeks", "4 + 8 週"), t("450+ stores", "450+ 間店舖")];
-  return <Page title={t("From idea to market | Corporate Lab", "由構想到市場｜Corporate Lab")} description={t("How we take a robot from an idea to a sketch, a prototype, mass production and the market.", "我們如何把機械人由構想、草圖、原型、量產帶到市場。")} path="/robots" image={storyShareImage} className={`robots-story ${still ? "robots-story-still" : ""}`}>
+  return <Page title={t(SEO_ROUTES["/robots"].title, "由構想到市場｜Corporate Lab")} description={t(SEO_ROUTES["/robots"].description, "我們如何把機械人由構想、草圖、原型、量產帶到市場。")} path="/robots" image={SEO_ROUTES["/robots"].image} className={`robots-story ${still ? "robots-story-still" : ""}`}>
     <section className="story-hero">
       <div className="story-hero-art" aria-hidden="true"><StoryRobotArt hero /></div>
       <div className="story-hero-inner">

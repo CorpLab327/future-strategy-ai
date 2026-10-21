@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Page from "@/site/Layout";
+import { SEO_ROUTES } from "@/site/seoRoutes";
 import { BlueprintRobot, CircuitArt, DeltaMap, MissionArt, TimelineArt, ValueArt, VisionArt } from "@/site/AboutArt";
 import { useT } from "@/site/i18n";
 

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Activity, Cog, Eye, Hand, Radio, ScanFace, Wrench, Zap } from "lucide-react";
 import OemTechnologyMap from "@/site/OemTechnologyMap";
 import Page from "@/site/Layout";
+import { SEO_ROUTES } from "@/site/seoRoutes";
 import { useT } from "@/site/i18n";
 import { PageHero, Section, Tile, reveal } from "@/site/blocks";
 
