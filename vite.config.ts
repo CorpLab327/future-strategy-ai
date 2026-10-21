@@ -87,7 +87,7 @@ export default defineConfig(({ mode }) => {
         overlay: false,
       },
     },
-    plugins: [react(), mode === "development" && componentTagger(), blogFeeds(env)].filter(Boolean),
+    plugins: [react(), mode === "development" && componentTagger(), blogFeeds(env), staticRouteHeads()].filter(Boolean),
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),
