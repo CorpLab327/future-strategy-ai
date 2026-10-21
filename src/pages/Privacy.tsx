@@ -10,7 +10,7 @@ const Privacy = () => {
     t("To access, correct or delete your data, email info@corporatelab.io.", "如需查閱、更正或刪除資料，請電郵 info@corporatelab.io。"),
   ];
   return (
-    <Page title={t("Privacy Policy | Corporate Lab", "私隱政策｜Corporate Lab")} description={t("How Corporate Lab handles your personal data.", "Corporate Lab 如何處理你的個人資料。")} path="/privacy">
+    <Page title={t(SEO_ROUTES["/privacy"].title, "私隱政策｜Corporate Lab")} description={t(SEO_ROUTES["/privacy"].description, "Corporate Lab 如何處理你的個人資料。")} path="/privacy">
       <PageHero eyebrow={t("Legal", "法律")} title={t("Privacy policy", "私隱政策")} />
       <section className="px-5 pb-24 lg:px-8">
         <ul className="mx-auto max-w-3xl space-y-4 text-muted-foreground">{items.map((i) => <li key={i}>{i}</li>)}</ul>
