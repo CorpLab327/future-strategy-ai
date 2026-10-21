@@ -1,5 +1,8 @@
 # OEM service design and commercial terms
 
+- [x] SEO fixes: per-route static heads emitted at build from `seoRoutes.ts`, real noindex 404 page, fixed canonical host, sitemap category filtering + lastmod, `lang="zh-Hant"` for Chinese; verified via production build and preview (live URL updates on next publish).
+
+
 - [ ] Rebuild only Robots as a bilingual five-chapter scroll story with pinned visuals, mobile chapter visuals, journey strip and enquiry form; verify chapter changes, reduced motion and enquiry navigation.
 
 - [x] Replace outdated battlefield search/link-preview metadata and old cover with the current OEM/ODM identity and blueprint robot; live update requires publishing.
