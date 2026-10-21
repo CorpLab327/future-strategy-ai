@@ -9,7 +9,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     window.localStorage.getItem("corporate-lab-language") === "zh-HK" ? "zh-HK" : "en",
   );
   useEffect(() => {
-    document.documentElement.lang = language === "zh-HK" ? "zh-Hant-HK" : "en";
+    document.documentElement.lang = language === "zh-HK" ? "zh-Hant" : "en";
     window.localStorage.setItem("corporate-lab-language", language);
   }, [language]);
   const value = useMemo(() => ({ language, toggleLanguage: () => setLanguage((current) => current === "en" ? "zh-HK" : "en") }), [language]);
