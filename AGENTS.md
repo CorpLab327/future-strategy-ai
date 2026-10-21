@@ -6,7 +6,8 @@
 - About uses page-scoped semantic tokens and dedicated SVG illustrations in `AboutArt`, with reduced-motion-safe animation, to isolate its editorial identity from the shared site theme; Arena links must target the separate project, not an internal fallback route.
 - The OEM module diagram lives in shared `OemTechnologyMap`, with a proportional connector canvas and hover/focus/tap selection, so home and technology pages share the same accessible showcase; only inspected, debranded media may be attached to modules.
 - Public pages share `src/site/Layout.tsx` (nav, footer, SEO/JSON-LD) and reusable sections in `src/site/blocks.tsx`, so the arena story stays identical on the homepage and its detail page.
-- Only the routes defined in `App.tsx` exist; any other URL resolves to the homepage so outdated positioning cannot surface.
+- Only the routes defined in `App.tsx` exist; any other URL renders the `NotFound` page with `noindex, nofollow` and no canonical, so unknown paths never pass as the homepage.
+- Per-route SEO metadata lives in `src/site/seoRoutes.ts` (single source of truth, English values); pages pass it to `Page`, and the `staticRouteHeads` build plugin in `vite.config.ts` emits `dist/<route>/index.html` with each route's head so crawlers and link previews see per-route metadata without SSR. Canonicals and og:url always use the `SITE_ORIGIN` constant, never `window.location.origin`.
 - The OEM/ODM surface is themed by the `.theme-oem` class overriding CSS tokens, keeping it visually related but secondary to the arena.
 - Blog content lives in the `posts`/`authors` tables; public reads are limited by RLS to published posts whose publish date has passed, and writes require the `admin` role in `user_roles` (checked via `has_role`).
 - Blog images go to the private `blog-images` bucket and are referenced by long-lived signed URLs, because the workspace blocks public buckets.

@@ -16,6 +16,7 @@ import AdminEditor from "./pages/admin/AdminEditor";
 import { RequireAdmin } from "./blog/admin";
 import { Navigate } from "react-router-dom";
 import Privacy from "./pages/Privacy";
+import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
 import { LanguageProvider } from "./contexts/LanguageContext";
 
@@ -44,7 +45,7 @@ const App = () => (
             <Route path="/admin/posts/:id" element={<RequireAdmin><AdminEditor /></RequireAdmin>} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
-            <Route path="*" element={<OemOdm home />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
       </TooltipProvider>

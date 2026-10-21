@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 import Page from "@/site/Layout";
+import { SEO_ROUTES } from "@/site/seoRoutes";
 import { useT } from "@/site/i18n";
 import { PageHero } from "@/site/blocks";
 import { Button } from "@/components/ui/button";
@@ -30,8 +31,8 @@ const Blog = () => {
   const chip = (active: boolean) => `rounded-full border px-4 py-2 text-sm transition-colors ${active ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground"}`;
 
   return (
-    <Page title={category ? `${category} | Corporate Lab Blog` : t("Blog – Robot Arena & Robotics Insights | Corporate Lab", "文章－機械人競技場及機械人洞察｜Corporate Lab")}
-      description={category ? `${category} articles from Corporate Lab.` : t("Insights on robot arenas, venues, robotics engineering and AI from the team behind GANKER and GEIO.", "來自 GANKER 及 GEIO 團隊的競技場、場地營運、機械人工程及 AI 洞察。")} path={path}>
+    <Page title={category ? `${category} | Corporate Lab Blog` : t(SEO_ROUTES["/blog"].title, "文章－機械人競技場及機械人洞察｜Corporate Lab")}
+      description={category ? `${category} articles from Corporate Lab.` : t(SEO_ROUTES["/blog"].description, "來自 GANKER 及 GEIO 團隊的競技場、場地營運、機械人工程及 AI 洞察。")} path={path}>
       <PageHero eyebrow={t("Blog", "文章")} title={category ?? t("Insights from the arena", "來自競技場的洞察")} />
       <section className="px-5 pb-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
