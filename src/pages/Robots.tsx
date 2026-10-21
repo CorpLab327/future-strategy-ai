@@ -6,7 +6,8 @@ import { useT } from "@/site/i18n";
 import { AsSeenOn, NdaBadge } from "@/site/blocks";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
-import { RobotsStoryVisual, StoryRobotArt, storyShareImage } from "@/site/RobotsStoryVisual";
+import { RobotsStoryVisual, StoryRobotArt } from "@/site/RobotsStoryVisual";
+import { SEO_ROUTES } from "@/site/seoRoutes";
 import { ROBOT_JOURNEY as journey } from "@/site/robotsStory";
 
 export default function Robots() {
