@@ -39,6 +39,43 @@ const blogFeeds = (env: Record<string, string>): Plugin => ({
   },
 });
 
+/**
+ * Emits dist/<route>/index.html for each public static route, with that route's
+ * title, description, canonical and og/twitter tags swapped into the built HTML,
+ * so crawlers and link previews see per-route heads without SSR.
+ * Body content is untouched — React remains the only content source.
+ */
+const staticRouteHeads = (): Plugin => ({
+  name: "static-route-heads",
+  apply: "build",
+  closeBundle() {
+    const dist = path.resolve(__dirname, "dist");
+    const templatePath = path.join(dist, "index.html");
+    if (!fs.existsSync(templatePath)) return;
+    const template = fs.readFileSync(templatePath, "utf8");
+    const setMeta = (html: string, attr: string, key: string, value: string) =>
+      html.replace(new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(")`), `$1${esc(value)}$2`);
+    for (const [route, meta] of Object.entries(SEO_ROUTES)) {
+      if (route === "/") continue;
+      const url = `${SITE}${route}`;
+      const img = meta.image.startsWith("http") ? meta.image : `${SITE}${meta.image}`;
+      let html = template.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
+      html = setMeta(html, "name", "description", meta.description);
+      html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
+      html = setMeta(html, "property", "og:title", meta.title);
+      html = setMeta(html, "property", "og:description", meta.description);
+      html = setMeta(html, "property", "og:url", url);
+      html = setMeta(html, "property", "og:image", img);
+      html = setMeta(html, "name", "twitter:title", meta.title);
+      html = setMeta(html, "name", "twitter:description", meta.description);
+      html = setMeta(html, "name", "twitter:image", img);
+      const dir = path.join(dist, route);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, "index.html"), html);
+    }
+  },
+});
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
