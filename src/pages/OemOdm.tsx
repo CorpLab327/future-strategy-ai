@@ -46,7 +46,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
     </div>
   );
   return (
-<Page className="theme-oem" title={t(SEO_ROUTES["/"].title, "AI 機械人 OEM 及 ODM｜Corporate Lab")} description={t(SEO_ROUTES["/"].description, "由單一團隊把你的機械人構想變成產品：工程、AI 軟件、供應鏈及量產。")} path={home ? "/" : "/oem-odm"}>
+<Page className="theme-oem" title={t(SEO_ROUTES["/"].title, "AI 機械人 OEM 及 ODM｜Corporate Lab")} description={t(SEO_ROUTES["/"].description, "Corporate Lab 為品牌及場地設計、工程開發並製造度身訂造的 AI 機械人——由概念、原型到量產的一站式 OEM／ODM 服務。")} path={home ? "/" : "/oem-odm"}>
       <HeroVideo eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("Custom robots, from idea to production.", "訂製機械人，從構想到量產。")}>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Button asChild size="lg" className="rounded-full"><a href="#discovery">{t("Book a discovery call (NDA available)", "預約初步洽談（可簽保密協議）")}<ArrowRight /></a></Button>

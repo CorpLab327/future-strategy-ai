@@ -19,32 +19,32 @@ export interface SeoRoute {
 export const SEO_ROUTES: Record<string, SeoRoute> = {
   "/": {
     title: "AI Robot OEM & ODM | Corporate Lab",
-    description: "Your robot idea, built — engineering, AI software, supply chain and mass production from one team.",
+    description: "Corporate Lab designs, engineers and manufactures custom AI robots for brands and venues — OEM/ODM from concept and prototype to mass production.",
     image: oemCover.url,
   },
   "/robots": {
     title: "From idea to market | Corporate Lab",
-    description: "How we take a robot from an idea to a sketch, a prototype, mass production and the market.",
+    description: "See how Corporate Lab turns a robot idea into a sketch, a prototype and a mass-produced product ready for the market.",
     image: robotsShare.url,
   },
   "/technology": {
     title: "Core Technology | Corporate Lab",
-    description: "Robot control, communication, integrated joints and skeletal structure for your OEM/ODM project.",
+    description: "The four core technologies behind our custom robots: robot control, communication, integrated joints and skeletal structure.",
     image: oemCover.url,
   },
   "/about": {
     title: "About Corporate Lab | Engineers first. Robots that ship.",
-    description: "Corporate Lab is a Hong Kong robotics company. We design, build and manufacture AI robots for venues and for brands that want a robot of their own.",
+    description: "Corporate Lab is a Hong Kong robotics company that designs, builds and manufactures AI robots for venues and brands that want a robot of their own.",
     image: oemCover.url,
   },
   "/blog": {
-    title: "Blog – Robot Arena & Robotics Insights | Corporate Lab",
-    description: "Insights on robot arenas, venues, robotics engineering and AI from the team behind GANKER and GEIO.",
+    title: "Blog – Robotics Insights | Corporate Lab",
+    description: "Insights on robotics engineering, AI and bringing custom robots from idea to market, from the Corporate Lab team.",
     image: oemCover.url,
   },
   "/contact": {
     title: "Contact – Start Your Robot Project | Corporate Lab",
-    description: "Start an OEM/ODM robot project with the team behind GANKER and GEIO.",
+    description: "Tell us about your robot idea — Corporate Lab handles design, engineering and manufacturing as your OEM/ODM partner.",
     image: oemCover.url,
   },
   "/privacy": {
