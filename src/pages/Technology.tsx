@@ -9,7 +9,7 @@ import { PageHero, Section, Tile, reveal } from "@/site/blocks";
 const Technology = () => {
   const t = useT();
   return (
-    <Page title={t(SEO_ROUTES["/technology"].title, "核心技術｜Corporate Lab")} description={t(SEO_ROUTES["/technology"].description, "機器人控制、通訊、一體化關節及骨架結構，支援你的 OEM／ODM 項目。")} path="/technology">
+    <Page title={t(SEO_ROUTES["/technology"].title, "核心技術｜Corporate Lab")} description={t(SEO_ROUTES["/technology"].description, "我們度身訂造機械人背後的四項核心技術：機器人控制、通訊、一體化關節及骨架結構。")} path="/technology">
       <PageHero eyebrow={t("Technology", "核心技術")} title={t("Core technology we own — not buy", "核心技術，自有而非外購")} />
       <Section eyebrow={t("Three technology pillars", "三大技術支柱")} title={t("Motion. Connection. Interaction.", "動作、連接、互動。") }>
         <div className="grid gap-4 md:grid-cols-3">

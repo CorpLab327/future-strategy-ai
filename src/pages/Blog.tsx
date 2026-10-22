@@ -32,7 +32,7 @@ const Blog = () => {
 
   return (
     <Page title={category ? `${category} | Corporate Lab Blog` : t(SEO_ROUTES["/blog"].title, "文章－機械人競技場及機械人洞察｜Corporate Lab")}
-      description={category ? `${category} articles from Corporate Lab.` : t(SEO_ROUTES["/blog"].description, "來自 GANKER 及 GEIO 團隊的競技場、場地營運、機械人工程及 AI 洞察。")} path={path}>
+      description={category ? `${category} articles from Corporate Lab.` : t(SEO_ROUTES["/blog"].description, "Corporate Lab 團隊分享機械人工程、AI，以及如何把度身訂造機械人由構想帶到市場的洞察。")} path={path}>
       <PageHero eyebrow={t("Blog", "文章")} title={category ?? t("Insights from the arena", "來自競技場的洞察")} />
       <section className="px-5 pb-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
