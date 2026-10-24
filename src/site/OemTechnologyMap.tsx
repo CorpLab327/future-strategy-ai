@@ -98,17 +98,18 @@ function HumanoidVector({ activePart }: { activePart: number | null }) {
 
 export default function OemTechnologyMap() {
   const t = useT();
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number>(0);
+  const [hovered, setHovered] = useState(false);
   const modules: { name: string; media: { type: "video" | "image"; src: string; focus?: string } }[] = [
     { name: t("Robot control", "機器人控制"), media: { type: "video", src: robotControlVideo.url, focus: "center 78%" } },
     { name: t("Communication", "通訊"), media: { type: "video", src: communicationVideo.url } },
     { name: t("Integrated joints", "一體化關節"), media: { type: "image", src: jointsImage.url } },
     { name: t("Skeletal structure", "骨架結構"), media: { type: "image", src: skeletonImage.url } },
   ];
-  const active = selected === null ? null : modules[selected];
+  const active = modules[selected];
   return (
     <div>
-      <div className="oem-tech-map" onMouseLeave={() => setSelected(null)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setSelected(null); }}>
+      <div className="oem-tech-map" onMouseLeave={() => { setSelected(0); setHovered(false); }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) { setSelected(0); setHovered(false); } }}>
         <svg className="oem-tech-lines text-primary" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
           <g fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke">
             <path d="M280 300 H345 L480 220 M280 700 H345 L480 720 M720 300 H655 L545 550 M720 700 H655 L520 340" />
