@@ -27,7 +27,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
     [t("Pilot run", "試產"), t("8 weeks", "8 週")], [t("Mass production", "量產"), t("Quoted separately", "另行報價")],
   ];
   const stairs: [string, string, string][] = [
-    [t("Design → Prototype", "設計 → 原型"), "USD 300,000–500,000", t("OEM design and prototype development", "OEM 設計及原型開發")],
+    [t("0 → Design complete → First prototype shipped", "由零 → 完成設計 → 寄出第一台原型機"), t("From USD 78,000", "USD 78,000 起"), t("Integrated hardware and software development to a working prototype", "軟硬一體化開發，直至完成可運作的原型機")],
     [t("Validate → Pilot run", "驗證 → 試產"), "USD 500,000–700,000", t("Validation, pilot run and mass-production readiness", "驗證、試產及量產準備")],
     [t("OEM Production", "OEM 生產"), t("Quoted separately", "另行報價"), t("First run: MOQ 50 units · Subsequent runs: MOQ 200 units", "首批最低訂量：50 件 · 後續批次最低訂量：200 件")],
   ];
@@ -39,15 +39,10 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
     [t("Hong Kong contracts & IP terms", "香港合約及知識產權條款"), t("Rarely", "甚少"), t("Sometimes", "有時"), t("Yes", "有")],
   ];
   const cols = [t("Typical factory", "一般工廠"), t("Design studio", "設計工作室"), "Corporate Lab"];
-  const cta = (
-    <div className="mt-8 flex flex-wrap items-center gap-4">
-      <Button asChild size="lg" className="rounded-full"><a href="#discovery">{t("Book a discovery call (NDA available)", "預約初步洽談（可簽保密協議）")}<ArrowRight /></a></Button>
-      <NdaBadge />
-    </div>
-  );
   return (
 <Page className="theme-oem" title={t(SEO_ROUTES["/"].title, "AI 機械人 OEM 及 ODM｜Corporate Lab")} description={t(SEO_ROUTES["/"].description, "Corporate Lab 為品牌及場地設計、工程開發並製造度身訂造的 AI 機械人——由概念、原型到量產的一站式 OEM／ODM 服務。")} path={home ? "/" : "/oem-odm"}>
       <HeroVideo eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("Custom robots, from idea to production.", "訂製機械人，從構想到量產。")}>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-hero-foreground/80">{t("Integrated hardware and software development with in-house prototype production — we cut your R&D cycle and deliver your first prototype faster.", "軟硬一體化開發，配合自家原型機生產——大幅縮短你的研發週期，以最快速度完成原型機。")}</p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Button asChild size="lg" className="rounded-full"><a href="#discovery">{t("Book a discovery call (NDA available)", "預約初步洽談（可簽保密協議）")}<ArrowRight /></a></Button>
           <Button asChild size="lg" variant="outline" className="rounded-full border-hero-foreground/40 bg-transparent text-hero-foreground hover:bg-hero-foreground/10 hover:text-hero-foreground"><Link to="/technology">{t("Our technology", "核心技術")}</Link></Button>
@@ -55,8 +50,38 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
       </HeroVideo>
       <div id="after-hero" />
 
-      <Section title={t("Build on four core technologies.", "以四大核心技術，打造你的機械人。")}> 
+      <Section title={t("Build on four core technologies.", "以四大核心技術，打造你的機械人。")}>
         <OemTechnologyMap />
+      </Section>
+
+      <Section title={t("From zero to your first prototype — from USD 78,000.", "由零到第一台原型機——USD 78,000 起。")} alt>
+        <div className="grid gap-4 md:grid-cols-3">
+          {stairs.map(([n, p, detail], i) => (
+            <motion.div {...reveal} key={n} className="rounded-2xl border border-border bg-card p-6">
+              <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+              <p className="mt-2 font-display text-2xl font-bold uppercase">{n}</p>
+              <p className="mt-4 text-lg font-medium text-primary">{p}</p>
+              <p className="mt-3 text-sm text-muted-foreground">{detail}</p>
+            </motion.div>
+          ))}
+        </div>
+        <p className="mt-5 text-sm text-muted-foreground">{t("All prices in USD. Production unit pricing, individual modules and ODM projects are quoted separately.", "所有價格以美元計算。生產單價、個別模組及 ODM 項目另行報價。")}</p>
+      </Section>
+
+      <Section title={t("Follow a clear path from discovery to production.", "沿清晰的時間表，由探索邁向量產。") }>
+        <div className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-center">
+          {process.map(([p, duration], i) => (
+            <Fragment key={p}>
+              <motion.div {...reveal} className="flex-1 rounded-2xl border border-border bg-card p-4 text-center">
+                <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span><p className="mt-1 font-display text-lg font-bold uppercase">{p}</p>
+                 <p className="mt-3 text-sm font-medium text-primary">{duration}</p>
+              </motion.div>
+              {i < 5 && <span title="Go / no-go" className="mx-auto h-4 w-4 shrink-0 rotate-45 border-2 border-primary bg-background" />}
+            </Fragment>
+          ))}
+        </div>
+        <p className="mt-4 flex items-center gap-2 font-mono text-xs uppercase text-muted-foreground"><span className="h-3 w-3 rotate-45 border-2 border-primary" />{t("Go / no-go gate", "通過／停止關卡")}</p>
+        <p className="mt-6 max-w-3xl text-sm text-muted-foreground">{t("Prototype target: approximately 12 weeks. The stages above total 13 weeks if sequential; the project schedule is agreed during discovery.", "原型目標：約 12 週。以上階段若順序進行共需 13 週；項目時間表於探索階段確認。")}</p>
       </Section>
 
       <Section title={t("From prototype to production line.", "由原型走向生產線。") } alt>
@@ -79,45 +104,12 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         </div></div>
       </Section>
 
-      <Section title={t("Follow a clear path from discovery to production.", "沿清晰的時間表，由探索邁向量產。") } alt>
-        <div className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-center">
-          {process.map(([p, duration], i) => (
-            <Fragment key={p}>
-              <motion.div {...reveal} className="flex-1 rounded-2xl border border-border bg-card p-4 text-center">
-                <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span><p className="mt-1 font-display text-lg font-bold uppercase">{p}</p>
-                 <p className="mt-3 text-sm font-medium text-primary">{duration}</p>
-              </motion.div>
-              {i < 5 && <span title="Go / no-go" className="mx-auto h-4 w-4 shrink-0 rotate-45 border-2 border-primary bg-background" />}
-            </Fragment>
-          ))}
-        </div>
-        <p className="mt-4 flex items-center gap-2 font-mono text-xs uppercase text-muted-foreground"><span className="h-3 w-3 rotate-45 border-2 border-primary" />{t("Go / no-go gate", "通過／停止關卡")}</p>
-        <p className="mt-6 max-w-3xl text-sm text-muted-foreground">{t("Prototype target: approximately 12 weeks. The stages above total 13 weeks if sequential; the project schedule is agreed during discovery.", "原型目標：約 12 週。以上階段若順序進行共需 13 週；項目時間表於探索階段確認。")}</p>
-      </Section>
-
-      <Section title={t("We build for teams with a robot in mind.", "為心中有機械人構想的團隊而打造。") }>
+      <Section title={t("We build for teams with a robot in mind.", "為心中有機械人構想的團隊而打造。") } alt>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Tile icon={Rocket} title={t("Startups", "初創企業")} /><Tile icon={Sparkles} title={t("IP brands", "IP 品牌")} />
           <Tile icon={BookOpen} title={t("Education", "教育")} /><Tile icon={Bot} title={t("Service robots", "服務型機械人")} />
         </div>
       </Section>
-
-      <Section title={t("Plan each phase with a clear budget in USD.", "以美元規劃每個階段的清晰預算。") } alt>
-        <div className="grid gap-4 md:grid-cols-3">
-          {stairs.map(([n, p, detail], i) => (
-            <motion.div {...reveal} key={n} className="rounded-2xl border border-border bg-card p-6">
-              <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
-              <p className="mt-2 font-display text-2xl font-bold uppercase">{n}</p>
-              <p className="mt-4 text-lg font-medium text-primary">{p}</p>
-              <p className="mt-3 text-sm text-muted-foreground">{detail}</p>
-            </motion.div>
-          ))}
-        </div>
-        <p className="mt-5 text-sm text-muted-foreground">{t("All prices in USD. Production unit pricing, individual modules and ODM projects are quoted separately.", "所有價格以美元計算。生產單價、個別模組及 ODM 項目另行報價。")}</p>
-      </Section>
-
-
-
 
       <Section title={t("One partner brings all five capabilities together.", "一個伙伴，集齊五大能力。") }>
         <div className="hidden overflow-hidden rounded-2xl border border-border md:block">

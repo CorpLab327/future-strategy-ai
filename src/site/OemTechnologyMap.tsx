@@ -98,37 +98,36 @@ function HumanoidVector({ activePart }: { activePart: number | null }) {
 
 export default function OemTechnologyMap() {
   const t = useT();
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number>(0);
+  const [hovered, setHovered] = useState(false);
   const modules: { name: string; media: { type: "video" | "image"; src: string; focus?: string } }[] = [
     { name: t("Robot control", "機器人控制"), media: { type: "video", src: robotControlVideo.url, focus: "center 78%" } },
     { name: t("Communication", "通訊"), media: { type: "video", src: communicationVideo.url } },
     { name: t("Integrated joints", "一體化關節"), media: { type: "image", src: jointsImage.url } },
     { name: t("Skeletal structure", "骨架結構"), media: { type: "image", src: skeletonImage.url } },
   ];
-  const active = selected === null ? null : modules[selected];
+  const active = modules[selected];
   return (
     <div>
-      <div className="oem-tech-map" onMouseLeave={() => setSelected(null)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setSelected(null); }}>
+      <div className="oem-tech-map" onMouseLeave={() => { setSelected(0); setHovered(false); }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) { setSelected(0); setHovered(false); } }}>
         <svg className="oem-tech-lines text-primary" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
           <g fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke">
             <path d="M280 300 H345 L480 220 M280 700 H345 L480 720 M720 300 H655 L545 550 M720 700 H655 L520 340" />
           </g>
           <g fill="currentColor">{[[480,220],[480,720],[545,550],[520,340]].map(([cx,cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="4" />)}</g>
         </svg>
-        <figure className={`oem-tech-robot ${active ? "oem-tech-robot-split" : ""}`}>
-          <HumanoidVector activePart={selected} />
+        <figure className={`oem-tech-robot ${hovered ? "oem-tech-robot-split" : ""}`}>
+          <HumanoidVector activePart={hovered ? selected : null} />
         </figure>
-        {active && (
-          <figure key={active.media.src} className="oem-tech-showcase overflow-hidden rounded-xl border border-primary/30 bg-background shadow-lg">
-            {active.media.type === "video" ? (
-              <video src={active.media.src} className="h-full w-full object-cover" style={{ objectPosition: active.media.focus ?? "center" }} autoPlay muted loop playsInline preload="auto" aria-label={active.name} />
-            ) : (
-              <img src={active.media.src} alt={active.name} className="h-full w-full object-contain" />
-            )}
-          </figure>
-        )}
+        <figure key={active.media.src} className={`oem-tech-showcase overflow-hidden rounded-xl border border-primary/30 bg-background shadow-lg ${hovered ? "oem-tech-showcase-hover" : ""}`}>
+          {active.media.type === "video" ? (
+            <video src={active.media.src} className="h-full w-full object-cover" style={{ objectPosition: active.media.focus ?? "center" }} autoPlay muted loop playsInline preload="auto" aria-label={active.name} />
+          ) : (
+            <img src={active.media.src} alt={active.name} className="h-full w-full object-contain" />
+          )}
+        </figure>
         {modules.map(({ name }, i) => (
-          <Button key={name} variant="ghost" aria-pressed={selected === i} onMouseEnter={() => setSelected(i)} onFocus={() => setSelected(i)} onClick={() => setSelected(i)} className={`oem-tech-node oem-tech-node-${i} h-auto justify-start gap-3 whitespace-normal rounded-none border px-4 py-5 text-left hover:bg-primary/5 hover:text-primary ${selected === i ? "border-primary bg-primary/5 text-primary" : "border-border bg-background text-foreground"}`}>
+          <Button key={name} variant="ghost" aria-pressed={selected === i} onMouseEnter={() => { setSelected(i); setHovered(true); }} onFocus={() => { setSelected(i); setHovered(true); }} onClick={() => { setSelected(i); setHovered(true); }} className={`oem-tech-node oem-tech-node-${i} h-auto justify-start gap-3 whitespace-normal rounded-none border px-4 py-5 text-left hover:bg-primary/5 hover:text-primary ${selected === i ? "border-primary bg-primary/5 text-primary" : "border-border bg-background text-foreground"}`}>
             <span className="shrink-0 font-mono text-xs text-primary">0{i + 1}</span>
             <span className="oem-tech-node-label font-display">{name}</span>
           </Button>
