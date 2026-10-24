@@ -55,12 +55,14 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
       </Section>
 
       <Section title={t("From zero to your first prototype — from USD 78,000.", "由零到第一台原型機——USD 78,000 起。")} alt>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           {stairs.map(([n, p, detail], i) => (
-            <motion.div {...reveal} key={n} className="rounded-2xl border border-border bg-card p-6">
+            <motion.div {...reveal} key={n} className={i === 0
+              ? "rounded-2xl border-2 border-primary bg-primary/5 p-8 md:col-span-2"
+              : "rounded-2xl border border-border bg-card p-6"}>
               <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
-              <p className="mt-2 font-display text-2xl font-bold uppercase">{n}</p>
-              <p className="mt-4 text-lg font-medium text-primary">{p}</p>
+              <p className={`mt-2 font-display font-bold uppercase ${i === 0 ? "text-3xl" : "text-xl"}`}>{n}</p>
+              <p className={`mt-4 font-medium text-primary ${i === 0 ? "font-display text-4xl font-bold" : "text-base"}`}>{p}</p>
               <p className="mt-3 text-sm text-muted-foreground">{detail}</p>
             </motion.div>
           ))}
@@ -68,7 +70,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         <p className="mt-5 text-sm text-muted-foreground">{t("All prices in USD. Production unit pricing, individual modules and ODM projects are quoted separately.", "所有價格以美元計算。生產單價、個別模組及 ODM 項目另行報價。")}</p>
       </Section>
 
-      <Section title={t("Follow a clear path from discovery to production.", "沿清晰的時間表，由探索邁向量產。") }>
+      <Section title={t("A clear path takes you from discovery to production.", "清晰的時間表，帶你由探索邁向量產。") }>
         <div className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-center">
           {process.map(([p, duration], i) => (
             <Fragment key={p}>
@@ -84,7 +86,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         <p className="mt-6 max-w-3xl text-sm text-muted-foreground">{t("Prototype target: approximately 12 weeks. The stages above total 13 weeks if sequential; the project schedule is agreed during discovery.", "原型目標：約 12 週。以上階段若順序進行共需 13 週；項目時間表於探索階段確認。")}</p>
       </Section>
 
-      <Section title={t("From prototype to production line.", "由原型走向生產線。") } alt>
+      <Section title={t("Your robot goes from prototype to our production line.", "你的機械人，由原型走向我們的生產線。") } alt>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {factoryPhotos.map((src, i) => (
             <motion.figure {...reveal} key={src} className={`overflow-hidden rounded-xl border border-border ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
