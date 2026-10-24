@@ -93,50 +93,43 @@ serve(async (req) => {
       }
     }
 
-    // ─── Email 1: Client — Strategic Growth Report ───
+    // ─── Email 1: Client — Auto-reply ───
     const clientHtml = `
     <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:600px;margin:0 auto;padding:0;color:#1e293b;background:#ffffff;">
       <!-- Header -->
-      <div style="background:#0f172a;padding:32px 24px;text-align:center;">
+      <div style="background:#0A1E3C;padding:32px 24px;text-align:center;">
         <h1 style="font-size:20px;font-weight:700;color:#ffffff;margin:0 0 4px;">Corporate Lab</h1>
-        <p style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#94a3b8;margin:0;">AI · Infrastructure · Capital</p>
+        <p style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#94a3b8;margin:0;">AI Robot OEM &amp; ODM</p>
       </div>
 
       <div style="padding:32px 24px;">
-        <h2 style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 16px;line-height:1.3;">Your Strategic Growth Report</h2>
+        <h2 style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 16px;line-height:1.3;">We've received your enquiry</h2>
 
         <p style="font-size:14px;line-height:1.7;color:#475569;margin:0 0 8px;">Dear ${safeName},</p>
         <p style="font-size:14px;line-height:1.7;color:#475569;margin:0 0 20px;">
-          Thank you for your interest in <strong style="color:#0f172a;">${safePillar}</strong>. Below are your personalised projections from our Performance Engines.
+          Thank you for your interest in <strong style="color:#0f172a;">${safePillar}</strong>. Your enquiry has reached our engineering team.
         </p>
 
-        ${resultsTable}
-
-        <div style="background:#fff7ed;border-left:3px solid #FF5F1F;padding:16px 20px;margin:24px 0;border-radius:0 6px 6px 0;">
-          <p style="font-size:13px;color:#0f172a;margin:0 0 4px;font-weight:700;">What Happens Next</p>
-          <p style="font-size:13px;color:#475569;margin:0;">A senior advisor will contact you within 24 hours to walk through these numbers and build a tailored strategy.</p>
+        <div style="background:#eff6ff;border-left:3px solid #0066FF;padding:16px 20px;margin:24px 0;border-radius:0 6px 6px 0;">
+          <p style="font-size:13px;color:#0f172a;margin:0 0 4px;font-weight:700;">What happens next</p>
+          <p style="font-size:13px;color:#475569;margin:0;">Our sales manager will review your case and reply personally to arrange an online meeting with you.</p>
         </div>
 
         <div style="text-align:center;margin:28px 0;">
-          <a href="${siteUrl}/#performance-engines" style="display:inline-block;background:#FF5F1F;color:#ffffff;text-decoration:none;padding:14px 32px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:0.5px;">Revisit Your Results →</a>
-        </div>
-
-        <div style="text-align:center;margin:20px 0;">
-          <a href="${siteUrl}/contact" style="display:inline-block;background:#0f172a;color:#ffffff;text-decoration:none;padding:12px 28px;border-radius:6px;font-size:12px;font-weight:600;">Book a Lab Session</a>
+          <a href="${siteUrl}" style="display:inline-block;background:#0066FF;color:#ffffff;text-decoration:none;padding:14px 32px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:0.5px;">Visit corporatelab.io →</a>
         </div>
       </div>
 
       <div style="border-top:1px solid #e2e8f0;padding:20px 24px;text-align:center;">
-        <p style="font-size:10px;color:#94a3b8;margin:0;">Corporate Lab · AI, Infrastructure & Capital Markets</p>
-        <p style="font-size:10px;color:#94a3b8;margin:4px 0 0;">Hong Kong · London · Dubai</p>
+        <p style="font-size:10px;color:#94a3b8;margin:0;">Corporate Lab · AI Robot OEM &amp; ODM · www.corporatelab.io</p>
       </div>
     </div>`;
 
     // ─── Email 2: Admin — High-Value Lead Alert ───
     const adminHtml = `
     <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:600px;margin:0 auto;padding:0;color:#1e293b;">
-      <div style="background:#FF5F1F;padding:16px 24px;">
-        <h1 style="font-size:16px;font-weight:700;color:#ffffff;margin:0;">🔔 NEW HIGH-VALUE LEAD</h1>
+      <div style="background:#0066FF;padding:16px 24px;">
+        <h1 style="font-size:16px;font-weight:700;color:#ffffff;margin:0;">🔔 NEW ENQUIRY</h1>
       </div>
 
       <div style="padding:24px;">
@@ -165,7 +158,7 @@ serve(async (req) => {
         body: JSON.stringify({
           from: "Corporate Lab <info@corporatelab.io>",
           to: [email],
-          subject: "Building the Future with Corporate Lab",
+          subject: "We've received your enquiry — Corporate Lab",
           html: clientHtml,
         }),
       }),
@@ -175,7 +168,7 @@ serve(async (req) => {
         body: JSON.stringify({
           from: "Corporate Lab <info@corporatelab.io>",
           to: ["info@corporatelab.io"],
-          subject: `NEW HIGH-VALUE LEAD: ${name || "Unknown"} — ${pillar_interest || "General"}`,
+          subject: `NEW ENQUIRY: ${name || "Unknown"} — ${pillar_interest || "General"}`,
           html: adminHtml,
         }),
       }),
