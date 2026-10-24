@@ -28,7 +28,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
   ];
   const stairs: [string, string, string][] = [
     [t("0 → Design complete → First prototype shipped", "由零 → 完成設計 → 寄出第一台原型機"), t("From USD 78,000", "USD 78,000 起"), t("Integrated hardware and software development to a working prototype", "軟硬一體化開發，直至完成可運作的原型機")],
-    [t("Validate → Pilot run", "驗證 → 試產"), "USD 500,000–700,000", t("Validation, pilot run and mass-production readiness", "驗證、試產及量產準備")],
+    [t("Validate → Pilot run", "驗證 → 試產"), t("Quoted separately", "另行報價"), t("Validation, pilot run and mass-production readiness", "驗證、試產及量產準備")],
     [t("OEM Production", "OEM 生產"), t("Quoted separately", "另行報價"), t("First run: MOQ 50 units · Subsequent runs: MOQ 200 units", "首批最低訂量：50 件 · 後續批次最低訂量：200 件")],
   ];
   const rows: [string, string, string, string][] = [
