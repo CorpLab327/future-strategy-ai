@@ -2,9 +2,9 @@ import { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  ArrowDown, ArrowRight, Battery, Building2, Castle, Coins, Crosshair, Cpu, Gamepad2, GraduationCap, Landmark, MapPin,
-  PartyPopper, Plus, RefreshCw, Rocket, ShoppingBag, Smartphone, Sparkles, Swords, Trophy, Wifi, Wrench, Equal, Ticket,
-  Megaphone, TrendingDown, Hourglass, Hand, Bot, Globe2, Lock,
+  ArrowDown, ArrowRight, Battery, Building2, Castle, Coins, Crosshair, GraduationCap, Landmark,
+  PartyPopper, RefreshCw, ShoppingBag, Smartphone, Sparkles, Swords, Trophy, Wifi, Wrench, Ticket,
+  Megaphone, Hourglass, Hand, Bot, Globe2, Lock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -17,10 +17,6 @@ import clip3 from "@/assets/battle-arena-03.mp4.asset.json";
 import poster1 from "@/assets/battle-arena-01.jpg.asset.json";
 import poster2 from "@/assets/battle-arena-02.jpg.asset.json";
 import poster3 from "@/assets/battle-arena-03.jpg.asset.json";
-import gankerImg from "@/assets/oem-ganker-ex.jpg.asset.json";
-import gankerDxImg from "@/assets/oem-ganker-dx.jpg.asset.json";
-import geioImg from "@/assets/oem-geio.jpg.asset.json";
-import jennaImg from "@/assets/oem-jin-ride-on.png.asset.json";
 
 export const reveal = { initial: { opacity: 0, y: 20 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.5 } };
 
@@ -93,74 +89,6 @@ export const Problem = () => {
         <Tile icon={Smartphone} title={t("Online wins", "線上搶走人流")} sub={t("Screens keep families at home.", "屏幕令家庭留在家中。")} accent />
         <Tile icon={Hourglass} title={t("Play goes stale", "玩法很快過時")} sub={t("Same rides, no reason to return.", "設施一成不變，難以回訪。")} accent />
         <Tile icon={Hand} title={t("Kids want control", "孩子想親手操控")} sub={t("They want to drive, not watch.", "他們想操控，而非旁觀。")} accent />
-      </div>
-    </Section>
-  );
-};
-
-export const PackageSum = () => {
-  const t = useT();
-  const parts: [React.ElementType, string, string][] = [
-    [MapPin, t("Battlefield", "戰場沙盤"), t("Themed terrain", "主題地形")],
-    [Bot, t("Robots", "機械人"), "GANKER · GEIO"],
-    [Cpu, t("Software", "軟件"), t("Play, score, credits", "對戰、計分、點數")],
-  ];
-  return (
-    <Section eyebrow={t("The package", "完整方案")} title={t("One package. Ready to open.", "一站式方案，即可開業。")} alt>
-      <div className="flex flex-col items-stretch gap-3 lg:flex-row lg:items-center">
-        {parts.map(([Icon, title, sub], i) => (
-          <div key={title} className="contents">
-            <motion.div {...reveal} className="flex-1 rounded-2xl border border-border bg-card p-6 text-center">
-              <Icon className="mx-auto text-primary" size={30} />
-              <p className="mt-4 font-display text-2xl font-bold uppercase">{title}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{sub}</p>
-            </motion.div>
-            {i < 2 ? <Plus className="mx-auto shrink-0 text-muted-foreground" /> : <Equal className="mx-auto shrink-0 text-muted-foreground" />}
-          </div>
-        ))}
-        <motion.div {...reveal} className="flex-1 rounded-2xl bg-accent p-6 text-center text-accent-foreground">
-          <Rocket className="mx-auto" size={30} />
-          <p className="mt-4 font-display text-3xl font-bold uppercase">{t("Turnkey", "交鑰匙")}</p>
-          <p className="mt-1 text-sm font-medium">{t("Ready to open", "即可開業")}</p>
-        </motion.div>
-      </div>
-    </Section>
-  );
-};
-
-export const RobotCard = ({ img, name, line, badge, features }: { img?: string; name: string; line: string; badge?: string; features?: string[] }) => {
-  const t = useT();
-  return (
-    <motion.figure {...reveal} className="relative overflow-hidden rounded-2xl border border-border bg-card">
-      {badge && <span className="absolute right-4 top-4 z-10 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-bold uppercase text-accent-foreground">{badge}</span>}
-      <div className="grid aspect-square place-items-center bg-foreground p-6">
-        {img ? <img src={img} alt={name} loading="lazy" className="h-full w-full object-contain" /> : <span className="font-mono text-xs uppercase text-background/60">{t("Photo coming", "相片稍後提供")}</span>}
-      </div>
-      <figcaption className="p-5">
-        <h3 className="font-display text-xl font-bold uppercase">{name}</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{line}</p>
-        {features && <ul className="mt-4 space-y-2 border-t border-border pt-4 text-sm text-foreground">{features.map((feature) => <li key={feature} className="flex items-start gap-2"><span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />{feature}</li>)}</ul>}
-      </figcaption>
-    </motion.figure>
-  );
-};
-
-export const ArenaRobots = () => {
-  const t = useT();
-  return (
-    <Section eyebrow={t("The robots", "機械人")} title={t("Designed and mass-produced by our founding team", "由創辦團隊設計並量產")}>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <RobotCard img={geioImg.url} name="GEIO" line={t("Shooting battles · vision AI", "射擊對戰 · 視覺 AI")} />
-        <RobotCard img={gankerImg.url} name="GANKER EX" line={t("11-DOF bionic joints", "11 自由度仿生關節")} />
-        <RobotCard img={gankerDxImg.url} name="GANKER DX" line={t("Full-metal · customisable shell · competition servos", "全金屬 · 可客製外殼 · 競技級伺服")} />
-        <motion.div {...reveal} className="relative flex flex-col justify-between rounded-2xl border border-accent/50 bg-card p-6">
-          <span className="absolute right-4 top-4 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-bold uppercase text-accent-foreground">{t("Option", "選配")}</span>
-          <Gamepad2 className="text-accent" size={40} />
-          <div>
-            <h3 className="font-display text-xl font-bold uppercase">{t("Exoskeleton control", "外骨骼操控")}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{t("Fight with your own body — patented.", "用身體親自作戰——已獲專利。")}</p>
-          </div>
-        </motion.div>
       </div>
     </Section>
   );
@@ -389,5 +317,3 @@ export const NdaBadge = () => {
   const t = useT();
   return <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/50 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-primary"><Lock size={11} />{t("NDA available", "可簽保密協議")}</span>;
 };
-
-export { jennaImg, gankerImg, gankerDxImg, geioImg, TrendingDown };
