@@ -16,3 +16,4 @@
 - The shared `HeroVideo` renders the client-approved live SVG `BlueprintHeroAnimation` with its own four-stage timing and labels; reduced motion and data saver render its completed still frame, avoiding media downloads.
 - Preserve `BlueprintHeroAnimation` verbatim as supplied by the client; hero shading fades to transparent on the left and navigation is transparent only on `/` until scrolled, isolating the dark artwork from the white site.
 - Private blog images allow SELECT only to server-validated admins; published articles use existing signed image URLs, preserving public display without unrestricted bucket reads.
+- Enquiry emails send through Lovable Emails templates from the `send-enquiry-email` function after the row is stored; the owner template has a fixed recipient so the browser can never choose who gets notified.
