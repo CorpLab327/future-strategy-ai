@@ -1,4 +1,7 @@
 project_id = "qlpqjrkiognigxtdhafz"
 
-[functions.ai-diagnostic]
-verify_jwt = false
+[functions]
+  [functions.ai-diagnostic]
+    verify_jwt = false
+  [functions.auth-email-hook]
+    verify_jwt = false
