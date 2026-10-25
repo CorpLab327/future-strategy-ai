@@ -109,7 +109,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
       <Section title={t("We build for teams with a robot in mind.", "為心中有機械人構想的團隊而打造。") } alt>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Tile icon={Rocket} title={t("Startups", "初創企業")} /><Tile icon={Sparkles} title={t("IP brands", "IP 品牌")} />
-          <Tile icon={BookOpen} title={t("Education", "教育")} /><Tile icon={Bot} title={t("Service robots", "服務型機械人")} />
+          <Tile icon={BookOpen} title={t("CORPORATES", "教育")} /><Tile icon={Bot} title={t("Service robots", "服務型機械人")} />
         </div>
       </Section>
 
