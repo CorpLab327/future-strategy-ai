@@ -23,8 +23,8 @@
 - [x] Verify four-module labels and hover/focus highlighting in English and Traditional Chinese on both pages.
 - [x] Inspect and place clean supplied media (branded warehouse photo, PDFs and three long promo films excluded).
 - [x] Hover-triggered video/photo per module plus production gallery.
-- [x] Remove the "Platform applications" section (service robot joints, housekeeping robotics, Jenna AI) from the OEM page and home page.
-- [x] Drop the footer GANKER/GEIO sentence, then replace the address and city line with "Corporate Lab operates under Suenos Group Limited." in both languages.
+- [x] Remove the "Platform applications" section (service robot joints, housekeeping robotics) from the OEM page and home page.
+- [x] Drop the footer robots sentence, then replace the address and city line with "Corporate Lab operates under Suenos Group Limited." in both languages.
 - [x] Remove every mention of Shenzhen: About section 04 reframed as "Hong Kong trust, built at scale" with the map relabelled, and the OEM comparison row changed to "Own mass-production line".
 
 - [ ] Long promo films (500-870 MB, heavily branded) not used; need clean short cuts from the user.
