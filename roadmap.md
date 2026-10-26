@@ -1,6 +1,6 @@
 # OEM service design and commercial terms
 
-- [ ] Remove remaining legacy wording from homepage, About and contact in both languages, align page descriptions, and verify the three pages.
+- [x] Remove remaining legacy wording from homepage, About and contact in both languages: removed About arena/combat copy and disabled Arena button, focused contact copy on robot services, corrected the Chinese CORPORATES label and hero sentence; verified all three pages in both languages, enquiry navigation and 10 tests. Publishing and Google recrawling remain necessary for search updates.
 
 - [x] Audit Google-facing business identity: live pages already serve current OEM/ODM metadata and blue C logo; added matching ICO fallback and crawler-readable organization logo, removed the old arena sitemap category, verified pages and 10 regression tests. These additions need publishing; Google's cached results require recrawling (no verified Search Console property accessible).
 
@@ -17,7 +17,7 @@
 
 - [x] Rebuild About as a bilingual, company-only story with gold SVG illustrations and reduced-motion support.
 - [x] Verify About layout, language switch, reduced motion and OEM closing link.
-- [ ] Enable About's Arena button after user provides the published separate Arena website URL; no published destination was available in the project listing.
+- [x] Remove About's Arena button; closing links now point only to OEM/ODM services and enquiries.
 - [x] Route every enquiry to the owner address: test submission stored and removed, placeholder WhatsApp channel dropped, article call to action pointed at the homepage enquiry form, brand mark scrolls to the top of the homepage.
 
 - [x] Retain the central humanoid illustration and selectable matching body parts.
