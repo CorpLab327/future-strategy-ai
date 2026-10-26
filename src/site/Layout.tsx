@@ -12,6 +12,8 @@ export const ORG_LD = {
   "@type": "Organization",
   name: "Corporate Lab",
   url: "https://www.corporatelab.io",
+  logo: `${SITE_ORIGIN}/favicon.png`,
+  description: "Corporate Lab designs, engineers and manufactures custom AI robots for brands and venues — OEM/ODM from concept and prototype to mass production.",
   email: "info@corporatelab.io",
 };
 
