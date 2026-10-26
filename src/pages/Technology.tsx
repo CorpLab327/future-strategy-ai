@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Activity, Cog, Eye, Hand, Radio, ScanFace, Wrench, Zap } from "lucide-react";
 import OemTechnologyMap from "@/site/OemTechnologyMap";
-import { ServicesOverview, SERVICES_LD } from "@/site/ServicesOverview";
+import { SERVICES_LD } from "@/site/servicesData";
 import Page from "@/site/Layout";
 import { SEO_ROUTES } from "@/site/seoRoutes";
 import { useT } from "@/site/i18n";
@@ -42,7 +42,6 @@ const Technology = () => {
           <Tile icon={Wrench} title={t("Custom robots for OEM/ODM", "OEM／ODM 客製機械人")} sub={t("The same modules power robots we build for clients.", "同一套模組亦驅動我們為客戶打造的機械人。")} accent />
         </div>
       </Section>
-      <ServicesOverview />
     </Page>
   );
 };

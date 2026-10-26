@@ -10,7 +10,7 @@ import { NdaBadge, Section, Tile, reveal } from "@/site/blocks";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
 import OemTechnologyMap from "@/site/OemTechnologyMap";
-import { ServicesOverview, SERVICES_LD } from "@/site/ServicesOverview";
+import { SERVICES_LD } from "@/site/servicesData";
 import f1661 from "@/assets/oem/factory-p1661.jpg.asset.json";
 import f1553 from "@/assets/oem/factory-p1553.jpg.asset.json";
 import f1554 from "@/assets/oem/factory-p1554.jpg.asset.json";
@@ -131,7 +131,6 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         </div>
       </Section>
 
-      <ServicesOverview />
 
       <section id="discovery" className="scroll-mt-20 px-5 py-20 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
