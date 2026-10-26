@@ -21,7 +21,7 @@ export const fmtDate = (d?: string | null, lang = "en") => d ? new Date(d).toLoc
 export interface Author { id: string; name: string; role: string | null; avatar_url: string | null; bio: string | null }
 export interface Post {
   id: string; title: string; slug: string; excerpt: string | null; cover_image_url: string | null; content: string; category: string;
-  tags: string[]; author_id: string | null; status: string; published_at: string | null; seo_title: string | null; seo_description: string | null;
+  tags: string[]; author_id: string | null; status: string; published_at: string | null; seo_title: string | null; seo_description: string | null; lang: string;
   created_at: string; updated_at: string; author?: Author | null;
 }
 
@@ -29,8 +29,11 @@ const SELECT = "*, author:authors(*)";
 
 export const PAGE_SIZE = 9;
 
-export async function listPublished({ category, search, page = 1 }: { category?: string; search?: string; page?: number }) {
-  let q = supabase.from("posts").select(SELECT, { count: "exact" }).eq("status", "published").order("published_at", { ascending: false });
+/** Posts are stored per language; map the site language to the stored value. */
+export const postLang = (lang?: string) => (lang === "zh-HK" ? "zh-Hant" : "en");
+
+export async function listPublished({ category, search, page = 1, lang }: { category?: string; search?: string; page?: number; lang?: string }) {
+  let q = supabase.from("posts").select(SELECT, { count: "exact" }).eq("status", "published").eq("lang", postLang(lang)).order("published_at", { ascending: false });
   if (category) q = q.eq("category", category);
   if (search) q = q.or(`title.ilike.%${search.replace(/[%,()]/g, "")}%,excerpt.ilike.%${search.replace(/[%,()]/g, "")}%`);
   const from = (page - 1) * PAGE_SIZE;
@@ -39,8 +42,8 @@ export async function listPublished({ category, search, page = 1 }: { category?:
   return { posts: (data ?? []) as unknown as Post[], count: count ?? 0 };
 }
 
-export async function latestPublished(n = 3) {
-  const { data } = await supabase.from("posts").select(SELECT).eq("status", "published").order("published_at", { ascending: false }).limit(n);
+export async function latestPublished(n = 3, lang?: string) {
+  const { data } = await supabase.from("posts").select(SELECT).eq("status", "published").eq("lang", postLang(lang)).order("published_at", { ascending: false }).limit(n);
   return (data ?? []) as unknown as Post[];
 }
 
@@ -51,10 +54,10 @@ export async function getPostBySlug(slug: string) {
 }
 
 export async function relatedPosts(p: Post) {
-  const { data } = await supabase.from("posts").select(SELECT).eq("status", "published").eq("category", p.category).neq("id", p.id).order("published_at", { ascending: false }).limit(3);
+  const { data } = await supabase.from("posts").select(SELECT).eq("status", "published").eq("lang", p.lang).eq("category", p.category).neq("id", p.id).order("published_at", { ascending: false }).limit(3);
   let list = (data ?? []) as unknown as Post[];
   if (list.length < 3) {
-    const { data: more } = await supabase.from("posts").select(SELECT).eq("status", "published").neq("id", p.id).neq("category", p.category).order("published_at", { ascending: false }).limit(3 - list.length);
+    const { data: more } = await supabase.from("posts").select(SELECT).eq("status", "published").eq("lang", p.lang).neq("id", p.id).neq("category", p.category).order("published_at", { ascending: false }).limit(3 - list.length);
     list = [...list, ...((more ?? []) as unknown as Post[])];
   }
   return list;

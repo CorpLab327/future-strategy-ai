@@ -22,7 +22,7 @@ const Blog = () => {
   const [term, setTerm] = useState(search);
   useEffect(() => setTerm(search), [search]);
 
-  const { data, isLoading } = useQuery({ queryKey: ["posts", category, search, page], queryFn: () => listPublished({ category, search, page }) });
+  const { data, isLoading } = useQuery({ queryKey: ["posts", category, search, page, language], queryFn: () => listPublished({ category, search, page, lang: language }) });
   const pages = Math.max(1, Math.ceil((data?.count ?? 0) / PAGE_SIZE));
   const posts = data?.posts ?? [];
   const showFeatured = page === 1 && !search && posts.length > 0;
