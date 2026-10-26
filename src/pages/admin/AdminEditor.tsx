@@ -11,7 +11,7 @@ import { CATEGORIES, slugify, uploadBlogImage } from "@/blog/api";
 
 const toLocalInput = (iso?: string | null) => { if (!iso) return ""; const d = new Date(iso); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
 
-const empty = { title: "", slug: "", excerpt: "", cover_image_url: "", content: "", category: "Robot Arena", tags: [] as string[], author_id: "", status: "draft", published_at: "", seo_title: "", seo_description: "" };
+const empty = { title: "", slug: "", excerpt: "", cover_image_url: "", content: "", category: "Robotics Engineering", tags: [] as string[], author_id: "", status: "draft", published_at: "", seo_title: "", seo_description: "" };
 
 const Counter = ({ n, max }: { n: number; max: number }) => <span className={`font-mono text-[11px] ${n > max ? "text-destructive" : "text-muted-foreground"}`}>{n}/{max}</span>;
 
