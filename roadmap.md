@@ -1,5 +1,7 @@
 # OEM service design and commercial terms
 
+- [x] Add search-focused OEM/ODM, robotics engineering and AI service text to homepage and technology page (both languages), sharper search titles/descriptions, removed leftover arena wording on technology page; needs publishing, then Google recrawl.
+
 - [x] Remove remaining legacy wording from homepage, About and contact in both languages: removed About arena/combat copy and disabled Arena button, focused contact copy on robot services, corrected the Chinese CORPORATES label and hero sentence; verified all three pages in both languages, enquiry navigation and 10 tests. Publishing and Google recrawling remain necessary for search updates.
 
 - [x] Audit Google-facing business identity: live pages already serve current OEM/ODM metadata and blue C logo; added matching ICO fallback and crawler-readable organization logo, removed the old arena sitemap category, verified pages and 10 regression tests. These additions need publishing; Google's cached results require recrawling (no verified Search Console property accessible).
