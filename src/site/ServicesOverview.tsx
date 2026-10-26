@@ -54,7 +54,7 @@ export const ServicesOverview = () => {
           })}
         </div>
         <p className="mt-8 text-sm text-muted-foreground">
-          {t("Typical timeline: about 12 weeks from discovery to first prototype. ", "一般時間表：由探索到第一台原型機約 12 週。")}
+          {t("Prototype target: approximately 12 weeks. ", "原型目標：約 12 週。")}
           <Link to="/technology" className="font-medium text-primary underline-offset-4 hover:underline">{t("Explore our robotics technology", "了解我們的機械人技術")}</Link>
           {" · "}
           <Link to="/robots" className="font-medium text-primary underline-offset-4 hover:underline">{t("See how a robot goes from idea to market", "看看機械人如何由構想走向市場")}</Link>

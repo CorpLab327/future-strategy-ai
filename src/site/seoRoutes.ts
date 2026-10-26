@@ -18,8 +18,8 @@ export interface SeoRoute {
  */
 export const SEO_ROUTES: Record<string, SeoRoute> = {
   "/": {
-    title: "AI Robot OEM & ODM | Corporate Lab",
-    description: "Corporate Lab designs, engineers and manufactures custom AI robots for brands and venues — OEM/ODM from concept and prototype to mass production.",
+    title: "AI Robot OEM & ODM Manufacturer | Corporate Lab",
+    description: "AI robot OEM/ODM manufacturer. Corporate Lab designs, engineers and builds custom robots — robotics engineering, AI software, prototypes and mass production.",
     image: oemCover.url,
   },
   "/robots": {
@@ -28,8 +28,8 @@ export const SEO_ROUTES: Record<string, SeoRoute> = {
     image: robotsShare.url,
   },
   "/technology": {
-    title: "Core Technology | Corporate Lab",
-    description: "The four core technologies behind our custom robots: robot control, communication, integrated joints and skeletal structure.",
+    title: "Robotics Engineering & AI Technology | Corporate Lab",
+    description: "Robotics engineering and AI by Corporate Lab: robot control, communication, integrated joints and skeletal structure — hire us for one module or a full robot.",
     image: oemCover.url,
   },
   "/about": {
