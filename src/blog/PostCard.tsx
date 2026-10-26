@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import { ImageIcon } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Post, fmtDate, readingTime } from "./api";
+import { Post, catLabel, fmtDate, readingTime } from "./api";
 
-export const CatChip = ({ c }: { c: string }) => (
-  <span className="rounded-full bg-primary/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-primary">{c}</span>
-);
+export const CatChip = ({ c }: { c: string }) => {
+  const { language } = useLanguage();
+  return <span className="rounded-full bg-primary/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-primary">{catLabel(c, language)}</span>;
+};
 
 const Cover = ({ p, className }: { p: Post; className: string }) =>
   p.cover_image_url ? <img src={p.cover_image_url} alt={p.title} loading="lazy" className={`${className} object-cover`} />
