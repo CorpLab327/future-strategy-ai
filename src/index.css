@@ -484,8 +484,9 @@
   .story-chapter { min-height: auto; padding: 0 0 72px; gap: 32px; }
   .story-chapter .story-visual { height: auto; aspect-ratio: 1.12; }
   .story-chapter-number { font-size: 72px; margin-bottom: 20px; }
-  .story-journey { grid-template-columns: 1fr; gap: 28px; }
-  .story-journey li { display: grid; grid-template-columns: 48px 1fr; column-gap: 20px; align-items: center; }
+  .story-journey { grid-template-columns: 1fr; gap: 28px; max-width: 420px; }
+  .story-journey li { display: grid; grid-template-columns: 48px 1fr; column-gap: 20px; align-items: center; text-align: left; }
+  .story-journey-icon { margin: 0; }
   .story-journey li h3 { margin: 0; }.story-journey li p { grid-column: 2; margin-top: -12px; }
   .story-journey::before { top: 24px; bottom: 24px; left: 24px; width: 1px; height: auto; transform-origin: top; }
   .story-sticky-cta { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
