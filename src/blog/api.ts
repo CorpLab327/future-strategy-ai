@@ -2,6 +2,16 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const CATEGORIES = ["Robot Arena", "Venue Insights", "Robotics Engineering", "AI & Software", "Case Studies", "Company News"] as const;
 export type Category = (typeof CATEGORIES)[number];
+/** Traditional Chinese labels for the stored English category names. */
+export const CAT_ZH: Record<string, string> = {
+  "Robot Arena": "機械人競技場",
+  "Venue Insights": "場館洞察",
+  "Robotics Engineering": "機械人工程",
+  "AI & Software": "AI 與軟件",
+  "Case Studies": "個案研究",
+  "Company News": "公司動態",
+};
+export const catLabel = (c: string, lang: string) => (lang === "zh-HK" ? CAT_ZH[c] ?? c : c);
 export const catSlug = (c: string) => c.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 export const catFromSlug = (s?: string) => CATEGORIES.find((c) => catSlug(c) === s);
 export const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 90);
