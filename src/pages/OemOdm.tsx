@@ -42,7 +42,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
   return (
 <Page className="theme-oem" title={t(SEO_ROUTES["/"].title, "AI 機械人 OEM 及 ODM｜Corporate Lab")} description={t(SEO_ROUTES["/"].description, "Corporate Lab 為品牌及場地設計、工程開發並製造度身訂造的 AI 機械人——由概念、原型到量產的一站式 OEM／ODM 服務。")} path={home ? "/" : "/oem-odm"}>
       <HeroVideo eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("FROM IDEA TO PRODUCTION.", "訂製機械人，從構想到量產。")}>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-hero-foreground/80">{t("Integrated hardware & software development with in-house prototype production — we cut your R&D cycle  deliver your first prototype faster.", "軟硬一體化開發，配合自家原型機生產——大幅縮短你的研發週期，以最快速度完成原型機。")}</p>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-hero-foreground/80">{t("Integrated hardware & software development with in-house prototype production — we cut your R&D cycle & deliver your first prototype faster.", "軟硬一體化開發，配合自家原型機生產——大幅縮短你的研發週期，以最快速度完成原型機。")}</p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Button asChild size="lg" className="rounded-full"><a href="#discovery">{t("Book a discovery call (NDA available)", "預約初步洽談（可簽保密協議）")}<ArrowRight /></a></Button>
           <Button asChild size="lg" variant="outline" className="rounded-full border-hero-foreground/40 bg-transparent text-hero-foreground hover:bg-hero-foreground/10 hover:text-hero-foreground"><Link to="/technology">{t("Our technology", "核心技術")}</Link></Button>
@@ -109,7 +109,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
       <Section title={t("We build for teams with a robot in mind.", "為心中有機械人構想的團隊而打造。") } alt>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Tile icon={Rocket} title={t("Startups", "初創企業")} /><Tile icon={Sparkles} title={t("IP brands", "IP 品牌")} />
-          <Tile icon={BookOpen} title={t("CORPORATES", "教育")} /><Tile icon={Bot} title={t("Service robots", "服務型機械人")} />
+          <Tile icon={BookOpen} title={t("CORPORATES", "企業")} /><Tile icon={Bot} title={t("Service robots", "服務型機械人")} />
         </div>
       </Section>
 

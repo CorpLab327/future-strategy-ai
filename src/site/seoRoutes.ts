@@ -34,7 +34,7 @@ export const SEO_ROUTES: Record<string, SeoRoute> = {
   },
   "/about": {
     title: "About Corporate Lab | Engineers first. Robots that ship.",
-    description: "Corporate Lab is a Hong Kong robotics company that designs, builds and manufactures AI robots for venues and brands that want a robot of their own.",
+    description: "Corporate Lab designs, engineers and manufactures custom AI robots. Our OEM/ODM team takes projects from concept and prototype to mass production.",
     image: oemCover.url,
   },
   "/blog": {
