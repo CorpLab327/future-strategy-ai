@@ -33,9 +33,9 @@ const Blog = () => {
   const chip = (active: boolean) => `rounded-full border px-4 py-2 text-sm transition-colors ${active ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground"}`;
 
   return (
-    <Page title={category ? `${category} | Corporate Lab Blog` : t(SEO_ROUTES["/blog"].title, "文章－機械人競技場及機械人洞察｜Corporate Lab")}
-      description={category ? `${category} articles from Corporate Lab.` : t(SEO_ROUTES["/blog"].description, "Corporate Lab 團隊分享機械人工程、AI，以及如何把度身訂造機械人由構想帶到市場的洞察。")} path={path}>
-      <PageHero eyebrow={t("Blog", "文章")} title={category ?? t("INSIGHTS FROM THE INSIDERS", "來自行業內的洞察")} />
+    <Page title={category ? `${catLabel(category, language)} | Corporate Lab Blog` : t(SEO_ROUTES["/blog"].title, "文章－機械人競技場及機械人洞察｜Corporate Lab")}
+      description={category ? `${catLabel(category, language)} articles from Corporate Lab.` : t(SEO_ROUTES["/blog"].description, "Corporate Lab 團隊分享機械人工程、AI，以及如何把度身訂造機械人由構想帶到市場的洞察。")} path={path}>
+      <PageHero eyebrow={t("Blog", "文章")} title={category ? catLabel(category, language) : t("INSIGHTS FROM THE INSIDERS", "來自行業內的洞察")} />
       <section className="px-5 pb-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
