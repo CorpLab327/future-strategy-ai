@@ -1,10 +1,9 @@
 import { supabase } from "@/integrations/supabase/client";
 
-export const CATEGORIES = ["Robot Arena", "Venue Insights", "Robotics Engineering", "AI & Software", "Case Studies", "Company News"] as const;
+export const CATEGORIES = ["Venue Insights", "Robotics Engineering", "AI & Software", "Case Studies", "Company News"] as const;
 export type Category = (typeof CATEGORIES)[number];
 /** Traditional Chinese labels for the stored English category names. */
 export const CAT_ZH: Record<string, string> = {
-  "Robot Arena": "機械人競技場",
   "Venue Insights": "場館洞察",
   "Robotics Engineering": "機械人工程",
   "AI & Software": "AI 與軟件",
