@@ -1,11 +1,6 @@
-import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import { useT } from "@/site/i18n";
-import { reveal } from "@/site/blocks";
-
 /**
- * Plain-language service descriptions (OEM/ODM, robotics engineering, AI)
- * so search engines and visitors can read exactly what Corporate Lab does.
+ * Service descriptions (OEM/ODM, robotics engineering, AI) kept as data only,
+ * so search structured data can state plainly what Corporate Lab does.
  */
 export const SERVICE_ITEMS = [
   {
@@ -25,44 +20,6 @@ export const SERVICE_ITEMS = [
     zh: ["機械人 AI 軟件", "自家 AI 軟件、嵌入式視覺及自然語言語音互動，與硬件一體整合，讓你的機械人能看、能聽、能回應。"],
   },
 ] as const;
-
-export const ServicesOverview = () => {
-  const t = useT();
-  return (
-    <section aria-labelledby="services-overview" className="px-5 py-20 lg:px-8 lg:py-28">
-      <div className="mx-auto max-w-7xl">
-        <motion.div {...reveal} className="max-w-3xl">
-          <h2 id="services-overview" className="font-display text-3xl font-bold uppercase leading-tight sm:text-5xl">
-            {t("One partner for robot OEM/ODM, robotics engineering and AI.", "機械人 OEM／ODM、工程及 AI，一個伙伴全包。")}
-          </h2>
-          <p className="mt-5 leading-relaxed text-muted-foreground">
-            {t(
-              "Corporate Lab is an AI robot OEM and ODM manufacturer. We design, engineer and manufacture custom robots for startups, IP brands, corporates and service-robot companies — integrating hardware and software and building prototypes in-house to shorten your R&D cycle. Every project starts with an NDA, and contracts and IP terms are under Hong Kong law.",
-              "Corporate Lab 是 AI 機械人 OEM 及 ODM 製造商，為初創企業、IP 品牌、企業及服務型機械人公司設計、工程開發並製造度身訂造的機械人——軟硬一體化開發，自家製作原型機，縮短你的研發週期。每個項目均由簽署保密協議開始，合約及知識產權條款受香港法律保障。",
-            )}
-          </p>
-        </motion.div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
-          {SERVICE_ITEMS.map((s) => {
-            const [title, copy] = t(s.en.join("|"), s.zh.join("|")).split("|");
-            return (
-              <motion.article {...reveal} key={s.en[0]} className="rounded-2xl border border-border bg-card p-6">
-                <h3 className="font-display text-xl font-bold uppercase">{title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{copy}</p>
-              </motion.article>
-            );
-          })}
-        </div>
-        <p className="mt-8 text-sm text-muted-foreground">
-          {t("Prototype target: approximately 12 weeks. ", "原型目標：約 12 週。")}
-          <Link to="/technology" className="font-medium text-primary underline-offset-4 hover:underline">{t("Explore our robotics technology", "了解我們的機械人技術")}</Link>
-          {" · "}
-          <Link to="/robots" className="font-medium text-primary underline-offset-4 hover:underline">{t("See how a robot goes from idea to market", "看看機械人如何由構想走向市場")}</Link>
-        </p>
-      </div>
-    </section>
-  );
-};
 
 /** Service structured data (no prices, ratings or addresses). */
 export const SERVICES_LD = SERVICE_ITEMS.map((s) => ({
