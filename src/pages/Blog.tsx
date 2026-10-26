@@ -8,10 +8,12 @@ import { useT } from "@/site/i18n";
 import { PageHero } from "@/site/blocks";
 import { Button } from "@/components/ui/button";
 import PostCard from "@/blog/PostCard";
-import { CATEGORIES, PAGE_SIZE, catFromSlug, catSlug, listPublished } from "@/blog/api";
+import { CATEGORIES, PAGE_SIZE, catFromSlug, catLabel, catSlug, listPublished } from "@/blog/api";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Blog = () => {
   const t = useT();
+  const { language } = useLanguage();
   const { category: cs } = useParams();
   const category = catFromSlug(cs);
   const [params, setParams] = useSearchParams();
@@ -39,7 +41,7 @@ const Blog = () => {
           <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2">
               <Link to="/blog" className={chip(!category)}>{t("All", "全部")}</Link>
-              {CATEGORIES.map((c) => <Link key={c} to={`/blog/category/${catSlug(c)}`} className={chip(category === c)}>{c}</Link>)}
+              {CATEGORIES.map((c) => <Link key={c} to={`/blog/category/${catSlug(c)}`} className={chip(category === c)}>{catLabel(c, language)}</Link>)}
             </div>
             <form onSubmit={(e) => { e.preventDefault(); const n = new URLSearchParams(); if (term.trim()) n.set("q", term.trim()); setParams(n); }} className="relative w-full lg:w-72">
               <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
