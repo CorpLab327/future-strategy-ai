@@ -1,5 +1,7 @@
 # OEM service design and commercial terms
 
+- [ ] Audit Google-facing business identity, reinforce the current blue C logo and OEM/ODM-only metadata, and verify the live-versus-cached search differences.
+
 - [x] SEO fixes: per-route static heads emitted at build from `seoRoutes.ts`, real noindex 404 page, fixed canonical host, sitemap category filtering + lastmod, `lang="zh-Hant"` for Chinese; verified via production build and preview (live URL updates on next publish).
 
 
