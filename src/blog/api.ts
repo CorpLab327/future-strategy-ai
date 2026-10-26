@@ -15,7 +15,7 @@ export const catSlug = (c: string) => c.toLowerCase().replace(/&/g, "and").repla
 export const catFromSlug = (s?: string) => CATEGORIES.find((c) => catSlug(c) === s);
 export const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 90);
 export const readingTime = (md: string) => `${Math.max(1, Math.round(md.split(/\s+/).filter(Boolean).length / 220))} min`;
-export const isArenaCat = (c: string) => c === "Robot Arena" || c === "Venue Insights";
+export const isArenaCat = (c: string) => c === "Venue Insights";
 export const fmtDate = (d?: string | null, lang = "en") => d ? new Date(d).toLocaleDateString(lang === "zh-HK" ? "zh-HK" : "en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
 
 export interface Author { id: string; name: string; role: string | null; avatar_url: string | null; bio: string | null }
