@@ -19,7 +19,7 @@ const About = () => {
     { kind: "whole" as const, title: t("One partner, end to end.", "一個團隊，全程同行。"), copy: t("From first sketch to mass production, under one roof.", "從第一張草圖到量產，由同一團隊完成。") },
   ];
   return (
-    <Page title={t(SEO_ROUTES["/about"].title, "關於 Corporate Lab｜工程為本，機械人真正落地。")} description={t(SEO_ROUTES["/about"].description, "Corporate Lab 是一家香港機械人公司，為場地及希望擁有自家機械人的品牌設計、開發及製造 AI 機械人。")} path="/about">
+    <Page title={t(SEO_ROUTES["/about"].title, "關於 Corporate Lab｜工程為本，機械人真正落地。")} description={t(SEO_ROUTES["/about"].description, "Corporate Lab 設計、工程開發並製造度身訂造的 AI 機械人。我們的 OEM／ODM 團隊帶領項目由概念、原型走向量產。")} path="/about">
       <div className="about-page bg-background text-foreground">
         <section className="about-hero relative isolate overflow-hidden border-b border-border">
           <div className="about-hero-drawing absolute inset-0 -z-10 text-primary"><BlueprintRobot /></div>
@@ -27,7 +27,7 @@ const About = () => {
             <motion.div {...reveal} className="max-w-2xl">
               <p className="about-eyebrow mb-7">Corporate Lab · {t("About us", "關於我們")}</p>
               <h1 className="font-display text-5xl font-medium leading-[1.1] sm:text-6xl lg:text-7xl">{t("Engineers first.", "工程為本。")}<br /><span className="text-primary">{t("Robots that ship.", "機械人真正落地。")}</span></h1>
-              <p className="mt-7 max-w-lg text-base leading-8 text-muted-foreground sm:text-lg">{t("Corporate Lab is a Hong Kong robotics company. We design, build and manufacture AI robots for venues and for brands that want a robot of their own.", "Corporate Lab 是一家香港機械人公司。我們設計、開發及製造 AI 機械人，服務場地及希望擁有自家機械人的品牌。")}</p>
+              <p className="mt-7 max-w-lg text-base leading-8 text-muted-foreground sm:text-lg">{t("Corporate Lab designs, engineers and manufactures custom AI robots. Our OEM & ODM services take your project from concept and prototype to mass production.", "Corporate Lab 設計、工程開發並製造度身訂造的 AI 機械人。我們的 OEM 及 ODM 服務，帶領你的項目由概念、原型走向量產。")}</p>
             </motion.div>
           </div>
         </section>
@@ -37,8 +37,8 @@ const About = () => {
             <motion.div {...reveal} className="grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
               <div><p className="about-eyebrow">01 / {t("Our story", "我們的故事")}</p><h2 id="story-heading" className="about-heading mt-4">{t("Built from experience.", "由實戰經驗打造。")}</h2></div>
               <div className="space-y-6 text-base leading-8 text-muted-foreground">
-                <p>{t("Our founding team spent years building combat robots for the consumer market, taking them from first sketch to mass production. Along the way we developed our own robot control, communication, integrated joints and skeletal structure, because buying them off the shelf was never good enough.", "我們的創辦團隊多年來為消費市場打造格鬥機械人，從第一張草圖推進至量產。過程中，我們自行研發機械人控制、通訊、一體化關節及骨架結構，因為現成的方案始終未能達到我們的要求。")}</p>
-                <p>{t("Today we put that experience to work in two ways. Robot Arena Battlefield brings live robot combat to malls, theme parks and children’s centres. Our OEM & ODM service helps other companies turn their own robot ideas into real products.", "今天，我們將這些經驗應用於兩個方向。Robot Arena Battlefield 把現場機械人格鬥帶到商場、主題樂園及兒童中心。我們的 OEM 及 ODM 服務，則協助其他公司將自己的機械人構想變成真正的產品。")}</p>
+                <p>{t("Our team has taken robots from first sketch to mass production. That experience brings hardware, software and prototype development together, with engineering decisions grounded in what can be built.", "我們的團隊曾把機械人從第一張草圖推進至量產。這些經驗讓我們整合硬件、軟件及原型開發，以實際可製造的方案作出工程決策。")}</p>
+                <p>{t("Today, our focus is custom robot OEM & ODM. We help companies develop their own robot products, whether they need a single technology module or a complete design-to-production project.", "今天，我們專注於度身訂造機械人的 OEM 及 ODM 服務。無論需要單一技術模組，還是由設計到量產的完整項目，我們都協助企業開發自己的機械人產品。")}</p>
                 <Link to="/technology" className="inline-flex items-center gap-2 text-sm text-primary underline-offset-4 hover:underline">{t("Explore our technology", "探索核心技術")}<ArrowUpRight size={16} /></Link>
               </div>
             </motion.div>
@@ -69,8 +69,8 @@ const About = () => {
         </div></section>
 
         <section className="relative isolate overflow-hidden border-t border-border px-6 py-20 text-center lg:py-24"><CircuitArt /><div className="relative mx-auto max-w-3xl"><p className="about-eyebrow mb-5">{t("What comes next", "下一步")}</p><h2 className="font-display text-4xl sm:text-5xl">{t("Have a robot in mind?", "有機械人的構想？")}</h2><div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-          <Button disabled variant="outline" size="lg" className="border-primary/50 bg-background">{t("Explore Robot Arena", "探索 Robot Arena")}<ArrowUpRight /></Button>
-          <Button asChild size="lg"><Link to="/oem-odm">{t("Explore OEM & ODM", "探索 OEM 及 ODM")}<ArrowRight /></Link></Button>
+          <Button asChild variant="outline" size="lg" className="border-primary/50 bg-background"><Link to="/">{t("Explore OEM & ODM", "探索 OEM 及 ODM")}<ArrowUpRight /></Link></Button>
+          <Button asChild size="lg"><Link to="/contact?type=odm">{t("Start your robot project", "開展你的機械人項目")}<ArrowRight /></Link></Button>
         </div></div></section>
       </div>
     </Page>
