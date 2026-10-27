@@ -16,10 +16,8 @@ const Technology = () => {
   const reduced = useReducedMotion();
   const [still, setStill] = useState(true);
   const [active, setActive] = useState(0);
-  const [showCta, setShowCta] = useState(false);
   const [mobile, setMobile] = useState(false);
   const chaptersRef = useRef<(HTMLElement | null)[]>([]);
-  const closingRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
@@ -45,10 +43,6 @@ const Technology = () => {
         if (d < distance) { distance = d; nearest = i; }
       });
       setActive(nearest);
-      const second = chaptersRef.current[1]?.getBoundingClientRect();
-      const closing = closingRef.current?.getBoundingClientRect();
-      const closingInView = Boolean(closing && closing.top < window.innerHeight && closing.bottom > 0);
-      setShowCta(Boolean(second && second.bottom < target && !closingInView));
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update(); window.addEventListener("scroll", schedule, { passive: true }); window.addEventListener("resize", schedule);
@@ -131,8 +125,7 @@ const Technology = () => {
           <motion.ol {...reveal} className="story-journey">{chapters.map((chapter, i) => { const Icon = icons[i]; return <li key={i}><span className="story-journey-icon"><Icon size={22} /></span><h3 className="mt-4 font-display text-xl">{t(["Idea", "Sketch", "Prototype", "Mass production", "Market"][i], ["構想", "草圖", "原型", "量產", "市場"][i])}</h3><p className="mt-2 text-xs text-muted-foreground">{timings[i]}</p></li>; })}</motion.ol>
         </div>
       </section>
-      <section ref={closingRef} className="story-closing px-5 py-10 text-center md:py-12"><motion.div {...reveal} className="mx-auto max-w-3xl"><h2 className="font-display text-4xl font-bold sm:text-5xl">{t("Your idea could be chapter one.", "你的構想，可以成為第一章。")}</h2><p className="mt-5 text-base">{t("Tell us about it. NDA first, quote in 5 days.", "告訴我們吧。先簽保密協議，5 天內報價。")}</p><Button asChild size="lg" className="mt-8 rounded-full"><Link to="/contact?type=odm">{t("Start your project", "開始你的項目")}<ArrowRight /></Link></Button></motion.div></section>
-      {showCta && <Button asChild className="story-sticky-cta rounded-full shadow-lg"><Link to="/contact?type=odm">{t("Start your project", "開始你的項目")}<ArrowRight size={16} /></Link></Button>}
+      <section className="story-closing px-5 py-10 text-center md:py-12"><motion.div {...reveal} className="mx-auto max-w-3xl"><h2 className="font-display text-4xl font-bold sm:text-5xl">{t("Your idea could be chapter one.", "你的構想，可以成為第一章。")}</h2><p className="mt-5 text-base">{t("Tell us about it. NDA first, quote in 5 days.", "告訴我們吧。先簽保密協議，5 天內報價。")}</p><Button asChild size="lg" className="mt-8 rounded-full"><Link to="/contact?type=odm">{t("Start your project", "開始你的項目")}<ArrowRight /></Link></Button></motion.div></section>
     </Page>
   );
 };
