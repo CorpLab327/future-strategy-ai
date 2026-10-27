@@ -24,6 +24,7 @@ const Nav = () => {
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
   const links: [string, string][] = [
+    ["/robots", t("Robots", "機械人")],
     ["/technology", t("Technology", "核心技術")],
     ["/about", t("About", "關於我們")],
     ["/blog", t("Blog", "文章")],
@@ -80,6 +81,7 @@ const Footer = () => {
           <a href="mailto:info@corporatelab.io" className="mt-4 inline-block text-sm text-primary">info@corporatelab.io</a>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm text-muted-foreground">
+          <Link to="/robots" className="hover:text-foreground">{t("Robots", "機械人")}</Link>
           <Link to="/technology" className="hover:text-foreground">{t("Technology", "核心技術")}</Link>
           <Link to="/about" className="hover:text-foreground">{t("About", "關於我們")}</Link>
           <Link to="/blog" className="hover:text-foreground">{t("Blog", "文章")}</Link>
