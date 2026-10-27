@@ -7,8 +7,10 @@ const LineArt = ({ children, className = "", viewBox = "0 0 120 120" }: { childr
 // Shared mechanical vocabulary keeps large illustrations and small details consistent.
 const Bearing = ({ x, y, r }: { x: number; y: number; r: number }) => (
   <g transform={`translate(${x} ${y})`}>
+    <g className="about-art-spin">
     <circle r={r} className="about-art-surface" /><circle r={r * .72} /><circle r={r * .32} />
     {[0, 60, 120, 180, 240, 300].map(angle => <path key={angle} transform={`rotate(${angle})`} d={`M0 ${-r * .84}v${r * .1}`} />)}
+    </g>
   </g>
 );
 
@@ -17,8 +19,8 @@ const MechanicalRobot = () => (
     <path className="about-art-surface" d="M253 62L240 76V113L255 129H305L320 113V76L307 62ZM231 149L211 170L229 247L253 267H307L331 247L349 170L329 149ZM252 270L246 312L237 331L248 355H312L323 331L314 312L308 270Z" />
     <path className="about-art-wash" d="M250 84L258 79H302L310 84V101L299 107H261L250 101ZM247 162H313L326 180L312 222H248L234 180ZM256 281H304V311H256Z" />
     <path d="M258 68H302M247 113L259 119H301L313 113M268 131V146M292 131V146M273 135H287M273 141H287M237 171L245 184L253 213M323 171L315 184L307 213M255 233H305M251 240H309M258 250H302M264 288H296M264 297H296M264 306H296M254 323H306L312 339H248ZM264 346H296" />
-    <path d="M273 172H287L294 183V199L280 208L266 199V183ZM276 180H284V197H276" />
-    {[253, 307].map(x => <g key={x}><circle cx={x} cy="154" r="2" /><circle cx={x} cy="255" r="2" /><circle cx={x} cy="332" r="2" /></g>)}
+    <path className="about-art-visor" d="M273 172H287L294 183V199L280 208L266 199V183ZM276 180H284V197H276" />
+    {[253, 307].map(x => <g key={x}><circle cx={x} cy="154" r="2" className="about-art-dot" /><circle cx={x} cy="255" r="2" className="about-art-dot" /><circle cx={x} cy="332" r="2" className="about-art-dot" /></g>)}
     {[false, true].map(mirrored => <g key={String(mirrored)} transform={mirrored ? "translate(560 0) scale(-1 1)" : undefined}>
       <Bearing x={213} y={174} r={22} />
       <path className="about-art-surface" d="M192 194L180 240L190 252L209 247L224 199ZM179 280L169 331L184 344L204 286ZM169 337L166 362L176 377L191 370L192 344Z" />
@@ -41,7 +43,7 @@ export const BlueprintRobot = () => (
     </g>
     <g className="about-robot-turn"><MechanicalRobot /></g>
     <g className="about-art-secondary" strokeWidth="1.1">
-      <path d="M318 95H398L421 72M334 222H400L426 243M324 432H409L425 448" />
+      <path className="about-art-leader" d="M318 95H398L421 72M334 222H400L426 243M324 432H409L425 448" />
       <circle cx="318" cy="95" r="3" /><circle cx="334" cy="222" r="3" /><circle cx="324" cy="432" r="3" />
       <g transform="translate(458 70)"><path className="about-art-surface" d="M-24 -16L0 -26L24 -16V12L0 24L-24 12Z" /><path d="M-24 -16L0 -4L24 -16M0 -4V24M-17 -10V8L-7 13M7 0V13L17 8" /><path d="M-18 36H18M-10 42H10" /></g>
       <g transform="translate(458 273)"><Bearing x={0} y={0} r={28} /><path d="M-28 0H-39M28 0H39M0 -28V-39M0 28V39M-22 48H22M-12 54H12" /></g>

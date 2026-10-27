@@ -308,6 +308,14 @@
 .about-art-guide { opacity: .3; }
 .about-art-secondary { opacity: .65; }
 .about-robot-turn { transform-origin: 280px 300px; animation: about-turn 24s ease-in-out infinite; }
+/* Subtle living details on the hero blueprint drawing */
+.about-robot-art .about-art-spin { transform-box: fill-box; transform-origin: center; animation: about-spin 26s linear infinite; }
+.about-robot-art .about-art-dot { animation: about-pulse 2.8s ease-in-out infinite; }
+.about-robot-art .about-art-visor { animation: about-pulse 4.2s ease-in-out infinite; }
+.about-robot-art .about-art-leader { stroke-dasharray: 6 150; animation: about-leader 7s linear infinite; }
+@keyframes about-spin { to { transform: rotate(360deg); } }
+@keyframes about-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes about-leader { to { stroke-dashoffset: -156; } }
 .about-timeline-icon { width: 76px; height: 76px; margin-bottom: 46px; color: hsl(var(--primary)); }
 .about-timeline li p { margin-top: 0; }
 .about-timeline li::after { content: ''; position: absolute; top: 97px; left: 0; right: -40px; height: 1px; background: hsl(var(--primary) / .35); }
