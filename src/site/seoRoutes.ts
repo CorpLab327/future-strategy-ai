@@ -3,6 +3,25 @@ import oemCover from "../assets/oem-blueprint-cover.jpg.asset.json";
 /** Canonical production origin — never derive URLs from window.location. */
 export const SITE_ORIGIN = "https://www.corporatelab.io";
 
+/** Shared branding for static HTML and the rendered page. */
+export const ORG_LD = {
+  "@type": "Organization",
+  "@id": `${SITE_ORIGIN}/#organization`,
+  name: "Corporate Lab",
+  url: `${SITE_ORIGIN}/`,
+  logo: `${SITE_ORIGIN}/favicon.png`,
+  description: "Corporate Lab designs, engineers and manufactures custom AI robots — OEM/ODM from concept and prototype to mass production.",
+  email: "info@corporatelab.io",
+};
+
+export const WEBSITE_LD = {
+  "@type": "WebSite",
+  "@id": `${SITE_ORIGIN}/#website`,
+  name: "Corporate Lab",
+  url: `${SITE_ORIGIN}/`,
+  publisher: { "@id": ORG_LD["@id"] },
+};
+
 export interface SeoRoute {
   title: string;
   description: string;
@@ -41,4 +60,13 @@ export const SEO_ROUTES: Record<string, SeoRoute> = {
     description: "How Corporate Lab handles your personal data.",
     image: oemCover.url,
   },
+};
+
+/** Only actual indexable pages; redirects and deleted pages are excluded. */
+export const INDEXABLE_ROUTES = Object.keys(SEO_ROUTES);
+
+export const createSitemap = () => {
+  const urls = INDEXABLE_ROUTES.map((route) => `  <url><loc>${SITE_ORIGIN}${route}</loc></url>`);
+  // Omit lastmod until authoritative page-specific content dates are available.
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 };

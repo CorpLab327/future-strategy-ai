@@ -3,10 +3,9 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import fs from "fs";
 import { componentTagger } from "lovable-tagger";
-import { SEO_ROUTES } from "./src/site/seoRoutes";
+import { SEO_ROUTES, SITE_ORIGIN, ORG_LD, WEBSITE_LD, createSitemap } from "./src/site/seoRoutes";
 
-const SITE = "https://www.corporatelab.io";
-const STATIC_ROUTES = ["/", "/technology", "/about", "/contact", "/privacy"];
+const SITE = SITE_ORIGIN;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Emits sitemap.xml at build time from the static route list. */
@@ -14,9 +13,7 @@ const sitemap = (): Plugin => ({
   name: "sitemap",
   apply: "build",
   generateBundle() {
-    const buildDate = new Date().toISOString().slice(0, 10);
-    const urls = STATIC_ROUTES.map((r) => `  <url><loc>${SITE}${r}</loc><lastmod>${buildDate}</lastmod></url>`);
-    this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n` });
+    this.emitFile({ type: "asset", fileName: "sitemap.xml", source: createSitemap() });
   },
 });
 
@@ -37,7 +34,6 @@ const staticRouteHeads = (): Plugin => ({
     const setMeta = (html: string, attr: string, key: string, value: string) =>
       html.replace(new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(")`), `$1${esc(value)}$2`);
     for (const [route, meta] of Object.entries(SEO_ROUTES)) {
-      if (route === "/") continue;
       const url = `${SITE}${route}`;
       const img = meta.image.startsWith("http") ? meta.image : `${SITE}${meta.image}`;
       let html = template.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
@@ -50,6 +46,7 @@ const staticRouteHeads = (): Plugin => ({
       html = setMeta(html, "name", "twitter:title", meta.title);
       html = setMeta(html, "name", "twitter:description", meta.description);
       html = setMeta(html, "name", "twitter:image", img);
+      html = html.replace(/<script type="application\/ld\+json" data-brand-ld>[\s\S]*?<\/script>/, `<script type="application/ld+json" data-brand-ld>${JSON.stringify({ "@context": "https://schema.org", "@graph": [ORG_LD, WEBSITE_LD] })}</script>`);
       const dir = path.join(dist, route);
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, "index.html"), html);
