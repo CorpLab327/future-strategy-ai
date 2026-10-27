@@ -77,10 +77,10 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
       </Section>
 
       <Section title={t("A clear path takes you from discovery to production.", "清晰的時間表，帶你由探索邁向量產。") }>
-        <div className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-stretch">
           {process.map(([p, duration], i) => (
             <Fragment key={p}>
-              <motion.div {...reveal} className="flex-1 rounded-2xl border border-border bg-card p-4 text-center">
+              <motion.div {...reveal} className="flex flex-1 flex-col justify-center rounded-2xl border border-border bg-card p-4 text-center">
                 <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span><p className="mt-1 font-display text-lg font-bold uppercase">{p}</p>
                  <p className="mt-3 text-sm font-medium text-primary">{duration}</p>
               </motion.div>
