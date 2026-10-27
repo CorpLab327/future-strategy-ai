@@ -105,16 +105,17 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
 
       <Section title={t("One partner brings all five capabilities together.", "一個伙伴，集齊五大能力。") }>
         <div className="hidden overflow-hidden rounded-2xl border border-border md:block">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-card"><tr><th className="p-4" />{cols.map((c, i) => <th key={c} className={`p-4 font-display uppercase ${i === 2 ? "text-primary" : ""}`}>{c}</th>)}</tr></thead>
-            <tbody>{rows.map(([r, ...v]) => <tr key={r} className="border-t border-border"><td className="p-4 font-medium">{r}</td>{v.map((x, i) => <td key={i} className={`p-4 ${i === 2 ? "font-semibold text-primary" : "text-muted-foreground"}`}>{x}</td>)}</tr>)}</tbody>
+          <table className="w-full table-fixed text-base">
+            <colgroup><col className="w-[34%]" /><col /><col /><col /></colgroup>
+            <thead className="bg-card"><tr><th className="p-5 text-left align-middle font-display text-sm uppercase tracking-wider text-muted-foreground">{t("Capability", "能力")}</th>{cols.map((c, i) => <th key={c} className={`p-5 text-center align-middle font-display text-sm uppercase ${i === 2 ? "text-primary" : "text-foreground"}`}>{c}</th>)}</tr></thead>
+            <tbody>{rows.map(([r, ...v]) => <tr key={r} className="border-t border-border"><td className="p-5 text-left align-middle font-medium">{r}</td>{v.map((x, i) => <td key={i} className={`p-5 text-center align-middle ${i === 2 ? "bg-primary/5 font-semibold text-primary" : "text-muted-foreground"}`}>{x}</td>)}</tr>)}</tbody>
           </table>
         </div>
         <div className="grid gap-3 md:hidden">
           {rows.map(([r, ...v]) => (
-            <div key={r} className="rounded-2xl border border-border bg-card p-4">
-              <p className="font-display font-bold uppercase">{r}</p>
-              {v.map((x, i) => <p key={i} className={`mt-1 flex justify-between gap-4 text-sm ${i === 2 ? "text-primary" : "text-muted-foreground"}`}><span>{cols[i]}</span><span className="text-right">{x}</span></p>)}
+            <div key={r} className="rounded-2xl border border-border bg-card p-5">
+              <p className="font-display text-lg font-bold uppercase">{r}</p>
+              {v.map((x, i) => <p key={i} className={`mt-2 flex items-center justify-between gap-4 text-base ${i === 2 ? "font-semibold text-primary" : "text-muted-foreground"}`}><span>{cols[i]}</span><span className="text-right">{x}</span></p>)}
             </div>
           ))}
         </div>
