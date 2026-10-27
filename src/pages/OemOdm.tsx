@@ -84,7 +84,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
                 <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span><p className="mt-1 font-display text-lg font-bold uppercase">{p}</p>
                  <p className="mt-3 text-sm font-medium text-primary">{duration}</p>
               </motion.div>
-              {i < 5 && <span title="Go / no-go" className="mx-auto h-4 w-4 shrink-0 rotate-45 border-2 border-primary bg-background" />}
+              {i < 5 && <span title="Go / no-go" className="mx-auto h-4 w-4 shrink-0 rotate-45 self-center border-2 border-primary bg-background" />}
             </Fragment>
           ))}
         </div>
