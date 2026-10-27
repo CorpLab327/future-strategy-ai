@@ -65,6 +65,11 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
               <p className={`mt-2 font-display font-bold uppercase ${i === 0 ? "text-3xl" : "text-xl"}`}>{n}</p>
               <p className={`mt-4 font-medium text-primary ${i === 0 ? "font-display text-4xl font-bold" : "text-base"}`}>{p}</p>
               <p className="mt-3 text-sm text-muted-foreground">{detail}</p>
+              {i === 0 && (
+                <Button asChild size="lg" className="mt-6 rounded-full">
+                  <a href="#discovery">{t("Get a quote for your first prototype", "為你第一台原型機取得報價")}<ArrowRight /></a>
+                </Button>
+              )}
             </motion.div>
           ))}
         </div>
