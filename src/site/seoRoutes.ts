@@ -1,4 +1,6 @@
 import oemCover from "../assets/oem-blueprint-cover.jpg.asset.json";
+import factory from "../assets/oem/factory-p1661.jpg.asset.json";
+import skeleton from "../assets/oem/oem-skeletal-structure.jpg.asset.json";
 
 /** Canonical production origin — never derive URLs from window.location. */
 export const SITE_ORIGIN = "https://www.corporatelab.io";
@@ -59,6 +61,16 @@ export const SEO_ROUTES: Record<string, SeoRoute> = {
     title: "Privacy Policy | Corporate Lab",
     description: "Read Corporate Lab's privacy policy to understand how personal information submitted through our website is collected, used and protected, and how to contact us.",
     image: oemCover.url,
+  },
+  "/robot-oem-manufacturing": {
+    title: "Robot OEM Manufacturing | Corporate Lab",
+    description: "Bring your robot design to production with Corporate Lab. OEM services include production engineering, validation, pilot runs and manufacturing. First run MOQ: 50.",
+    image: factory.url,
+  },
+  "/robot-odm-development": {
+    title: "Custom Robot ODM Design & Development | Corporate Lab",
+    description: "Develop a custom AI robot with Corporate Lab. ODM integrates industrial design, mechanical engineering, electronics, AI software and prototypes from USD 78,000.",
+    image: skeleton.url,
   },
 };
 

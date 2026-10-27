@@ -10,6 +10,7 @@ import { NdaBadge, Section, reveal } from "@/site/blocks";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
 import OemTechnologyMap from "@/site/OemTechnologyMap";
+import RobotBuyerLinks from "@/site/RobotBuyerLinks";
 import { SERVICES_LD } from "@/site/servicesData";
 import f1661 from "@/assets/oem/factory-p1661.jpg.asset.json";
 import f1553 from "@/assets/oem/factory-p1553.jpg.asset.json";
@@ -122,6 +123,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
       </Section>
 
 
+      <RobotBuyerLinks />
       <section id="discovery" className="scroll-mt-20 px-5 py-10 lg:px-8 lg:py-12">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
           <div><h2 className="font-display text-4xl font-bold uppercase sm:text-5xl">{t("Start your robot project with a discovery call.", "從初步洽談，展開你的機械人項目。")}</h2><div className="mt-5"><NdaBadge /></div></div>
