@@ -10,6 +10,7 @@ import { PageHero, Section, Tile } from "@/site/blocks";
 import { Button } from "@/components/ui/button";
 import { RobotsStoryVisual } from "@/site/RobotsStoryVisual";
 import { ROBOT_JOURNEY as journey } from "@/site/robotsStory";
+import RobotBuyerLinks from "@/site/RobotBuyerLinks";
 
 const Technology = () => {
   const t = useT();
@@ -114,6 +115,7 @@ const Technology = () => {
         </motion.div>
       </section>
 
+      <RobotBuyerLinks />
       <section className="border-t border-border bg-card px-5 py-10 md:px-8 md:py-12">
         <div className="mx-auto max-w-6xl text-center"><motion.h2 {...reveal} className="font-display text-3xl font-bold sm:text-4xl">{t("The whole journey at a glance.", "一眼看清整段旅程。")}</motion.h2>
           <motion.ol {...reveal} className="story-journey">{chapters.map((chapter, i) => { const Icon = icons[i]; return <li key={i}><span className="story-journey-icon"><Icon size={22} /></span><h3 className="mt-4 font-display text-xl">{t(["Idea", "Sketch", "Prototype", "Mass production", "Market"][i], ["構想", "草圖", "原型", "量產", "市場"][i])}</h3><p className="mt-2 text-xs text-muted-foreground">{timings[i]}</p></li>; })}</motion.ol>
