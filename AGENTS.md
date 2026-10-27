@@ -1,6 +1,5 @@
 ## Architecture rules
 
-- Robots story uses page-scoped `.robots-story` styles, dedicated story visuals, and approved numeric commitments in `robotsStory.ts`; keep the desktop pinned stage and mobile per-chapter visuals isolated from other pages.
 
 - Global locale state lives in `LanguageContext`; persist the visitor's English or Traditional Chinese choice so every localized surface stays consistent. Page copy is written inline as paired strings via `useT()` from `src/site/i18n.ts`.
 - About uses page-scoped semantic tokens and dedicated SVG illustrations in `AboutArt`, with reduced-motion-safe animation, to isolate its editorial identity from the shared site theme; Arena links must target the separate project, not an internal fallback route.
