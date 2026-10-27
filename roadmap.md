@@ -1,5 +1,7 @@
 # OEM service design and commercial terms
 
+- [x] Create six topic-specific blog covers and show each on both language versions; verified six loaded covers in each listing and the article cover, with no runtime errors.
+
 - [x] Add search-focused OEM/ODM, robotics engineering and AI service text to homepage and technology page (both languages), sharper search titles/descriptions, removed leftover arena wording on technology page; needs publishing, then Google recrawl.
 
 - [x] Remove remaining legacy wording from homepage, About and contact in both languages: removed About arena/combat copy and disabled Arena button, focused contact copy on robot services, corrected the Chinese CORPORATES label and hero sentence; verified all three pages in both languages, enquiry navigation and 10 tests. Publishing and Google recrawling remain necessary for search updates.
