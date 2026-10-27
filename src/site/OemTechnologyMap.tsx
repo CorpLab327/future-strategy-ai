@@ -7,11 +7,11 @@ import skeletonImageUrl from "@/assets/oem/oem-skeletal-structure-bottom.jpg";
 /** Four core technology modules, each with its media shown directly below its name. */
 export default function OemTechnologyMap() {
   const t = useT();
-  const modules: { name: string; media: { type: "video" | "image"; src: string; focus?: string } }[] = [
+  const modules: { name: string; media: { type: "video" | "image"; src: string; focus?: string; fit?: "cover" | "contain" } }[] = [
     { name: t("Robot control", "機器人控制"), media: { type: "video", src: robotControlVideo.url, focus: "center 78%" } },
     { name: t("Communication", "通訊"), media: { type: "video", src: communicationVideo.url } },
     { name: t("Integrated joints", "一體化關節"), media: { type: "image", src: jointsImageUrl } },
-    { name: t("Skeletal structure", "骨架結構"), media: { type: "image", src: skeletonImageUrl } },
+    { name: t("Skeletal structure", "骨架結構"), media: { type: "image", src: skeletonImageUrl, fit: "contain" } },
   ];
   return (
     <div>
@@ -26,7 +26,7 @@ export default function OemTechnologyMap() {
               {media.type === "video" ? (
                 <video src={media.src} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" style={{ objectPosition: media.focus ?? "center" }} autoPlay muted loop playsInline preload="metadata" aria-label={name} />
               ) : (
-                <img src={media.src} alt={name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                <img src={media.src} alt={name} loading="lazy" className={`h-full w-full transition-transform duration-500 ${media.fit === "contain" ? "object-contain p-2" : "object-cover"} group-hover:scale-110`} />
               )}
             </div>
           </figure>
