@@ -2,19 +2,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Robots from "./pages/Robots";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Technology from "./pages/Technology";
 import OemOdm from "./pages/OemOdm";
 import About from "./pages/About";
-import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
-import BlogPost from "./pages/BlogPost";
-import AdminLogin from "./pages/admin/AdminLogin";
-import AdminPosts from "./pages/admin/AdminPosts";
-import AdminEditor from "./pages/admin/AdminEditor";
-import { RequireAdmin } from "./blog/admin";
-import { Navigate } from "react-router-dom";
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
@@ -33,16 +25,9 @@ const App = () => (
           <Routes>
             <Route path="/" element={<OemOdm home />} />
             <Route path="/oem-odm" element={<Navigate to="/" replace />} />
-            <Route path="/robots" element={<Robots />} />
+            <Route path="/robots" element={<Navigate to="/technology" replace />} />
             <Route path="/technology" element={<Technology />} />
             <Route path="/about" element={<About />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/category/:category" element={<Blog />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="/admin/login" element={<AdminLogin />} />
-            <Route path="/admin" element={<Navigate to="/admin/posts" replace />} />
-            <Route path="/admin/posts" element={<RequireAdmin><AdminPosts /></RequireAdmin>} />
-            <Route path="/admin/posts/:id" element={<RequireAdmin><AdminEditor /></RequireAdmin>} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
