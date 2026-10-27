@@ -85,7 +85,6 @@ const Technology = () => {
           {chapters.map((chapter, i) => <a key={i} href={`#chapter-${i + 1}`} onClick={scrollTo(`chapter-${i + 1}`)} aria-label={`${t("Chapter", "章節")} 0${i + 1} · ${chapter.name}`} aria-current={active === i ? "step" : undefined} className={i <= active ? "is-reached" : ""}>0{i + 1}</a>)}
         </nav>
         <div className="story-chapter-copy">{chapters.map((chapter, i) => <article id={`chapter-${i + 1}`} key={i} ref={(el) => { chaptersRef.current[i] = el; }} className={`story-chapter ${active === i ? "is-active" : ""}`}>
-          {mobile && <motion.div {...reveal}><RobotsStoryVisual stage={i} still={still} active={active === i} /></motion.div>}
           <motion.div {...reveal} className="story-chapter-text">
             <span className="story-chapter-number" aria-hidden="true">0{i + 1}</span>
             <p className="font-mono text-xs uppercase text-primary">{t("Chapter", "章節")} 0{i + 1} · {chapter.name}</p>
@@ -94,6 +93,7 @@ const Technology = () => {
             <div className="mt-7 flex flex-wrap gap-2">{chapter.stats.map(stat => <span key={stat} className="story-stat">{stat}</span>)}</div>
             {i === 4 && <><p className="mt-3 text-xs text-muted-foreground">{t("Founding team's robotics platform", "創辦團隊的機械人平台")}</p><AsSeenOn /></>}
           </motion.div>
+          {mobile && <motion.div {...reveal}><RobotsStoryVisual stage={i} still={still} active={active === i} /></motion.div>}
         </article>)}</div>
         {!mobile && <div className="story-pinned"><div className="story-pinned-stage" data-stage={active + 1}>{chapters.map((_, i) => <div key={i} className={`story-visual-layer ${i === active ? "is-active" : ""}`} aria-hidden={i !== active}><RobotsStoryVisual stage={i} still={still} active={active === i} /></div>)}</div></div>}
       </section>
