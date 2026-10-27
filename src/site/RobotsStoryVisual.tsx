@@ -6,7 +6,7 @@ import joints from "@/assets/oem/oem-integrated-joints.jpg.asset.json";
 import factory1 from "@/assets/oem/factory-p1661.jpg.asset.json";
 import factory2 from "@/assets/oem/factory-p1553.jpg.asset.json";
 import factory3 from "@/assets/oem/factory-p1554.jpg.asset.json";
-import factory4 from "@/assets/oem/factory-p1660.jpg.asset.json";
+import factory4 from "@/assets/oem/factory-line-a.jpg.asset.json";
 import market from "@/assets/robot-bay.jpg.asset.json";
 
 export const storyShareImage = factory1.url;
