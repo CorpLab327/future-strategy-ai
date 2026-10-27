@@ -6,7 +6,7 @@ import Page from "@/site/Layout";
 import { SEO_ROUTES } from "@/site/seoRoutes";
 import { useT } from "@/site/i18n";
 import { HeroVideo } from "@/site/HeroVideo";
-import { NdaBadge, Section, Tile, reveal } from "@/site/blocks";
+import { NdaBadge, Section, reveal } from "@/site/blocks";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
 import OemTechnologyMap from "@/site/OemTechnologyMap";
