@@ -21,7 +21,6 @@ const factoryPhotos = [f1661, f1553, f1554, f1660, f1552].map((a) => a.url);
 
 const OemOdm = ({ home = false }: { home?: boolean }) => {
   const t = useT();
-  const stages = [t("Concept", "概念"), t("Design", "設計"), t("Engineering", "工程"), t("Software", "軟件"), t("Tooling", "模具"), t("Production", "生產")];
   const process = [
     [t("Discover", "探索"), t("2 weeks", "2 週")], [t("Design", "設計"), t("3 weeks", "3 週")],
     [t("Prototype", "原型"), t("8 weeks", "8 週")], [t("Validate", "驗證"), t("4 weeks", "4 週")],
