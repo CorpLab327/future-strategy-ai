@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useT } from "./i18n";
 import sketch from "@/assets/oem/oem-skeletal-structure.jpg.asset.json";
-import control from "@/assets/oem/oem-robot-control.mp4.asset.json";
+import control from "@/assets/oem/prototype-motion-demo.mp4.asset.json";
 import joints from "@/assets/oem/oem-integrated-joints.jpg.asset.json";
 import factory1 from "@/assets/oem/factory-p1661.jpg.asset.json";
 import factory2 from "@/assets/oem/factory-p1553.jpg.asset.json";
