@@ -24,6 +24,7 @@ const Nav = () => {
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
   const links: [string, string][] = [
+    ["/", t("Home", "首頁")],
     ["/technology", t("Technology", "核心技術")],
     ["/about", t("About", "關於我們")],
     ["/contact", t("Contact", "聯絡")],
