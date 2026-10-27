@@ -1,6 +1,6 @@
 # OEM service design and commercial terms
 
-- [ ] Check Google's indexed branding, verify the current logo, remove obsolete search references and correct technical SEO signals; publishing and Google's recrawl are separate steps.
+- [x] Checked Google indexing and live favicon eligibility; unified company/site search identity, removed deleted-blog RSS advertising and misleading sitemap build dates, and verified 12 tests plus both main pages. Changes require publishing; Google's logo refresh remains outside the site's control.
 
 - [x] Upgrade every About illustration with detailed, consistent white-and-blue engineering artwork; verified both languages, small screens and reduced motion.
 
