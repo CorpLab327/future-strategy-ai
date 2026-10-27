@@ -26,7 +26,7 @@ export default function OemTechnologyMap() {
               {media.type === "video" ? (
                 <video src={media.src} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" style={{ objectPosition: media.focus ?? "center" }} autoPlay muted loop playsInline preload="metadata" aria-label={name} />
               ) : (
-                <img src={media.src} alt={name} loading="lazy" className={`h-full w-full transition ${name === modules[3].name ? "object-cover" : "object-contain p-3"}-transform duration-500 group-hover:scale-110`} />
+                <img src={media.src} alt={name} loading="lazy" className={`h-full w-full transition-transform duration-500 ${name === modules[3].name ? "object-cover" : "object-contain p-3"} group-hover:scale-110`} />
               )}
             </div>
           </figure>
