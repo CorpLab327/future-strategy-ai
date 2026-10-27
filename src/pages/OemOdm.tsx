@@ -1,12 +1,12 @@
 import { Fragment } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Bot, Rocket, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Page from "@/site/Layout";
 import { SEO_ROUTES } from "@/site/seoRoutes";
 import { useT } from "@/site/i18n";
 import { HeroVideo } from "@/site/HeroVideo";
-import { NdaBadge, Section, Tile, reveal } from "@/site/blocks";
+import { NdaBadge, Section, reveal } from "@/site/blocks";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
 import OemTechnologyMap from "@/site/OemTechnologyMap";
@@ -102,12 +102,6 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
       </Section>
 
 
-      <Section title={t("We build for teams with a robot in mind.", "為心中有機械人構想的團隊而打造。") } alt>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Tile icon={Rocket} title={t("Startups", "初創企業")} /><Tile icon={Sparkles} title={t("IP brands", "IP 品牌")} />
-          <Tile icon={BookOpen} title={t("CORPORATES", "企業")} /><Tile icon={Bot} title={t("Service robots", "服務型機械人")} />
-        </div>
-      </Section>
 
       <Section title={t("One partner brings all five capabilities together.", "一個伙伴，集齊五大能力。") }>
         <div className="hidden overflow-hidden rounded-2xl border border-border md:block">
