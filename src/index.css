@@ -352,9 +352,10 @@
 @media (max-width: 639px) {
   .about-section { padding: 32px 24px; }
   .about-heading { font-size: 32px; }
-  .about-hero { min-height: 590px; }
-  .about-robot-art { width: 100%; min-width: 450px; opacity: .27; }
-  .about-hero-drawing { right: -160px; }
+  .about-hero { min-height: 0; flex-direction: column; }
+  .about-robot-art { width: 100%; min-width: 0; opacity: 1; }
+  .about-hero-drawing { position: relative; inset: auto; z-index: 0; width: 100%; height: 340px; order: 2; margin-bottom: 24px; justify-content: center; }
+  .about-hero-copy { order: 1; background: none; }
   .about-hero h1 { font-size: 40px; }
 }
 @media (max-width: 767px) {
