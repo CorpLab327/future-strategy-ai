@@ -36,28 +36,28 @@ export interface SeoRoute {
  */
 export const SEO_ROUTES: Record<string, SeoRoute> = {
   "/": {
-    title: "AI Robot OEM & ODM Manufacturer | Corporate Lab",
-    description: "AI robot OEM/ODM manufacturer. Corporate Lab designs, engineers and builds custom robots — robotics engineering, AI software, prototypes and mass production.",
+    title: "Custom AI Robot OEM & ODM Manufacturing | Corporate Lab",
+    description: "Develop custom AI robots with Corporate Lab. OEM/ODM services cover robot design, engineering, prototyping, validation and production, from idea to market.",
     image: oemCover.url,
   },
   "/technology": {
     title: "Robotics Engineering & AI Technology | Corporate Lab",
-    description: "Robotics engineering and AI by Corporate Lab: robot control, communication, integrated joints and skeletal structure — hire us for one module or a full robot.",
+    description: "Explore robot control, communication, integrated joints and skeletal structure. Corporate Lab takes robotics engineering from concept to prototype and production.",
     image: oemCover.url,
   },
   "/about": {
-    title: "About Corporate Lab | Engineers first. Robots that ship.",
-    description: "Corporate Lab designs, engineers and manufactures custom AI robots. Our OEM/ODM team takes projects from concept and prototype to mass production.",
+    title: "About Corporate Lab | AI Robotics OEM & ODM Company",
+    description: "Meet Corporate Lab, an AI robotics OEM/ODM company. Discover our engineering approach, mission and capabilities for bringing custom robots from idea to production.",
     image: oemCover.url,
   },
   "/contact": {
-    title: "Contact – Start Your Robot Project | Corporate Lab",
-    description: "Tell us about your robot idea — Corporate Lab handles design, engineering and manufacturing as your OEM/ODM partner.",
+    title: "Contact Corporate Lab | Robot OEM & ODM Project Enquiries",
+    description: "Discuss your custom robot project with Corporate Lab. Enquire about OEM/ODM design, robotics engineering, prototypes and production, and request a project quote.",
     image: oemCover.url,
   },
   "/privacy": {
     title: "Privacy Policy | Corporate Lab",
-    description: "How Corporate Lab handles your personal data.",
+    description: "Read Corporate Lab's privacy policy to understand how personal information submitted through our website is collected, used and protected, and how to contact us.",
     image: oemCover.url,
   },
 };
