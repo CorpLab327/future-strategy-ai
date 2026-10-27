@@ -89,7 +89,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
           ))}
         </div>
         <p className="mt-4 flex items-center gap-2 font-mono text-xs uppercase text-muted-foreground"><span className="h-3 w-3 rotate-45 border-2 border-primary" />{t("Go / no-go gate", "通過／停止關卡")}</p>
-        <p className="mt-6 max-w-3xl text-sm text-muted-foreground">{t("Prototype target: approximately 12 weeks. The stages above total 13 weeks if sequential; the project schedule is agreed during discovery.", "原型目標：約 12 週。以上階段若順序進行共需 13 週；項目時間表於探索階段確認。")}</p>
+        <p className="mt-6 max-w-3xl text-sm text-muted-foreground">{t("Prototype target: approximately 12 weeks — the stages above total 13 weeks if run sequentially, with the final schedule agreed during discovery.", "原型目標約 12 週——以上階段若順序進行共需 13 週，最終時間表於探索階段確認。")}</p>
       </Section>
 
       <Section title={t("Your robot goes from prototype to our production line.", "你的機械人，由原型走向我們的生產線。") } alt>
