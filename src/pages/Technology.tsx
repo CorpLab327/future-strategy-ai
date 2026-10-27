@@ -67,7 +67,7 @@ const Technology = () => {
   const timings = [t("Quote in 5 days", "5 天內報價"), t("2 + 3 weeks", "2 + 3 週"), t("~12 weeks", "約 12 週"), t("4 + 8 weeks", "4 + 8 週"), t("450+ stores", "450+ 間店舖")];
 
   return (
-    <Page title={t(SEO_ROUTES["/technology"].title, "機械人工程及 AI 技術｜Corporate Lab")} description={t(SEO_ROUTES["/technology"].description, "Corporate Lab 的機械人工程及 AI：機器人控制、通訊、一體化關節及骨架結構——可委託單一模組或整台機械人。")} path="/technology" jsonLd={SERVICES_LD} className={`robots-story ${still ? "robots-story-still" : ""}`}>
+    <Page title={t(SEO_ROUTES["/technology"].title, "機械人工程及 AI 技術｜Corporate Lab")} description={t(SEO_ROUTES["/technology"].description, "探索機器人控制、通訊、一體化關節及骨架結構。Corporate Lab 以自家核心技術，推動機械人工程由概念、原型製作走向量產。")} path="/technology" jsonLd={SERVICES_LD} className={`robots-story ${still ? "robots-story-still" : ""}`}>
 
       <div className="mx-auto max-w-7xl px-5 pt-10 md:px-8 lg:pt-12">
         <motion.p {...reveal} className="font-mono text-xs uppercase text-primary">{t("From idea to market", "由構想到市場")}</motion.p>

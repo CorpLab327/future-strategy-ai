@@ -19,7 +19,7 @@ const About = () => {
     { kind: "whole" as const, title: t("One partner, end to end.", "一個團隊，全程同行。"), copy: t("From first sketch to mass production, under one roof.", "從第一張草圖到量產，由同一團隊完成。") },
   ];
   return (
-    <Page title={t(SEO_ROUTES["/about"].title, "關於 Corporate Lab｜工程為本，機械人真正落地。")} description={t(SEO_ROUTES["/about"].description, "Corporate Lab 設計、工程開發並製造度身訂造的 AI 機械人。我們的 OEM／ODM 團隊帶領項目由概念、原型走向量產。")} path="/about">
+    <Page title={t(SEO_ROUTES["/about"].title, "關於 Corporate Lab｜AI 機械人 OEM／ODM 公司")} description={t(SEO_ROUTES["/about"].description, "認識 Corporate Lab，一家專注 AI 機械人 OEM／ODM 的公司。了解我們的工程理念、使命及開發能力，如何把訂製機械人從構想帶到量產。")} path="/about">
       <div className="about-page bg-background text-foreground">
         <section className="about-hero relative isolate overflow-hidden border-b border-border">
           <div className="about-hero-drawing absolute inset-0 -z-10 text-primary"><BlueprintRobot /></div>
