@@ -270,7 +270,7 @@
   }
 }
 
-/* Blog article typography */
+/* OEM technology map */
 .oem-tech-map { position: relative; height: 460px; max-width: 1000px; margin: auto; }
 .oem-tech-robot { position: absolute; left: 34%; top: 6%; width: 32%; height: 88%; margin: 0; pointer-events: none; transition: transform .45s ease, opacity .45s ease; }
 .oem-tech-robot-split { transform: scale(.82) translateY(-4%); opacity: .18; }
