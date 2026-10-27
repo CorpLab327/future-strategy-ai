@@ -48,6 +48,7 @@ function Prototype({ still, active }: { still: boolean; active: boolean }) {
 }
 
 function Market({ still, active }: { still: boolean; active: boolean }) {
+  const t = useT();
   const ref = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
