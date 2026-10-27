@@ -1,6 +1,6 @@
 # OEM service design and commercial terms
 
-- [ ] Upgrade every About illustration with detailed, consistent white-and-blue engineering artwork; verify both languages, small screens and reduced motion.
+- [x] Upgrade every About illustration with detailed, consistent white-and-blue engineering artwork; verified both languages, small screens and reduced motion.
 
 - [x] Create six topic-specific blog covers and show each on both language versions; verified six loaded covers in each listing and the article cover, with no runtime errors.
 
