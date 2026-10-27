@@ -14,8 +14,8 @@ import { SERVICES_LD } from "@/site/servicesData";
 import f1661 from "@/assets/oem/factory-p1661.jpg.asset.json";
 import f1553 from "@/assets/oem/factory-p1553.jpg.asset.json";
 import f1554 from "@/assets/oem/factory-p1554.jpg.asset.json";
-import f1660 from "@/assets/oem/factory-p1660.jpg.asset.json";
-import f1552 from "@/assets/oem/factory-p1552.jpg.asset.json";
+import f1660 from "@/assets/oem/factory-line-a.jpg.asset.json";
+import f1552 from "@/assets/oem/factory-line-b.jpg.asset.json";
 
 const factoryPhotos = [f1661, f1553, f1554, f1660, f1552].map((a) => a.url);
 
