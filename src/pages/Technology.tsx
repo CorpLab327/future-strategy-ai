@@ -74,7 +74,6 @@ const Technology = () => {
 
   return (
     <Page title={t(SEO_ROUTES["/technology"].title, "機械人工程及 AI 技術｜Corporate Lab")} description={t(SEO_ROUTES["/technology"].description, "Corporate Lab 的機械人工程及 AI：機器人控制、通訊、一體化關節及骨架結構——可委託單一模組或整台機械人。")} path="/technology" jsonLd={SERVICES_LD} className={`robots-story ${still ? "robots-story-still" : ""}`}>
-      <PageHero eyebrow={t("Technology", "核心技術")} title={t("Core technology we own — not buy", "核心技術，自有而非外購")} />
 
       <div className="mx-auto max-w-7xl px-5 pt-10 md:px-8 lg:pt-12">
         <motion.p {...reveal} className="font-mono text-xs uppercase text-primary">{t("From idea to market", "由構想到市場")}</motion.p>
@@ -99,6 +98,7 @@ const Technology = () => {
         {!mobile && <div className="story-pinned"><div className="story-pinned-stage" data-stage={active + 1}>{chapters.map((_, i) => <div key={i} className={`story-visual-layer ${i === active ? "is-active" : ""}`} aria-hidden={i !== active}><RobotsStoryVisual stage={i} still={still} active={active === i} /></div>)}</div></div>}
       </section>
 
+      <PageHero eyebrow={t("Technology", "核心技術")} title={t("Core technology we own — not buy", "核心技術，自有而非外購")} />
       <Section eyebrow={t("Three technology pillars", "三大技術支柱")} title={t("Motion. Connection. Interaction.", "動作、連接、互動。") }>
         <div className="grid gap-4 md:grid-cols-3">
           <Tile icon={Cog} title={t("Robot motion systems", "機械人運動系統")} sub={t("In-house bionic joints, whole-body posture control and competition-grade servo drives.", "自家研發仿生關節、全身姿態控制及競技級伺服驅動。") } />
