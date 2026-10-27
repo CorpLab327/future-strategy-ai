@@ -67,7 +67,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
               <p className="mt-3 text-sm text-muted-foreground">{detail}</p>
               {i === 0 && (
                 <Button asChild size="lg" className="mt-6 rounded-full">
-                  <a href="#discovery">{t("Talk to our advisor", "為你第一台原型機取得報價")}<ArrowRight /></a>
+                  <a href="#discovery">{t("Talk to our advisor", "聯絡我們的專家")}<ArrowRight /></a>
                 </Button>
               )}
             </motion.div>
