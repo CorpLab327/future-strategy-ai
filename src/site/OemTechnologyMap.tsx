@@ -2,7 +2,7 @@ import { useT } from "./i18n";
 import robotControlVideo from "@/assets/oem/oem-robot-control.mp4.asset.json";
 import communicationVideo from "@/assets/oem/oem-communication.mp4.asset.json";
 import jointsImageUrl from "@/assets/oem/oem-integrated-joints-43.jpg";
-import skeletonImageUrl from "@/assets/oem/oem-skeletal-structure-bottom.jpg";
+import skeletonImageUrl from "@/assets/oem/oem-skeletal-structure-exploded.jpg";
 
 /** Four core technology modules, each with its media shown directly below its name. */
 export default function OemTechnologyMap() {
