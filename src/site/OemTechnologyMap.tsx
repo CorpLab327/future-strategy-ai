@@ -11,7 +11,7 @@ export default function OemTechnologyMap() {
     { name: t("Robot control", "機器人控制"), media: { type: "video", src: robotControlVideo.url, focus: "center 78%" } },
     { name: t("Communication", "通訊"), media: { type: "video", src: communicationVideo.url } },
     { name: t("Integrated joints", "一體化關節"), media: { type: "image", src: jointsImageUrl } },
-    { name: t("Skeletal structure", "骨架結構"), media: { type: "image", src: skeletonImageUrl, fit: "contain" } },
+    { name: t("Skeletal structure", "骨架結構"), media: { type: "image", src: skeletonImageUrl } },
   ];
   return (
     <div>
