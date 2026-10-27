@@ -7,7 +7,7 @@ import QuoteForm from "@/site/QuoteForm";
 const Contact = () => {
   const t = useT();
   return (
-    <Page title={t(SEO_ROUTES["/contact"].title, "聯絡我們－開展機械人項目｜Corporate Lab")} description={t(SEO_ROUTES["/contact"].description, "告訴我們你的機械人構想——Corporate Lab 作為你的 OEM／ODM 夥伴，負責設計、工程及製造。")} path="/contact">
+    <Page title={t(SEO_ROUTES["/contact"].title, "聯絡 Corporate Lab｜機械人 OEM／ODM 項目查詢")} description={t(SEO_ROUTES["/contact"].description, "與 Corporate Lab 洽談你的訂製機械人項目。查詢 OEM／ODM 設計、機械人工程、原型製作及生產服務，並索取項目報價。")} path="/contact">
       <PageHero eyebrow={t("Robot OEM & ODM enquiries", "機械人 OEM 及 ODM 查詢")} title={t("Tell us about your robot project", "告訴我們你的機械人項目")} />
       <section className="px-5 pb-24 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.8fr_1.2fr]">

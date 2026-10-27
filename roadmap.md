@@ -1,5 +1,7 @@
 # OEM service design and commercial terms
 
+- [x] Update all five pages' English and Traditional Chinese search titles/descriptions; verified rendered English metadata and canonical URLs, two search tests and clean build; Google accepted sitemap resubmission. New metadata requires publishing.
+
 - [x] Checked Google indexing and live favicon eligibility; unified company/site search identity, removed deleted-blog RSS advertising and misleading sitemap build dates, and verified 12 tests plus both main pages. Changes require publishing; Google's logo refresh remains outside the site's control.
 
 - [x] Upgrade every About illustration with detailed, consistent white-and-blue engineering artwork; verified both languages, small screens and reduced motion.
