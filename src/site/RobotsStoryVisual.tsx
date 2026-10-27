@@ -73,7 +73,7 @@ export function RobotsStoryVisual({ stage, still, active = true }: { stage: numb
     </div>}
     {stage === 2 && <Prototype still={still} active={active} />}
     {stage === 3 && <div className="story-factory-mosaic">{[factory1, factory2, factory3, factory4].map((asset, i) => <img key={asset.asset_id} src={asset.url} alt={t(["Robot production and assembly facility", "Production team at the assembly line", "Shelves of robot units awaiting assembly and testing", "Worker testing robot assemblies at the production bench"][i], ["機械人生產及組裝設施", "組裝線上的生產團隊", "擱架上待組裝及測試的機械人機身", "員工於生產工作台測試機械人組裝"][i])} loading="lazy" />)}</div>}
-    {stage === 4 && <img className="story-market-photo" src={market.url} alt={t("Completed robots at an installed retail venue", "完成的機械人於零售場地運作")} loading="lazy" />}
+    {stage === 4 && <Market still={still} active={active} />}
     <figcaption><span>0{stage + 1}</span>{t(["The idea", "The sketch", "The prototype", "Mass production", "In the market"][stage], ["構想", "草圖", "原型", "量產", "推出市場"][stage])}</figcaption>
   </figure>;
 }
