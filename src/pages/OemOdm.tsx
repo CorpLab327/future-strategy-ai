@@ -32,11 +32,11 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
     [t("OEM Production", "OEM 生產"), t("Quoted separately", "另行報價"), t("First run: MOQ 50 units · Subsequent runs: MOQ 200 units", "首批最低訂量：50 件 · 後續批次最低訂量：200 件")],
   ];
   const rows: [string, string, string, string][] = [
-    [t("Own core tech", "自有核心技術"), t("No", "甚少"), t("No", "沒有"), t("Yes ", "有——專利模組")],
-    [t("AI software in-house", "自家 AI 軟件"), t("No", "沒有"), t("No", "有時"), t("Yes", "有")],
+    [t("Own core tech", "自有核心技術"), t("No", "沒有"), t("No", "沒有"), t("Yes ", "有")],
+    [t("AI software in-house", "自家 AI 軟件"), t("No", "沒有"), t("No", "沒有"), t("Yes", "有")],
     [t("Own mass-production line", "自家量產線"), t("Yes", "有"), t("No", "沒有"), t("Yes", "有")],
-    [t("Own robots already in market", "自家機械人已上市"), t("No", "沒有"), t("No", "沒有"), t("Yes ", "有——多款機械人已上市")],
-    [t("Hong Kong contracts & IP terms", "香港合約及知識產權條款"), t("No", "甚少"), t("Yes", "有時"), t("Yes", "有")],
+    [t("Own robots already in market", "自家機械人已上市"), t("No", "沒有"), t("No", "沒有"), t("Yes ", "有")],
+    [t("Hong Kong contracts & IP terms", "香港合約及知識產權條款"), t("No", "沒有"), t("Yes", "有"), t("Yes", "有")],
   ];
   const cols = [t("Typical factory", "一般工廠"), t("Design studio", "設計工作室"), "Corporate Lab"];
   return (
