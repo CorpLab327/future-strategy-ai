@@ -294,21 +294,6 @@
   .oem-tech-node { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 4px; text-align: center; min-height: 86px; }
   .oem-tech-node-label { font-size: 14px; }
 }
-.prose-blog { @apply text-base leading-8 text-foreground/90; }
-.prose-blog > * + * { @apply mt-5; }
-.prose-blog h2 { @apply mt-12 font-display text-3xl font-bold uppercase text-foreground; }
-.prose-blog h3 { @apply mt-8 font-display text-xl font-bold uppercase text-foreground; }
-.prose-blog a { @apply text-primary underline underline-offset-4; }
-.prose-blog strong { @apply font-semibold text-foreground; }
-.prose-blog ul { @apply list-disc space-y-2 pl-6; }
-.prose-blog ol { @apply list-decimal space-y-2 pl-6; }
-.prose-blog li::marker { @apply text-primary; }
-.prose-blog blockquote { @apply border-l-4 border-primary pl-5 italic text-muted-foreground; }
-.prose-blog img { @apply w-full rounded-2xl; }
-.prose-blog code { @apply rounded bg-muted px-1.5 py-0.5 font-mono text-sm; }
-.prose-blog table { @apply w-full border-collapse text-sm; }
-.prose-blog th { @apply border-b border-border bg-card p-3 text-left font-display uppercase; }
-.prose-blog td { @apply border-b border-border p-3 text-muted-foreground; }
 
 /* About page now shares the site's white/blue theme. */
 .about-inner { max-width: 1200px; margin: 0 auto; }
