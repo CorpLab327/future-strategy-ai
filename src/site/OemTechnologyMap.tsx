@@ -2,7 +2,7 @@ import { useT } from "./i18n";
 import robotControlVideo from "@/assets/oem/oem-robot-control.mp4.asset.json";
 import communicationVideo from "@/assets/oem/oem-communication.mp4.asset.json";
 import jointsImage from "@/assets/oem/oem-integrated-joints.jpg.asset.json";
-import skeletonImage from "@/assets/oem/oem-skeletal-structure.jpg.asset.json";
+import skeletonImageUrl from "@/assets/oem/oem-skeletal-structure-bottom.jpg";
 
 /** Four core technology modules, each with its media shown directly below its name. */
 export default function OemTechnologyMap() {
@@ -11,7 +11,7 @@ export default function OemTechnologyMap() {
     { name: t("Robot control", "機器人控制"), media: { type: "video", src: robotControlVideo.url, focus: "center 78%" } },
     { name: t("Communication", "通訊"), media: { type: "video", src: communicationVideo.url } },
     { name: t("Integrated joints", "一體化關節"), media: { type: "image", src: jointsImage.url } },
-    { name: t("Skeletal structure", "骨架結構"), media: { type: "image", src: skeletonImage.url } },
+    { name: t("Skeletal structure", "骨架結構"), media: { type: "image", src: skeletonImageUrl } },
   ];
   return (
     <div>
@@ -26,7 +26,7 @@ export default function OemTechnologyMap() {
               {media.type === "video" ? (
                 <video src={media.src} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" style={{ objectPosition: media.focus ?? "center" }} autoPlay muted loop playsInline preload="metadata" aria-label={name} />
               ) : (
-                <img src={media.src} alt={name} loading="lazy" className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-110" />
+                <img src={media.src} alt={name} loading="lazy" className={`h-full w-full transition ${name === modules[3].name ? "object-cover" : "object-contain p-3"}-transform duration-500 group-hover:scale-110`} />
               )}
             </div>
           </figure>
