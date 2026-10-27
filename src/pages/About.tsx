@@ -24,7 +24,7 @@ const About = () => {
         <section className="about-hero relative isolate overflow-hidden border-b border-border">
           <div className="about-hero-drawing absolute inset-0 -z-10 text-primary"><BlueprintRobot /></div>
           <div className="about-hero-copy mx-auto w-full max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
-            <motion.div {...reveal} className="max-w-2xl">
+            <motion.div {...reveal} className="max-w-2xl lg:max-w-[52%]">
               <p className="about-eyebrow mb-7">Corporate Lab · {t("About us", "關於我們")}</p>
               <h1 className="font-display text-5xl font-medium leading-[1.1] sm:text-6xl lg:text-7xl">{t("Engineers first.", "工程為本。")}<br /><span className="text-primary">{t("Robots that ship.", "機械人真正落地。")}</span></h1>
               <p className="mt-7 max-w-lg text-base leading-8 text-muted-foreground sm:text-lg">{t("Corporate Lab designs, engineers and manufactures custom AI robots. Our OEM & ODM services take your project from concept and prototype to mass production.", "Corporate Lab 設計、工程開發並製造度身訂造的 AI 機械人。我們的 OEM 及 ODM 服務，帶領你的項目由概念、原型走向量產。")}</p>
