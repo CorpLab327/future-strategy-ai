@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { withBlogCover } from "./covers";
 
 export const CATEGORIES = ["Venue Insights", "Robotics Engineering", "AI & Software", "Case Studies", "Company News"] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -39,18 +40,18 @@ export async function listPublished({ category, search, page = 1, lang }: { cate
   const from = (page - 1) * PAGE_SIZE;
   const { data, count, error } = await q.range(from, from + PAGE_SIZE - 1);
   if (error) throw error;
-  return { posts: (data ?? []) as unknown as Post[], count: count ?? 0 };
+  return { posts: ((data ?? []) as unknown as Post[]).map(withBlogCover), count: count ?? 0 };
 }
 
 export async function latestPublished(n = 3, lang?: string) {
   const { data } = await supabase.from("posts").select(SELECT).eq("status", "published").eq("lang", postLang(lang)).order("published_at", { ascending: false }).limit(n);
-  return (data ?? []) as unknown as Post[];
+  return ((data ?? []) as unknown as Post[]).map(withBlogCover);
 }
 
 export async function getPostBySlug(slug: string) {
   const { data, error } = await supabase.from("posts").select(SELECT).eq("slug", slug).maybeSingle();
   if (error) throw error;
-  return data as unknown as Post | null;
+  return data ? withBlogCover(data as unknown as Post) : null;
 }
 
 export async function relatedPosts(p: Post) {
@@ -60,7 +61,7 @@ export async function relatedPosts(p: Post) {
     const { data: more } = await supabase.from("posts").select(SELECT).eq("status", "published").eq("lang", p.lang).neq("id", p.id).neq("category", p.category).order("published_at", { ascending: false }).limit(3 - list.length);
     list = [...list, ...((more ?? []) as unknown as Post[])];
   }
-  return list;
+  return list.map(withBlogCover);
 }
 
 /** Uploads to the private blog-images bucket and returns a long-lived signed URL. */
