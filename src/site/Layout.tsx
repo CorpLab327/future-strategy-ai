@@ -3,19 +3,12 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowRight, Languages, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
-import { SITE_ORIGIN } from "@/site/seoRoutes";
+import { SITE_ORIGIN, ORG_LD, WEBSITE_LD } from "@/site/seoRoutes";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useT } from "./i18n";
 import oemCover from "@/assets/oem-blueprint-cover.jpg.asset.json";
 
-export const ORG_LD = {
-  "@type": "Organization",
-  name: "Corporate Lab",
-  url: "https://www.corporatelab.io",
-  logo: `${SITE_ORIGIN}/favicon.png`,
-  description: "Corporate Lab designs, engineers and manufactures custom AI robots for brands and venues — OEM/ODM from concept and prototype to mass production.",
-  email: "info@corporatelab.io",
-};
+export { ORG_LD } from "@/site/seoRoutes";
 
 const Nav = () => {
   const t = useT();
@@ -119,7 +112,7 @@ const Page = ({ title, description, path, children, jsonLd = [], image = oemCove
   }, [image, path, title, description, noindex, noCanonical]);
   return (
     <div className={`min-h-screen bg-background text-foreground ${className}`}>
-      <SEOHead title={title} description={description} path={path} type={type} noCanonical={noCanonical} jsonLd={{ "@context": "https://schema.org", "@graph": [ORG_LD, ...jsonLd] }} />
+      <SEOHead title={title} description={description} path={path} type={type} noCanonical={noCanonical} jsonLd={{ "@context": "https://schema.org", "@graph": [ORG_LD, WEBSITE_LD, ...jsonLd] }} />
       <Nav />
       <main className={path === "/" ? "" : "pt-16"}>{children}</main>
       <Footer />
