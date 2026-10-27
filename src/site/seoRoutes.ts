@@ -63,13 +63,13 @@ export const SEO_ROUTES: Record<string, SeoRoute> = {
     image: oemCover.url,
   },
   "/robot-oem-manufacturing": {
-    title: "Robot OEM Manufacturing | Corporate Lab",
-    description: "Bring your robot design to production with Corporate Lab. OEM services include production engineering, validation, pilot runs and manufacturing. First run MOQ: 50.",
+    title: "Robot OEM Supplier & AI Robot Production | Corporate Lab",
+    description: "Robot OEM supplier for your existing design. Corporate Lab supports AI robot production with engineering, validation, pilot runs and manufacturing. MOQ 50 units.",
     image: factory.url,
   },
   "/robot-odm-development": {
-    title: "Custom Robot ODM Design & Development | Corporate Lab",
-    description: "Develop a custom AI robot with Corporate Lab. ODM integrates industrial design, mechanical engineering, electronics, AI software and prototypes from USD 78,000.",
+    title: "Robot ODM Manufacturer & Custom AI Robots | Corporate Lab",
+    description: "Robot ODM manufacturer for custom AI robots. Corporate Lab combines design, hardware and AI software development. First working prototype from USD 78,000.",
     image: skeleton.url,
   },
 };
