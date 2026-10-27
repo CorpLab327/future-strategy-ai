@@ -302,18 +302,22 @@
 .about-eyebrow { font-family: var(--font-mono); font-size: 11px; color: hsl(var(--primary)); text-transform: uppercase; letter-spacing: 0; }
 .about-hero { min-height: 610px; display: flex; align-items: center; }
 .about-hero-drawing { display: flex; justify-content: flex-end; max-width: 1400px; margin: 0 auto; }
-.about-robot-art { height: 100%; width: 54%; max-width: 650px; }
+.about-robot-art { height: 100%; width: 50%; max-width: 650px; }
+.about-art-surface { fill: hsl(var(--background)); }
+.about-art-wash { fill: hsl(var(--primary) / .07); }
+.about-art-guide { opacity: .3; }
+.about-art-secondary { opacity: .65; }
 .about-robot-turn { transform-origin: 280px 300px; animation: about-turn 24s ease-in-out infinite; }
 .about-timeline-icon { width: 76px; height: 76px; margin-bottom: 46px; color: hsl(var(--primary)); }
 .about-timeline li p { margin-top: 0; }
 .about-timeline li::after { content: ''; position: absolute; top: 97px; left: 0; right: -40px; height: 1px; background: hsl(var(--primary) / .35); }
 .about-timeline li:last-child::after { right: 0; }
 .about-timeline-marker { position: absolute; top: 93px; left: 3px; height: 9px; width: 9px; transform: rotate(45deg); background: hsl(var(--primary)); }
-.about-card-art { color: hsl(var(--primary)); height: 160px; width: 100%; }
-.about-value-icon { color: hsl(var(--primary)); width: 70px; height: 70px; }
+.about-card-art { color: hsl(var(--primary)); height: auto; aspect-ratio: 2 / 1; width: 100%; }
+.about-value-icon { color: hsl(var(--primary)); width: 96px; height: 96px; }
 .about-value { transition: translate .3s ease, border-color .3s ease; }
 .about-value:hover { translate: 0 -5px; border-color: hsl(var(--primary) / .6); }
-.about-value:hover .about-value-icon path, .about-value:hover .about-value-icon circle, .about-value:hover .about-value-icon rect { stroke-dasharray: 400; animation: about-draw 1.2s ease both; }
+.about-value:hover .about-value-icon { transform: translateY(-2px); }
 .about-sketch-morph { stroke-dasharray: 520; animation: about-drawloop 9s ease-in-out infinite; }
 .about-pencil { animation: about-pencil 9s ease-in-out infinite; }
 .about-city-robot { animation: about-appear 8s ease-in-out infinite; }
@@ -321,7 +325,7 @@
 .about-city-robot-2 { animation-delay: 2s; }
 .about-city-robot-3 { animation-delay: 3s; }
 .about-delta-map { width: 100%; color: hsl(var(--primary)); }
-.about-map-label { font-family: var(--font-body); font-size: 22px; }
+.about-map-label { font-family: var(--font-body); font-size: 20px; }
 .about-map-caption { font-family: var(--font-mono); font-size: 14px; }
 .about-map-label text { stroke: hsl(var(--background)); stroke-width: 6; paint-order: stroke; stroke-linejoin: round; }
 .about-map-label .about-map-caption { stroke-width: 5; }

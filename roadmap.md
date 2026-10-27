@@ -1,5 +1,7 @@
 # OEM service design and commercial terms
 
+- [ ] Upgrade every About illustration with detailed, consistent white-and-blue engineering artwork; verify both languages, small screens and reduced motion.
+
 - [x] Create six topic-specific blog covers and show each on both language versions; verified six loaded covers in each listing and the article cover, with no runtime errors.
 
 - [x] Add search-focused OEM/ODM, robotics engineering and AI service text to homepage and technology page (both languages), sharper search titles/descriptions, removed leftover arena wording on technology page; needs publishing, then Google recrawl.
