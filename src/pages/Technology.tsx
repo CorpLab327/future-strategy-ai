@@ -6,7 +6,7 @@ import { SERVICES_LD } from "@/site/servicesData";
 import Page from "@/site/Layout";
 import { SEO_ROUTES } from "@/site/seoRoutes";
 import { useT } from "@/site/i18n";
-import { AsSeenOn, PageHero, Section, Tile } from "@/site/blocks";
+import { PageHero, Section, Tile } from "@/site/blocks";
 import { Button } from "@/components/ui/button";
 import { RobotsStoryVisual } from "@/site/RobotsStoryVisual";
 import { ROBOT_JOURNEY as journey } from "@/site/robotsStory";
@@ -62,12 +62,12 @@ const Technology = () => {
     window.history.replaceState(null, "", `#${id}`);
   };
 
-  const chapters = [
+  const chapters: { name: string; title: string; text?: string; stats?: string[] }[] = [
     { name: t("The idea", "構想"), title: t("It starts with a spark.", "一切始於靈光一閃。"), text: t("You bring an idea — a napkin sketch, a reference, or just a sentence. We sign an NDA first, then come back within 5 days with a feasibility read and a quote.", "你帶來一個構想——一張草圖、一個參考，甚至只是一句話。我們先簽保密協議，並在 5 天內提供可行性評估及報價。"), stats: [t(`${journey.quoteDays} days to a quote`, `${journey.quoteDays} 天內報價`)] },
     { name: t("The sketch", "草圖"), title: t("Then the pencil comes out.", "然後，拿起畫筆。"), text: t("Industrial designers turn the idea into a character: proportions, personality, how it moves. Engineers mark where every joint, motor and board will live.", "工業設計師把構想變成角色：比例、性格、動作方式。工程師同步標示每個關節、馬達及電路板的位置。"), stats: [t(`Discover ${journey.discoveryWeeks} wks · Design ${journey.designWeeks} wks`, `探索 ${journey.discoveryWeeks} 週 · 設計 ${journey.designWeeks} 週`)] },
     { name: t("The prototype", "原型"), title: t("The drawing learns to move.", "草圖學會了動。"), text: t("We build a working prototype on our own core technology — integrated joints, skeletal frame, robot control and communication — so it moves for real, not just on screen.", "我們以自家核心技術——一體化關節、骨架結構、機械人控制及通訊——打造可運作的原型，讓它真正動起來。"), stats: [t(`Working prototype in ~${journey.prototypeWeeksApprox} weeks`, `約 ${journey.prototypeWeeksApprox} 週完成可運作原型`)] },
     { name: t("Mass production", "量產"), title: t("Then we make many.", "然後，大量生產。"), text: t("Validation and an 8-week pilot run prove the line before full production: tooling, assembly, quality control. First run from 50 units, then 200, then mass production quoted for your volumes.", "驗證及 8 週試產確保生產線穩定：模具、組裝、品質控制。首批 50 件起，其後 200 件，量產按你的需求另行報價。"), stats: [t(`Validate ${journey.validationWeeks} wks · Pilot run ${journey.pilotWeeks} wks`, `驗證 ${journey.validationWeeks} 週 · 試產 ${journey.pilotWeeks} 週`), t(`MOQ ${journey.firstRunMinimum} → ${journey.subsequentRunMinimum}`, `最低訂量 ${journey.firstRunMinimum} → ${journey.subsequentRunMinimum}`)] },
-    { name: t("In the market", "推出市場"), title: t("And then it's out in the world.", "最後，它走進世界。"), text: t("Packed, shipped and on shelves. Robots our team took through this exact process are running in 450+ stores and have appeared on national TV.", "包裝、出貨、上架。我們團隊以同一流程推出的機械人，已在 450 多間店舖運作，並登上電視節目。"), stats: [t(`${journey.storesMinimum}+ stores`, `${journey.storesMinimum}+ 間店舖`)] },
+    { name: t("In the market", "推出市場"), title: t("And then it's out in the world.", "最後，它走進世界。") },
   ];
   const icons = [Lightbulb, Pencil, Bot, Factory, PackageCheck];
   const timings = [t("Quote in 5 days", "5 天內報價"), t("2 + 3 weeks", "2 + 3 週"), t("~12 weeks", "約 12 週"), t("4 + 8 weeks", "4 + 8 週"), t("450+ stores", "450+ 間店舖")];
@@ -89,9 +89,8 @@ const Technology = () => {
             <span className="story-chapter-number" aria-hidden="true">0{i + 1}</span>
             <p className="font-mono text-xs uppercase text-primary">{t("Chapter", "章節")} 0{i + 1} · {chapter.name}</p>
             <h3 className="mt-5 font-display text-4xl font-bold leading-tight lg:text-5xl">{chapter.title}</h3>
-            <p className="mt-6 text-base leading-[1.85] text-muted-foreground">{chapter.text}</p>
-            <div className="mt-7 flex flex-wrap gap-2">{chapter.stats.map(stat => <span key={stat} className="story-stat">{stat}</span>)}</div>
-            {i === 4 && <><p className="mt-3 text-xs text-muted-foreground">{t("Founding team's robotics platform", "創辦團隊的機械人平台")}</p><AsSeenOn /></>}
+            {chapter.text && <p className="mt-6 text-base leading-[1.85] text-muted-foreground">{chapter.text}</p>}
+            {chapter.stats && chapter.stats.length > 0 && <div className="mt-7 flex flex-wrap gap-2">{chapter.stats.map(stat => <span key={stat} className="story-stat">{stat}</span>)}</div>}
           </motion.div>
           {mobile && <motion.div {...reveal}><RobotsStoryVisual stage={i} still={still} active={active === i} /></motion.div>}
         </article>)}</div>
