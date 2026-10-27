@@ -8,6 +8,8 @@ import factory2 from "@/assets/oem/factory-p1553.jpg.asset.json";
 import factory3 from "@/assets/oem/factory-assembly-rows.jpg.asset.json";
 import factory4 from "@/assets/oem/factory-testing-line.jpg.asset.json";
 import market from "@/assets/robot-bay.jpg.asset.json";
+import marketVideo from "@/assets/oem/market-launch.mp4.asset.json";
+import marketPoster from "@/assets/oem/market-launch-poster.jpg.asset.json";
 
 export const storyShareImage = factory1.url;
 
@@ -42,6 +44,21 @@ function Prototype({ still, active }: { still: boolean; active: boolean }) {
   return <div className="story-prototype">
     <img src={joints.url} alt={t("Exploded drawing of an integrated robot joint", "機械人一體化關節分解圖")} loading="lazy" />
     {!still && !failed && <video ref={ref} src={control.url} poster={joints.url} muted loop playsInline preload="metadata" onError={() => setFailed(true)} aria-label={t("A working prototype responding to its controller", "可運作原型回應控制器的動作")} />}
+  </div>;
+}
+
+function Market({ still, active }: { still: boolean; active: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (active && !still) video.play().catch(() => setFailed(true));
+    else video.pause();
+  }, [active, still]);
+  return <div className="story-market">
+    <img src={market.url} alt={t("Completed robots at an installed retail venue", "完成的機械人於零售場地運作")} loading="lazy" />
+    {!still && !failed && <video ref={ref} src={marketVideo.url} poster={marketPoster.url} muted loop playsInline preload="metadata" onError={() => setFailed(true)} aria-label={t("A completed robot emerging at a city showcase", "完成的機械人於城市場景亮相")} />}
   </div>;
 }
 
