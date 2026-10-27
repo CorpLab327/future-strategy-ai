@@ -132,22 +132,13 @@ export const VisionArt = () => (
 );
 
 export const DeltaMap = ({ hub, site, hubCaption, siteCaption }: { hub: string; site: string; hubCaption: string; siteCaption: string }) => (
-  <LineArt viewBox="0 0 600 360" className="about-delta-map">
-    <g className="about-art-guide"><path d="M28 242L157 175L282 241L153 311ZM337 241L461 175L582 240L458 307Z" /><path d="M153 311V321M458 307V317" /></g>
-    <g transform="translate(53 52)">
-      <path className="about-art-wash" d="M0 107L105 51L195 99L90 156Z" /><path className="about-art-surface" d="M0 107V170L90 218L195 161V99M90 156V218" />
-      <path d="M12 109L105 61L180 100M14 119L75 152V187L14 155ZM99 167L181 122V147L99 192M31 129V164M49 139V174M67 148V183" />
-      {[0,1,2,3,4].map(i => <path key={i} d={`M${107+i*15} ${166-i*8}v12l8 -4v-12z`} />)}
-      <path d="M31 90V65L52 54L73 65V78M31 65L52 76L73 65M52 76V90M103 52V24L126 12L148 24V76M103 24L126 36L148 24M126 36V65M155 111L176 100V104L155 115Z" />
-      <g transform="translate(129 111)"><ellipse rx="10" ry="5" /><path d="M-10 0V10M10 0V10M-10 10A10 5 0 0 0 10 10" /><ellipse rx="4" ry="2" /></g>
-    </g>
-    <path className="about-map-link" d="M255 245L300 220L347 245" strokeDasharray="5 7" /><path className="about-art-guide" d="M258 257L300 235L343 258" />
-    <g transform="translate(363 68)">
-      <path className="about-art-wash" d="M0 163L93 113L191 164L98 215Z" /><path d="M0 163V169L98 221L191 170V164M98 215V221" />
-      <path className="about-art-surface" d="M36 61L74 40L109 58V152L72 173L36 154ZM89 84L125 65L158 82V170L122 190L89 172Z" /><path d="M36 61L72 80L109 58M72 80V173M89 84L122 102L158 82M122 102V190M48 72V148M59 78V155M83 82L99 73M83 101L99 92M83 120L99 111M83 139L99 130M133 109L149 100M133 128L149 119M133 147L149 138M133 166L149 157" />
-      <path className="about-art-surface" d="M6 123L33 108L58 121V170L31 185L6 172Z" /><path d="M6 123L31 137L58 121M31 137V185M15 135L24 140M15 148L24 153M41 143L50 138M41 157L50 152" />
-    </g>
-    <g stroke="none" fill="currentColor" className="about-map-label"><text x="153" y="330" textAnchor="middle">{site}</text><text x="153" y="353" textAnchor="middle" className="about-map-caption">{siteCaption}</text><text x="458" y="330" textAnchor="middle">{hub}</text><text x="458" y="353" textAnchor="middle" className="about-map-caption">{hubCaption}</text></g>
+  <LineArt viewBox="0 0 600 320" className="about-delta-map">
+    <path opacity=".3" d="M15 50L70 36L116 59L153 35L191 46L213 76L260 58L307 84L345 58L392 71L430 57L485 87L520 76L578 109M18 86L70 95L100 135L140 121L177 148L193 195L166 244L207 267L238 250L267 282L298 257L333 268L370 235L410 252L440 220L489 226L518 195L560 207L585 169M193 195L239 149L278 163L286 208L267 282M333 268L354 192L390 171L432 181L440 220M230 108L239 149M313 111L278 163M390 171L410 118M226 286L240 298L252 292M319 286L335 296L349 285" />
+    <path opacity=".14" d="M60 88L118 76L164 98L200 76L238 88L258 116L304 100L348 124L384 100L428 112L464 100L516 128L548 118L596 148M96 118L142 126L172 162L208 150L240 174L256 216L232 258L268 278L296 254L322 262L354 232L392 246L420 218L464 224L490 196L526 206L548 174" />
+    <g className="about-map-dot"><circle cx="347" cy="147" r="4.5" fill="currentColor" /><circle cx="347" cy="147" r="12" opacity=".22" /><circle cx="405" cy="238" r="4.5" fill="currentColor" /><circle cx="405" cy="238" r="12" opacity=".22" /></g>
+    <g className="about-map-link"><circle cx="347" cy="147" r="2.5" fill="currentColor" stroke="none" /><circle cx="405" cy="238" r="2.5" fill="currentColor" stroke="none" /></g>
+    <path className="about-map-link" d="M347 147Q425 156 405 238" strokeDasharray="5 7" />
+    <g stroke="none" fill="currentColor" className="about-map-label"><text x="325" y="108" textAnchor="end">{site}</text><text x="325" y="134" textAnchor="end" className="about-map-caption">{siteCaption}</text><text x="429" y="257">{hub}</text><text x="429" y="283" className="about-map-caption">{hubCaption}</text></g>
   </LineArt>
 );
 
