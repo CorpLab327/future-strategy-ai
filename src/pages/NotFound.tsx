@@ -29,7 +29,7 @@ const NotFound = () => {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button asChild className="rounded-full"><Link to="/">{t("Home", "首頁")}</Link></Button>
-            <Button asChild variant="outline" className="rounded-full"><Link to="/robots">{t("Robots", "機械人")}</Link></Button>
+            <Button asChild variant="outline" className="rounded-full"><Link to="/technology">{t("Technology", "核心技術")}</Link></Button>
             <Button asChild variant="outline" className="rounded-full"><Link to="/contact">{t("Contact", "聯絡")}</Link></Button>
           </div>
         </div>

@@ -24,10 +24,8 @@ const Nav = () => {
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
   const links: [string, string][] = [
-    ["/robots", t("Robots", "機械人")],
     ["/technology", t("Technology", "核心技術")],
     ["/about", t("About", "關於我們")],
-    ["/blog", t("Blog", "文章")],
     ["/contact", t("Contact", "聯絡")],
   ];
   const [scrolled, setScrolled] = useState(false);
@@ -81,10 +79,8 @@ const Footer = () => {
           <a href="mailto:info@corporatelab.io" className="mt-4 inline-block text-sm text-primary">info@corporatelab.io</a>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm text-muted-foreground">
-          <Link to="/robots" className="hover:text-foreground">{t("Robots", "機械人")}</Link>
           <Link to="/technology" className="hover:text-foreground">{t("Technology", "核心技術")}</Link>
           <Link to="/about" className="hover:text-foreground">{t("About", "關於我們")}</Link>
-          <Link to="/blog" className="hover:text-foreground">{t("Blog", "文章")}</Link>
           <Link to="/contact" className="hover:text-foreground">{t("Contact", "聯絡")}</Link>
         </div>
         <p className="text-sm text-muted-foreground">{t("Detailed IP schedules, certifications and factory audits available under NDA.", "詳細知識產權清單、認證及工廠審核報告，可於簽署保密協議後提供。")}</p>
