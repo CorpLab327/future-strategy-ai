@@ -6,7 +6,7 @@ import { componentTagger } from "lovable-tagger";
 import { SEO_ROUTES } from "./src/site/seoRoutes";
 
 const SITE = "https://www.corporatelab.io";
-const STATIC_ROUTES = ["/", "/technology", "/about", "/blog", "/contact", "/privacy"];
+const STATIC_ROUTES = ["/", "/robots", "/technology", "/about", "/blog", "/contact", "/privacy"];
 const CATEGORIES = ["Venue Insights", "Robotics Engineering", "AI & Software", "Case Studies", "Company News"];
 const catSlug = (c: string) => c.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
