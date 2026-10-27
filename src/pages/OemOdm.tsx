@@ -42,7 +42,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
   const cols = [t("Typical factory", "一般工廠"), t("Design studio", "設計工作室"), "Corporate Lab"];
   return (
 <Page className="theme-oem" title={t(SEO_ROUTES["/"].title, "AI 機械人 OEM 及 ODM 製造商｜Corporate Lab")} description={t(SEO_ROUTES["/"].description, "AI 機械人 OEM／ODM 製造商。Corporate Lab 設計、工程開發並製造度身訂造的機械人——機械人工程、AI 軟件、原型機到量產。")} path={home ? "/" : "/oem-odm"} jsonLd={SERVICES_LD}>
-      <HeroVideo eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("FROM IDEA TO PRODUCTION.", "智能硬件，從構想到量產。")}>
+      <HeroVideo eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("FROM IDEA TO PRODUCTION.", "從構想到量產。")}>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-hero-foreground/80">{t("Integrated hardware & software development with in-house prototype production — we cut your R&D cycle & deliver your first prototype faster.", "軟硬一體化開發，配合自家原型機生產——大幅縮短你的研發週期，以最快速度完成原型機。")}</p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Button asChild size="lg" className="rounded-full"><a href="#discovery">{t("Book a discovery call (NDA available)", "預約初步洽談（可簽保密協議）")}<ArrowRight /></a></Button>
