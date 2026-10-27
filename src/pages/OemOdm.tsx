@@ -102,15 +102,6 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         </div>
       </Section>
 
-      <Section title={t("Your starting point defines our OEM or ODM service.", "你的起點，決定我們的 OEM 或 ODM 分工。") }>
-        <div className="overflow-x-auto"><div className="min-w-[640px]">
-          <div className="grid grid-cols-6 gap-2">{stages.map((s) => <span key={s} className="rounded-full border border-border py-2 text-center font-mono text-[11px] uppercase">{s}</span>)}</div>
-          <div className="mt-4 grid grid-cols-6 gap-2">
-            <div className="col-span-6 rounded-2xl bg-primary px-5 py-4 text-primary-foreground"><b className="font-display uppercase">ODM</b> — {t("You bring an idea — we deliver everything", "你帶來構想，我們交付一切")}</div>
-            <div className="col-span-2 col-start-5 rounded-2xl border border-primary px-5 py-4"><b className="font-display uppercase text-primary">OEM</b> — {t("You bring a design", "你提供設計")}</div>
-          </div>
-        </div></div>
-      </Section>
 
       <Section title={t("We build for teams with a robot in mind.", "為心中有機械人構想的團隊而打造。") } alt>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
