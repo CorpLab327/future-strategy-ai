@@ -25,9 +25,9 @@ export const Eyebrow = ({ children }: { children: ReactNode }) => (
 );
 
 export const Section = ({ id, eyebrow, title, children, alt = false }: { id?: string; eyebrow?: string; title: string; children: ReactNode; alt?: boolean }) => (
-  <section id={id} className={`scroll-mt-20 px-5 py-20 lg:px-8 lg:py-28 ${alt ? "bg-card/60" : ""}`}>
+  <section id={id} className={`scroll-mt-20 px-5 py-12 lg:px-8 lg:py-16 ${alt ? "bg-card/60" : ""}`}>
     <div className="mx-auto max-w-7xl">
-      <motion.div {...reveal} className="mb-12 max-w-3xl">
+      <motion.div {...reveal} className="mb-7 max-w-3xl">
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <h2 className="mt-3 font-display text-3xl font-bold uppercase leading-tight sm:text-5xl">{title}</h2>
       </motion.div>
@@ -303,7 +303,7 @@ export const ArenaFAQ = () => {
 };
 
 export const PageHero = ({ eyebrow, title, sub, children }: { eyebrow?: string; title: string; sub?: string; children?: ReactNode }) => (
-  <section className="px-5 pb-12 pt-20 lg:px-8 lg:pt-28">
+  <section className="px-5 pb-8 pt-14 lg:px-8 lg:pt-20">
     <motion.div {...reveal} className="mx-auto max-w-7xl">
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold uppercase leading-[1.02] sm:text-6xl lg:text-7xl">{title}</h1>

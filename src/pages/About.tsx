@@ -23,7 +23,7 @@ const About = () => {
       <div className="about-page bg-background text-foreground">
         <section className="about-hero relative isolate overflow-hidden border-b border-border">
           <div className="about-hero-drawing absolute inset-0 -z-10 text-primary"><BlueprintRobot /></div>
-          <div className="about-hero-copy mx-auto w-full max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+          <div className="about-hero-copy mx-auto w-full max-w-7xl px-6 py-14 lg:px-8 lg:py-20">
             <motion.div {...reveal} className="max-w-2xl">
               <p className="about-eyebrow mb-7">Corporate Lab · {t("About us", "關於我們")}</p>
               <h1 className="font-display text-5xl font-medium leading-[1.1] sm:text-6xl lg:text-7xl">{t("Engineers first.", "工程為本。")}<br /><span className="text-primary">{t("Robots that ship.", "機械人真正落地。")}</span></h1>
@@ -68,7 +68,7 @@ const About = () => {
           <motion.div {...reveal} role="img" aria-label={t("Schematic: Hong Kong for contracts and IP, with engineering and production nearby, run by the same team", "示意圖：香港負責合約及知識產權，工程及生產設施就在附近，由同一團隊營運")}><DeltaMap hub={t("Hong Kong", "香港")} site={t("Engineering · Production", "工程 · 生產")} hubCaption={t("Contracts · IP", "合約 · 知識產權")} siteCaption={t("Under one team", "同一團隊")} /></motion.div>
         </div></section>
 
-        <section className="relative isolate overflow-hidden border-t border-border px-6 py-20 text-center lg:py-24"><CircuitArt /><div className="relative mx-auto max-w-3xl"><p className="about-eyebrow mb-5">{t("What comes next", "下一步")}</p><h2 className="font-display text-4xl sm:text-5xl">{t("Have a robot in mind?", "有機械人的構想？")}</h2><div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+        <section className="relative isolate overflow-hidden border-t border-border px-6 py-12 text-center lg:py-16"><CircuitArt /><div className="relative mx-auto max-w-3xl"><p className="about-eyebrow mb-5">{t("What comes next", "下一步")}</p><h2 className="font-display text-4xl sm:text-5xl">{t("Have a robot in mind?", "有機械人的構想？")}</h2><div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
           <Button asChild variant="outline" size="lg" className="border-primary/50 bg-background"><Link to="/">{t("Explore OEM & ODM", "探索 OEM 及 ODM")}<ArrowUpRight /></Link></Button>
           <Button asChild size="lg"><Link to="/contact?type=odm">{t("Start your robot project", "開展你的機械人項目")}<ArrowRight /></Link></Button>
         </div></div></section>
