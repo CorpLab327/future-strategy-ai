@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Activity, ArrowRight, Bot, Cog, Eye, Factory, Hand, Lightbulb, PackageCheck, Pencil, Radio, ScanFace, Wrench, Zap } from "lucide-react";
+import { ArrowRight, Bot, Cog, Eye, Factory, Hand, Lightbulb, PackageCheck, Pencil, Radio, ScanFace, Zap } from "lucide-react";
 import { SERVICES_LD } from "@/site/servicesData";
 import Page from "@/site/Layout";
 import { SEO_ROUTES } from "@/site/seoRoutes";
@@ -113,12 +113,6 @@ const Technology = () => {
           <p className="mt-3 font-mono text-xs uppercase opacity-70">{t("Source: CCID Consulting", "資料來源：賽迪顧問")}</p>
         </motion.div>
       </section>
-      <Section eyebrow={t("Why it matters", "為何重要")} title={t("One stack, two payoffs", "一套技術，雙重效益")} alt>
-        <div className="grid gap-4 md:grid-cols-2">
-          <Tile icon={Activity} title={t("Reliable robots in service", "穩定可靠的運作")} sub={t("Own parts mean fast swaps, fewer failures and remote fixes.", "自家零件：更換快、故障少、可遠程修復。")} />
-          <Tile icon={Wrench} title={t("Custom robots for OEM/ODM", "OEM／ODM 客製機械人")} sub={t("The same modules power robots we build for clients.", "同一套模組亦驅動我們為客戶打造的機械人。")} accent />
-        </div>
-      </Section>
 
       <section className="border-t border-border bg-card px-5 py-10 md:px-8 md:py-12">
         <div className="mx-auto max-w-6xl text-center"><motion.h2 {...reveal} className="font-display text-3xl font-bold sm:text-4xl">{t("The whole journey at a glance.", "一眼看清整段旅程。")}</motion.h2>
