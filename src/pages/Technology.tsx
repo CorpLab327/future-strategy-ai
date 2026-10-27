@@ -29,7 +29,7 @@ const Technology = () => {
           <Tile icon={Hand} title={t("Exoskeleton", "外骨骼")} badge={t("Patented", "專利")} accent sub={t("Joint-angle sensing maps the operator's upper-limb posture directly to the robot.", "透過關節角度感應，把操控者的上肢姿態直接映射至機械人。") } />
         </div>
       </Section>
-      <section className="px-5 py-20 lg:px-8">
+      <section className="px-5 py-10 lg:px-8 lg:py-12">
         <motion.div {...reveal} className="mx-auto max-w-7xl rounded-3xl bg-primary p-10 text-primary-foreground sm:p-14">
           <p className="font-display text-7xl font-bold sm:text-9xl">40–60%</p>
           <p className="mt-4 max-w-2xl text-xl font-medium">{t("of a humanoid robot's parts cost sits in its joints. We make our own.", "人形機械人的零件成本集中於關節。我們自家製造。")}</p>
