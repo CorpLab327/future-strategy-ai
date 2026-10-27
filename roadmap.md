@@ -1,6 +1,6 @@
 # OEM service design and commercial terms
 
-- [ ] Refine OEM/ODM copy and search metadata for robot OEM supplier, robot ODM manufacturer and AI robot production; verify both languages and existing page links.
+- [x] Refine OEM/ODM headings, introductions, buyer FAQs and search metadata for robot OEM supplier, robot ODM manufacturer and AI robot production; verified both languages, all entry links, enquiry defaults, photos, phone layout, 11 tests and clean preview. Hong Kong keyword metrics unavailable; no ranking claims. Changes need publishing.
 
 - [x] Add distinct bilingual robot OEM and ODM buyer pages with homepage/Technology links, route metadata and sitemap entries; verified all four entry links, correct enquiry selections, both languages, phone layout, photos, 11 tests and clean preview. Publishing is required before Google can discover them; rankings are not guaranteed.
 
