@@ -5,8 +5,8 @@ import control from "@/assets/oem/prototype-motion-demo.mp4.asset.json";
 import joints from "@/assets/oem/oem-integrated-joints.jpg.asset.json";
 import factory1 from "@/assets/oem/factory-p1661.jpg.asset.json";
 import factory2 from "@/assets/oem/factory-p1553.jpg.asset.json";
-import factory3 from "@/assets/oem/factory-p1554.jpg.asset.json";
-import factory4 from "@/assets/oem/factory-line-a.jpg.asset.json";
+import factory3 from "@/assets/oem/factory-assembly-rows.jpg.asset.json";
+import factory4 from "@/assets/oem/factory-testing-line.jpg.asset.json";
 import market from "@/assets/robot-bay.jpg.asset.json";
 
 export const storyShareImage = factory1.url;
@@ -55,7 +55,7 @@ export function RobotsStoryVisual({ stage, still, active = true }: { stage: numb
       <div className="story-callouts">{callouts.map((label, i) => <span key={label} className={`story-callout story-callout-${i}`}>{label}<i aria-hidden="true" /></span>)}</div>
     </div>}
     {stage === 2 && <Prototype still={still} active={active} />}
-    {stage === 3 && <div className="story-factory-mosaic">{[factory1, factory2, factory3, factory4].map((asset, i) => <img key={asset.asset_id} src={asset.url} alt={t(["Robot production and assembly facility", "Production team at the assembly line", "Assembly workstations", "Manufacturing and quality-control facility"][i], ["機械人生產及組裝設施", "組裝線上的生產團隊", "組裝工作站", "製造及品質控制設施"][i])} loading="lazy" />)}</div>}
+    {stage === 3 && <div className="story-factory-mosaic">{[factory1, factory2, factory3, factory4].map((asset, i) => <img key={asset.asset_id} src={asset.url} alt={t(["Robot production and assembly facility", "Production team at the assembly line", "Shelves of robot units awaiting assembly and testing", "Worker testing robot assemblies at the production bench"][i], ["機械人生產及組裝設施", "組裝線上的生產團隊", "擱架上待組裝及測試的機械人機身", "員工於生產工作台測試機械人組裝"][i])} loading="lazy" />)}</div>}
     {stage === 4 && <img className="story-market-photo" src={market.url} alt={t("Completed robots at an installed retail venue", "完成的機械人於零售場地運作")} loading="lazy" />}
     <figcaption><span>0{stage + 1}</span>{t(["The idea", "The sketch", "The prototype", "Mass production", "In the market"][stage], ["構想", "草圖", "原型", "量產", "推出市場"][stage])}</figcaption>
   </figure>;
