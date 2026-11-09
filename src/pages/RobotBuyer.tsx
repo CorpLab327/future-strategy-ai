@@ -14,8 +14,8 @@ import factoryLineA from "@/assets/oem/factory-line-a.jpg.asset.json";
 import factoryLineB from "@/assets/oem/factory-line-b.jpg.asset.json";
 import factoryTesting from "@/assets/oem/factory-testing-line.jpg.asset.json";
 import joints from "@/assets/oem/oem-integrated-joints.jpg.asset.json";
-import robotBay from "@/assets/robot-bay.jpg.asset.json";
-import heroPoster from "@/assets/hero/hero-poster.jpg.asset.json";
+import factoryP1660 from "@/assets/oem/factory-p1660.jpg.asset.json";
+import explodedUrl from "@/assets/oem/oem-skeletal-structure-exploded.jpg";
 
 export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
   const t = useT();
