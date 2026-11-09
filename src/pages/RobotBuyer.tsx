@@ -11,7 +11,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import factory from "@/assets/oem/factory-line-b.jpg.asset.json";
 import skeleton from "@/assets/oem/oem-skeletal-structure.jpg.asset.json";
 import factoryLineA from "@/assets/oem/factory-line-a.jpg.asset.json";
-import factoryLineB from "@/assets/oem/factory-line-b.jpg.asset.json";
 import factoryTesting from "@/assets/oem/factory-testing-line.jpg.asset.json";
 import joints from "@/assets/oem/oem-integrated-joints.jpg.asset.json";
 import factoryP1660 from "@/assets/oem/factory-p1660.jpg.asset.json";
@@ -78,7 +77,7 @@ export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">{oem ? t("Bring your existing robot design to production with Corporate Lab. As a robot OEM supplier, we combine production engineering, validation and manufacturing on our own line, with in-house robotics expertise when your design needs more work.", "與 Corporate Lab 把現有機械人設計推向生產。作為機械人 OEM 供應商，我們結合量產工程、驗證及自家生產線製造；若設計仍需完善，可配合自家機械人工程能力。") : t("Turn your idea into a working AI robot with Corporate Lab. Our robot ODM service brings industrial design, mechanical and electronic engineering, AI software and in-house prototype production into one development programme, with later manufacturing quoted separately.", "與 Corporate Lab 把構想化為可運作的 AI 機械人。我們的機械人 ODM 服務把工業設計、機械及電子工程、AI 軟件與自家原型機生產整合於同一開發項目，後續製造另行報價。")}</p>
           <Button asChild size="lg" className="mt-6 rounded-full"><a href="#buyer-enquiry">{oem ? t("Discuss your manufacturing project", "洽談你的製造項目") : t("Discuss your robot idea", "洽談你的機械人構想")}<ArrowRight /></a></Button>
           <figure className="mt-8 overflow-hidden rounded-xl border border-border"><img src={oem ? factory.url : skeleton.url} onError={(event) => { const img = event.currentTarget; const source = oem ? factory.url : skeleton.url; if (new URL(img.src).origin !== SITE_ORIGIN) img.src = `${SITE_ORIGIN}${source}`; }} alt={oem ? t("Robot assembly on the Corporate Lab production line", "Corporate Lab 生產線上的機械人組裝") : t("Robot skeletal structure and joint assembly", "機械人骨架結構及關節組裝")} className="h-56 w-full object-contain bg-card sm:h-72" /></figure>
-          <div className="mt-4 grid grid-cols-3 gap-4">{gallery.map(({ asset, alt }) => <figure key={asset.url} className="overflow-hidden rounded-xl border border-border"><img src={asset.url} onError={(event) => { const img = event.currentTarget; if (new URL(img.src).origin !== SITE_ORIGIN) img.src = `${SITE_ORIGIN}${asset.url}`; }} alt={alt} loading="lazy" className="h-28 w-full object-cover bg-card sm:h-40 lg:h-48" /></figure>)}</div>
+          <div className={`mt-4 grid gap-4 ${oem ? "grid-cols-2" : "grid-cols-3"}`}>{gallery.map(({ asset, alt }) => <figure key={asset.url} className="overflow-hidden rounded-xl border border-border"><img src={asset.url} onError={(event) => { const img = event.currentTarget; if (new URL(img.src).origin !== SITE_ORIGIN) img.src = `${SITE_ORIGIN}${asset.url}`; }} alt={alt} loading="lazy" className="h-28 w-full object-cover bg-card sm:h-40 lg:h-48" /></figure>)}</div>
         </div>
       </header>
       <Section title={oem ? t("A manufacturing partner for your existing design.", "為你的現有設計，提供製造支援。") : t("An engineering team for your robot idea.", "為你的機械人構想，整合工程團隊。") }>
