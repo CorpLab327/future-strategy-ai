@@ -52,8 +52,8 @@ export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
     { asset: factoryTesting, alt: t("Robot testing and quality checks before shipping", "出貨前的機械人測試及品質檢查") },
   ] : [
     { asset: joints, alt: t("Integrated robot joint module close-up", "一體化關節模組特寫") },
-    { asset: robotBay, alt: t("Robot development and assembly bay", "機械人開發及組裝工作區") },
-    { asset: heroPoster, alt: t("Robot prototype during engineering development", "工程開發中的機械人原型") },
+    { asset: { url: explodedUrl }, alt: t("Exploded view of a robot skeletal structure", "機械人骨架結構分解圖") },
+    { asset: factoryP1660, alt: t("Robot prototype assembly in the workshop", "工場內的機械人原型組裝") },
   ];
   const faqs = [
     oem ? [t("What should I look for in a robot OEM supplier?", "選擇機械人 OEM 供應商時，應考慮甚麼？"), t("Ask who will review the design, carry out production engineering and operate the assembly line. Agree the validation scope, quality-control requirements, pilot-run acceptance criteria, minimum orders and IP terms before production. Corporate Lab combines in-house robotics engineering with its own manufacturing line; the work required is assessed against your design and prototype status.", "先確認由誰檢視設計、負責量產工程及營運組裝線。投產前，應議定驗證範圍、品質控制要求、試產驗收標準、最低訂量及知識產權條款。Corporate Lab 結合自家機械人工程與生產線，按你的設計及原型狀態評估所需工作。")]
