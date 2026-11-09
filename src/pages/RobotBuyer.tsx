@@ -8,7 +8,7 @@ import { useT } from "@/site/i18n";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import factory from "@/assets/oem/factory-p1661.jpg.asset.json";
+import factory from "@/assets/oem/factory-line-b.jpg.asset.json";
 import skeleton from "@/assets/oem/oem-skeletal-structure.jpg.asset.json";
 import factoryLineA from "@/assets/oem/factory-line-a.jpg.asset.json";
 import factoryLineB from "@/assets/oem/factory-line-b.jpg.asset.json";
@@ -48,7 +48,6 @@ export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
   ];
   const gallery = oem ? [
     { asset: factoryLineA, alt: t("Robots moving through assembly on the production line", "機械人在生產線上組裝") },
-    { asset: factoryLineB, alt: t("Assembly stations on the Corporate Lab factory floor", "Corporate Lab 廠房內的組裝工位") },
     { asset: factoryTesting, alt: t("Robot testing and quality checks before shipping", "出貨前的機械人測試及品質檢查") },
   ] : [
     { asset: joints, alt: t("Integrated robot joint module close-up", "一體化關節模組特寫") },
