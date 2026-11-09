@@ -26,6 +26,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<OemOdm home />} />
             <Route path="/oem-odm" element={<Navigate to="/" replace />} />
+            <Route path="/home" element={<Navigate to="/" replace />} />
             <Route path="/robots" element={<Navigate to="/technology" replace />} />
             <Route path="/technology" element={<Technology />} />
             <Route path="/robot-oem-manufacturing" element={<RobotBuyer type="oem" />} />
