@@ -46,6 +46,15 @@ export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
     t("Desired control, vision, voice or interaction functions", "所需的控制、視覺、語音或互動功能"),
     t("Budget, target prototype date and intended production volume", "預算、目標原型完成日期及預期產量"),
   ];
+  const gallery = oem ? [
+    { asset: factoryLineA, alt: t("Robots moving through assembly on the production line", "機械人在生產線上組裝") },
+    { asset: factoryLineB, alt: t("Assembly stations on the Corporate Lab factory floor", "Corporate Lab 廠房內的組裝工位") },
+    { asset: factoryTesting, alt: t("Robot testing and quality checks before shipping", "出貨前的機械人測試及品質檢查") },
+  ] : [
+    { asset: joints, alt: t("Integrated robot joint module close-up", "一體化關節模組特寫") },
+    { asset: robotBay, alt: t("Robot development and assembly bay", "機械人開發及組裝工作區") },
+    { asset: heroPoster, alt: t("Robot prototype during engineering development", "工程開發中的機械人原型") },
+  ];
   const faqs = [
     oem ? [t("What should I look for in a robot OEM supplier?", "選擇機械人 OEM 供應商時，應考慮甚麼？"), t("Ask who will review the design, carry out production engineering and operate the assembly line. Agree the validation scope, quality-control requirements, pilot-run acceptance criteria, minimum orders and IP terms before production. Corporate Lab combines in-house robotics engineering with its own manufacturing line; the work required is assessed against your design and prototype status.", "先確認由誰檢視設計、負責量產工程及營運組裝線。投產前，應議定驗證範圍、品質控制要求、試產驗收標準、最低訂量及知識產權條款。Corporate Lab 結合自家機械人工程與生產線，按你的設計及原型狀態評估所需工作。")]
       : [t("What should I ask a robot ODM manufacturer?", "洽談機械人 ODM 製造商時，應問甚麼？"), t("Ask which design, mechanical, electronic and software tasks are included, what the working prototype will demonstrate, and which files or IP rights the contract provides. Separate prototype development from validation and production budgets. Corporate Lab develops hardware and AI software together, then agrees later manufacturing phases as a separate scope.", "先確認方案包含哪些設計、機械、電子及軟件工作，原型機會展示甚麼，以及合約訂明的檔案交付及知識產權。原型開發預算應與驗證及生產預算分開。Corporate Lab 同步開發硬件與 AI 軟件，後續製造階段再另行確認範圍。")],
