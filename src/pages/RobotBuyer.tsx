@@ -7,7 +7,6 @@ import { ROBOT_JOURNEY } from "@/site/robotsStory";
 import { useT } from "@/site/i18n";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import factory from "@/assets/oem/factory-p1661.jpg.asset.json";
 import skeleton from "@/assets/oem/oem-skeletal-structure.jpg.asset.json";
@@ -43,8 +42,8 @@ export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
     t("Budget, target prototype date and intended production volume", "預算、目標原型完成日期及預期產量"),
   ];
   const banner = oem
-    ? { asset: assemblyLine, alt: t("Finished robots and sub-assemblies moving along the Corporate Lab assembly line", "成品機械人及組件在 Corporate Lab 組裝線上"), pos: "object-[center_62%]" }
-    : { asset: factory, alt: t("Assembly stations where Corporate Lab builds and checks robot units", "Corporate Lab 組裝及檢查機械人的工位"), pos: "object-[center_66%]" };
+    ? { asset: assemblyLine, alt: t("Finished robots and sub-assemblies moving along the Corporate Lab assembly line", "成品機械人及組件在 Corporate Lab 組裝線上") }
+    : { asset: factory, alt: t("Assembly stations where Corporate Lab builds and checks robot units", "Corporate Lab 組裝及檢查機械人的工位") };
   const faqs = [
     oem ? [t("What should I look for in a robot OEM supplier?", "選擇機械人 OEM 供應商時，應考慮甚麼？"), t("Ask who will review the design, carry out production engineering and operate the assembly line. Agree the validation scope, quality-control requirements, pilot-run acceptance criteria, minimum orders and IP terms before production. Corporate Lab combines in-house robotics engineering with its own manufacturing line; the work required is assessed against your design and prototype status.", "先確認由誰檢視設計、負責量產工程及營運組裝線。投產前，應議定驗證範圍、品質控制要求、試產驗收標準、最低訂量及知識產權條款。Corporate Lab 結合自家機械人工程與生產線，按你的設計及原型狀態評估所需工作。")]
       : [t("What should I ask a robot ODM manufacturer?", "洽談機械人 ODM 製造商時，應問甚麼？"), t("Ask which design, mechanical, electronic and software tasks are included, what the working prototype will demonstrate, and which files or IP rights the contract provides. Separate prototype development from validation and production budgets. Corporate Lab develops hardware and AI software together, then agrees later manufacturing phases as a separate scope.", "先確認方案包含哪些設計、機械、電子及軟件工作，原型機會展示甚麼，以及合約訂明的檔案交付及知識產權。原型開發預算應與驗證及生產預算分開。Corporate Lab 同步開發硬件與 AI 軟件，後續製造階段再另行確認範圍。")],
@@ -69,7 +68,7 @@ export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">{oem ? t("Bring your existing robot design to production with Corporate Lab. As a robot OEM supplier, we combine production engineering, validation and manufacturing on our own line, with in-house robotics expertise when your design needs more work.", "與 Corporate Lab 把現有機械人設計推向生產。作為機械人 OEM 供應商，我們結合量產工程、驗證及自家生產線製造；若設計仍需完善，可配合自家機械人工程能力。") : t("Turn your idea into a working AI robot with Corporate Lab. Our robot ODM service brings industrial design, mechanical and electronic engineering, AI software and in-house prototype production into one development programme, with later manufacturing quoted separately.", "與 Corporate Lab 把構想化為可運作的 AI 機械人。我們的機械人 ODM 服務把工業設計、機械及電子工程、AI 軟件與自家原型機生產整合於同一開發項目，後續製造另行報價。")}</p>
           <Button asChild size="lg" className="mt-6 rounded-full"><a href="#buyer-enquiry">{oem ? t("Discuss your manufacturing project", "洽談你的製造項目") : t("Discuss your robot idea", "洽談你的機械人構想")}<ArrowRight /></a></Button>
           <figure className="mt-8 overflow-hidden rounded-2xl border border-border bg-card shadow-card">
-            <img src={banner.asset.url} onError={(event) => { const img = event.currentTarget; if (new URL(img.src).origin !== SITE_ORIGIN) img.src = `${SITE_ORIGIN}${banner.asset.url}`; }} alt={banner.alt} loading="lazy" className={cn("h-56 w-full object-cover sm:h-72 lg:h-[26rem]", banner.pos)} />
+            <img src={banner.asset.url} onError={(event) => { const img = event.currentTarget; if (new URL(img.src).origin !== SITE_ORIGIN) img.src = `${SITE_ORIGIN}${banner.asset.url}`; }} alt={banner.alt} loading="lazy" className="h-56 w-full object-cover object-[center_59%] sm:h-72 lg:h-[26rem]" />
           </figure>
         </div>
       </header>
