@@ -7,14 +7,11 @@ import { ROBOT_JOURNEY } from "@/site/robotsStory";
 import { useT } from "@/site/i18n";
 import QuoteForm from "@/site/QuoteForm";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import factory from "@/assets/oem/factory-p1661.jpg.asset.json";
 import skeleton from "@/assets/oem/oem-skeletal-structure.jpg.asset.json";
-import factoryLineA from "@/assets/oem/factory-line-a.jpg.asset.json";
-import factoryLineB from "@/assets/oem/factory-line-b.jpg.asset.json";
-import factoryTesting from "@/assets/oem/factory-testing-line.jpg.asset.json";
-import joints from "@/assets/oem/oem-integrated-joints.jpg.asset.json";
-import factoryP1660 from "@/assets/oem/factory-p1660.jpg.asset.json";
+import assemblyLine from "@/assets/oem/factory-p1553.jpg.asset.json";
 import explodedUrl from "@/assets/oem/oem-skeletal-structure-exploded.jpg";
 
 export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
