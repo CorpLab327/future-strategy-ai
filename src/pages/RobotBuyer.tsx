@@ -87,7 +87,7 @@ export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
       </Section>
       <Section title={oem ? t("From production review to the assembly line.", "由投產檢視，走向組裝生產線。") : t("Design, hardware and software developed together.", "設計、硬件與軟件，一體開發。")} alt>
         <div className="grid gap-6 md:grid-cols-3">{scope.map(([heading, copy], i) => <article key={heading} className="border-t border-border pt-5"><span className="font-mono text-xs text-primary">0{i + 1}</span><h3 className="mt-3 font-display text-2xl font-bold">{heading}</h3><p className="mt-3 text-base leading-relaxed text-muted-foreground">{copy}</p></article>)}</div>
-        <Button asChild variant="link" className="mt-5 h-auto px-0"><Link to="/technology">{t("Explore our robotics engineering and core technology", "了解我們的機械人工程及核心技術")}<ArrowRight /></Link></Button>
+        <Button asChild variant="link" className="mt-5 h-auto max-w-full justify-start whitespace-normal px-0 text-left"><Link to="/technology">{t("Explore our robotics engineering and core technology", "了解我們的機械人工程及核心技術")}<ArrowRight /></Link></Button>
       </Section>
       <Section title={oem ? t("AI robot production starts with engineering readiness.", "AI 機械人生產，先確認工程準備。") : t("From AI robot development to production.", "由 AI 機械人開發，走向生產。") }>
         <div className="grid gap-6 md:grid-cols-2">
