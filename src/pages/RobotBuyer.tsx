@@ -12,7 +12,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import factory from "@/assets/oem/factory-p1661.jpg.asset.json";
 import skeleton from "@/assets/oem/oem-skeletal-structure.jpg.asset.json";
 import assemblyLine from "@/assets/oem/factory-p1553.jpg.asset.json";
-import explodedUrl from "@/assets/oem/oem-skeletal-structure-exploded.jpg";
 
 export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
   const t = useT();
