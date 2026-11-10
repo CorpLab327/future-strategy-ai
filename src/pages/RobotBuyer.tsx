@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import factory from "@/assets/oem/factory-p1661.jpg.asset.json";
 import skeleton from "@/assets/oem/oem-skeletal-structure.jpg.asset.json";
-import assemblyLine from "@/assets/oem/factory-p1554.jpg.asset.json";
+import productionLine from "@/assets/oem/factory-p1660.jpg.asset.json";
 
 export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
   const t = useT();
@@ -42,7 +42,7 @@ export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
     t("Budget, target prototype date and intended production volume", "預算、目標原型完成日期及預期產量"),
   ];
   const banner = oem
-    ? { asset: assemblyLine, alt: t("Corporate Lab technicians inspecting robot units along the assembly line", "Corporate Lab 技術人員在組裝線上檢查機械人"), pos: "object-[center_70%]" }
+    ? { asset: productionLine, alt: t("Rows of robot drive units moving along the Corporate Lab production line", "一排排機械人驅動組件在 Corporate Lab 生產線上"), pos: "object-[center_73%]" }
     : { asset: factory, alt: t("Assembly stations where Corporate Lab builds and checks robot units", "Corporate Lab 組裝及檢查機械人的工位"), pos: "object-[center_59%]" };
   const faqs = [
     oem ? [t("What should I look for in a robot OEM supplier?", "選擇機械人 OEM 供應商時，應考慮甚麼？"), t("Ask who will review the design, carry out production engineering and operate the assembly line. Agree the validation scope, quality-control requirements, pilot-run acceptance criteria, minimum orders and IP terms before production. Corporate Lab combines in-house robotics engineering with its own manufacturing line; the work required is assessed against your design and prototype status.", "先確認由誰檢視設計、負責量產工程及營運組裝線。投產前，應議定驗證範圍、品質控制要求、試產驗收標準、最低訂量及知識產權條款。Corporate Lab 結合自家機械人工程與生產線，按你的設計及原型狀態評估所需工作。")]
