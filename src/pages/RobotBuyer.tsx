@@ -15,6 +15,7 @@ import factoryTesting from "@/assets/oem/factory-testing-line.jpg.asset.json";
 import assemblyRows from "@/assets/oem/factory-assembly-rows.jpg.asset.json";
 import jointsArt from "@/assets/oem/oem-integrated-joints.jpg.asset.json";
 import explodedUrl from "@/assets/oem/oem-skeletal-structure-exploded.jpg";
+import marketPoster from "@/assets/oem/market-launch-poster.jpg.asset.json";
 
 export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
   const t = useT();
@@ -52,7 +53,7 @@ export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
   ] : [
     { asset: { url: explodedUrl }, alt: t("Exploded view of a custom AI robot showing its frame, drive base and exterior panels", "訂製 AI 機械人分解圖：骨架、驅動底盤及外殼面板"), photo: false, pos: "" },
     { asset: jointsArt, alt: t("Engineering drawing of an integrated robot joint module", "一體化機械人關節模組工程圖"), photo: false, pos: "" },
-    { asset: factory, alt: t("Corporate Lab engineers assembling robot units along the production line", "Corporate Lab 工程人員在生產線上組裝機械人單元"), photo: true, pos: "object-[center_70%]" },
+    { asset: marketPoster, alt: t("Finished robot unit standing in a test rig at Corporate Lab, used to check movement and control before production", "Corporate Lab 的成品機械人單元置於測試場景中，於投產前檢視動作及控制表現"), photo: true, pos: "object-[center_48%]" },
   ];
   const faqs = [
     oem ? [t("What should I look for in a robot OEM supplier?", "選擇機械人 OEM 供應商時，應考慮甚麼？"), t("Ask who will review the design, carry out production engineering and operate the assembly line. Agree the validation scope, quality-control requirements, pilot-run acceptance criteria, minimum orders and IP terms before production. Corporate Lab combines in-house robotics engineering with its own manufacturing line; the work required is assessed against your design and prototype status.", "先確認由誰檢視設計、負責量產工程及營運組裝線。投產前，應議定驗證範圍、品質控制要求、試產驗收標準、最低訂量及知識產權條款。Corporate Lab 結合自家機械人工程與生產線，按你的設計及原型狀態評估所需工作。")]
