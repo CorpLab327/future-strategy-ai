@@ -80,7 +80,7 @@ const Footer = () => {
         <p className="text-sm text-muted-foreground">{t("Detailed IP schedules, certifications and factory audits available under NDA.", "詳細知識產權清單、認證及工廠審核報告，可於簽署保密協議後提供。")}</p>
       </div>
       <div className="mx-auto mt-12 flex max-w-7xl flex-col justify-between gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-        <span>© {new Date().getFullYear()} {t("Corporate Lab operates under Suenos Group Limited.", "Corporate Lab 由 Suenos Group Limited 營運。")}</span>
+        <span>© {new Date().getFullYear()} {t("Corporate Lab operates under Ventureport Ltd.", "Corporate Lab 由 Ventureport Ltd 營運。")}</span>
         <Link to="/privacy" className="hover:text-foreground">{t("Privacy policy", "私隱政策")}</Link>
       </div>
     </footer>
