@@ -43,7 +43,7 @@ function Prototype({ still, active }: { still: boolean; active: boolean }) {
   }, [active, still]);
   return <div className="story-prototype">
     <img src={joints.url} alt={t("Exploded drawing of an integrated robot joint", "機械人一體化關節分解圖")} loading="lazy" />
-    {!still && !failed && <video ref={ref} src={control.url} poster={joints.url} muted loop playsInline preload="metadata" onError={() => setFailed(true)} aria-label={t("A working prototype responding to its controller", "可運作原型回應控制器的動作")} />}
+    {!still && !failed && <video ref={ref} src={control.url} poster={joints.url} muted loop playsInline preload="auto" onError={() => setFailed(true)} aria-label={t("A working prototype responding to its controller", "可運作原型回應控制器的動作")} />}
   </div>;
 }
 
@@ -59,7 +59,7 @@ function Market({ still, active }: { still: boolean; active: boolean }) {
   }, [active, still]);
   return <div className="story-market">
     <img src={market.url} alt={t("Completed robots at an installed retail venue", "完成的機械人於零售場地運作")} loading="lazy" />
-    {!still && !failed && <video ref={ref} src={marketVideo.url} poster={marketPoster.url} muted loop playsInline preload="metadata" onError={() => setFailed(true)} aria-label={t("A completed robot emerging at a city showcase", "完成的機械人於城市場景亮相")} />}
+    {!still && !failed && <video ref={ref} src={marketVideo.url} poster={marketPoster.url} muted loop playsInline preload="auto" onError={() => setFailed(true)} aria-label={t("A completed robot emerging at a city showcase", "完成的機械人於城市場景亮相")} />}
   </div>;
 }
 
