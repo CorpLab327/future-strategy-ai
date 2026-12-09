@@ -3,10 +3,11 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowRight, Languages, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
-import { SITE_ORIGIN, ORG_LD, WEBSITE_LD } from "@/site/seoRoutes";
+import { SITE_ORIGIN, ORG_LD, WEBSITE_LD, SEO_ROUTES } from "@/site/seoRoutes";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useT } from "./i18n";
-import oemCover from "@/assets/oem-blueprint-cover.jpg.asset.json";
+import oemCover from "@/assets/hardware-blueprints.png.asset.json";
+import { HARDWARE_SHARE_ALT } from "./hardwareArt";
 
 export { ORG_LD } from "@/site/seoRoutes";
 
@@ -18,6 +19,7 @@ const Nav = () => {
   useEffect(() => setOpen(false), [pathname]);
   const links: [string, string][] = [
     ["/", t("Home", "首頁")],
+    ["/#what-we-build", t("What we build", "我們打造甚麼")],
     ["/technology", t("Technology", "核心技術")],
     ["/about", t("About", "關於我們")],
     ["/contact", t("Contact", "聯絡")],
@@ -32,7 +34,7 @@ const Nav = () => {
         </Link>
         <div className="hidden items-center gap-6 xl:flex">
           {links.map(([to, label]) => (
-            <NavLink key={to} to={to} className={({ isActive }) => `text-sm transition-colors ${isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}>
+            <NavLink key={to} to={to} onClick={() => { if (to.includes("#")) document.getElementById("what-we-build")?.scrollIntoView({ block: "start" }); }} className={({ isActive }) => `text-sm transition-colors ${isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}>
               {label}
             </NavLink>
           ))}
@@ -52,7 +54,7 @@ const Nav = () => {
       {open && (
         <div className="border-t border-border bg-background px-5 py-4 xl:hidden">
           {links.map(([to, label]) => (
-            <Link key={to} to={to} className="block border-b border-border/50 py-3 text-sm text-foreground">{label}</Link>
+            <Link key={to} to={to} onClick={() => { setOpen(false); if (to.includes("#")) document.getElementById("what-we-build")?.scrollIntoView({ block: "start" }); }} className="block border-b border-border/50 py-3 text-sm text-foreground">{label}</Link>
           ))}
           <Button asChild className="mt-4 w-full rounded-full">
             <Link to="/contact?type=odm">{t("Start your project", "開展你的項目")}</Link>
@@ -99,6 +101,8 @@ const Page = ({ title, description, path, children, jsonLd = [], image = oemCove
   useEffect(() => {
     const img = image.startsWith("http") ? image : `${SITE_ORIGIN}${image}`;
     setTag("property", "og:image", img);
+    setTag("property", "og:image:alt", SEO_ROUTES[path]?.imageAlt ?? HARDWARE_SHARE_ALT);
+    setTag("name", "twitter:image:alt", SEO_ROUTES[path]?.imageAlt ?? HARDWARE_SHARE_ALT);
     if (noCanonical) {
       document.querySelector('meta[property="og:url"]')?.remove();
     } else {

@@ -59,8 +59,8 @@ const Technology = () => {
 
   const chapters: { name: string; title: string; text?: string; stats?: string[] }[] = [
     { name: t("The idea", "構想"), title: t("It starts with a spark.", "一切始於靈光一閃。"), text: t("You bring an idea — a napkin sketch, a reference, or just a sentence. We sign an NDA first, then come back within 5 days with a feasibility read and a quote.", "你帶來一個構想——一張草圖、一個參考，甚至只是一句話。我們先簽保密協議，並在 5 天內提供可行性評估及報價。"), stats: [t(`${journey.quoteDays} days to a quote`, `${journey.quoteDays} 天內報價`)] },
-    { name: t("The sketch", "草圖"), title: t("Then the pencil comes out.", "然後，拿起畫筆。"), text: t("Industrial designers turn the idea into a character: proportions, personality, how it moves. Engineers mark where every joint, motor and board will live.", "工業設計師把構想變成角色：比例、性格、動作方式。工程師同步標示每個關節、馬達及電路板的位置。"), stats: [t(`Discover ${journey.discoveryWeeks} wks · Design ${journey.designWeeks} wks`, `探索 ${journey.discoveryWeeks} 週 · 設計 ${journey.designWeeks} 週`)] },
-    { name: t("The prototype", "原型"), title: t("The drawing learns to move.", "草圖學會了動。"), text: t("We build a working prototype on our own core technology — integrated joints, skeletal frame, robot control and communication — so it moves for real, not just on screen.", "我們以自家核心技術——一體化關節、骨架結構、機械人控制及通訊——打造可運作的原型，讓它真正動起來。"), stats: [t(`Working prototype in ~${journey.prototypeWeeksApprox} weeks`, `約 ${journey.prototypeWeeksApprox} 週完成可運作原型`)] },
+    { name: t("The sketch", "草圖"), title: t("Then the pencil comes out.", "然後，拿起畫筆。"), text: t("Industrial designers give the idea a form: proportions, materials, how people hold it or how it moves. Engineers mark where every board, sensor, motor and antenna will live.", "工業設計師為構想塑造外形：比例、物料、人們如何握持，或它如何移動。工程師標示每塊電路板、感應器、馬達及天線的位置。"), stats: [t(`Discover ${journey.discoveryWeeks} wks · Design ${journey.designWeeks} wks`, `探索 ${journey.discoveryWeeks} 週 · 設計 ${journey.designWeeks} 週`)] },
+    { name: t("The prototype", "原型"), title: t("The drawing learns to move.", "草圖學會了動。"), text: t("We build a working prototype on our own core technology, including control electronics, firmware and on-device AI, and, for robots, integrated joints and skeletal frame. It works for real, not just on screen.", "我們運用自家核心技術打造可運作原型，包括控制電子、韌體及裝置端 AI；機械人項目則加入一體化關節及骨架。它真正運作，而不只是屏幕上的展示。"), stats: [t(`Working prototype in ~${journey.prototypeWeeksApprox} weeks`, `約 ${journey.prototypeWeeksApprox} 週完成可運作原型`)] },
     { name: t("Mass production", "量產"), title: t("Then we make many.", "然後，大量生產。"), text: t("Validation and an 8-week pilot run prove the line before full production: tooling, assembly, quality control. First run from 50 units, then 200, then mass production quoted for your volumes.", "驗證及 8 週試產確保生產線穩定：模具、組裝、品質控制。首批 50 件起，其後 200 件，量產按你的需求另行報價。"), stats: [t(`Validate ${journey.validationWeeks} wks · Pilot run ${journey.pilotWeeks} wks`, `驗證 ${journey.validationWeeks} 週 · 試產 ${journey.pilotWeeks} 週`), t(`MOQ ${journey.firstRunMinimum} → ${journey.subsequentRunMinimum}`, `最低訂量 ${journey.firstRunMinimum} → ${journey.subsequentRunMinimum}`)] },
     { name: t("In the market", "推出市場"), title: t("And then it's out in the world.", "最後，它走進世界。") },
   ];
@@ -68,11 +68,11 @@ const Technology = () => {
   const timings = [t("Quote in 5 days", "5 天內報價"), t("2 + 3 weeks", "2 + 3 週"), t("~12 weeks", "約 12 週"), t("4 + 8 weeks", "4 + 8 週"), t("450+ stores", "450+ 間店舖")];
 
   return (
-    <Page title={t(SEO_ROUTES["/technology"].title, "機械人工程及 AI 技術｜Corporate Lab")} description={t(SEO_ROUTES["/technology"].description, "探索機器人控制、通訊、一體化關節及骨架結構。Corporate Lab 以自家核心技術，推動機械人工程由概念、原型製作走向量產。")} path="/technology" jsonLd={SERVICES_LD} className={`robots-story ${still ? "robots-story-still" : ""}`}>
+    <Page title={t(SEO_ROUTES["/technology"].title, "硬件、韌體及裝置端 AI 技術｜Corporate Lab")} description={t(SEO_ROUTES["/technology"].description, "探索 Corporate Lab 的硬件、韌體及裝置端 AI 技術，以及機械人運動與通訊系統，由概念與原型走向生產。")} path="/technology" jsonLd={SERVICES_LD} className={`robots-story ${still ? "robots-story-still" : ""}`}>
 
       <div className="mx-auto max-w-7xl px-5 pt-10 md:px-8 lg:pt-12">
         <motion.p {...reveal} className="font-mono text-xs uppercase text-primary">{t("From idea to market", "由構想到市場")}</motion.p>
-        <motion.h2 {...reveal} className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">{t("Every robot starts as an idea.", "每一個機械人，都始於一個構想。")}</motion.h2>
+        <motion.h2 {...reveal} className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">{t("Every product starts as an idea.", "每一件產品，都始於一個構想。")}</motion.h2>
         <motion.p {...reveal} className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">{t("Here's how we turn yours into a product people can buy.", "看看我們如何把你的構想變成真正能買到的產品。")}</motion.p>
       </div>
       <section id="robot-chapters" className="story-chapters mx-auto max-w-7xl px-5 md:px-8" aria-label={t("Five chapters from idea to market", "由構想到市場的五個章節")}>
@@ -93,13 +93,14 @@ const Technology = () => {
       </section>
 
       <PageHero eyebrow={t("Technology", "核心技術")} title={t("Core technology we own — not buy", "核心技術，自有而非外購")} />
-      <Section eyebrow={t("Three technology pillars", "三大技術支柱")} title={t("Motion. Connection. Interaction.", "動作、連接、互動。") }>
+      <Section eyebrow={t("Three technology pillars", "三大技術支柱")} title={t("Motion. Connection. Intelligence.", "動作、連接、智能。") }>
         <div className="grid gap-4 md:grid-cols-3">
           <Tile icon={Cog} title={t("Robot motion systems", "機械人運動系統")} sub={t("In-house bionic joints, whole-body posture control and competition-grade servo drives.", "自家研發仿生關節、全身姿態控制及競技級伺服驅動。") } />
           <Tile icon={Zap} title={t("High-speed transmission", "高速數據傳輸")} sub={t("A millisecond-latency operator-to-robot link for robots that need fast, precise response.", "操控者與機械人之間的毫秒級低延遲連接，適合需要快速精準反應的機械人。") } />
-          <Tile icon={Eye} title={t("Multimodal interaction", "多模態人機互動")} sub={t("Puppet, motion-capture and exoskeleton control, integrated with embedded vision and natural-language voice.", "結合體感操控台、動作捕捉及外骨骼操控，整合嵌入式視覺與自然語言語音。") } />
+          <Tile icon={Eye} title={t("Multimodal interaction", "多模態人機互動")} sub={t("On-device intelligence: embedded vision and natural-language voice running on the device, integrated with sensors and control.", "裝置端智能：嵌入式視覺及自然語言語音在裝置上運行，並與感應器及控制系統整合。") } />
         </div>
       </Section>
+      <div className="mx-auto max-w-7xl px-5 pt-8 lg:px-8"><h2 className="font-display text-3xl text-primary">{t("For robots", "機械人專用")}</h2></div>
       <Section eyebrow={t("Control modes", "操控模式")} title={t("Three ways to drive", "三種操控方式")} alt>
         <div className="grid gap-4 md:grid-cols-3">
           <Tile icon={Radio} title={t("Puppet rig", "體感操控台")} sub={t("A bionic joint rig maps the operator's movement to the robot's arms, heading and travel.", "仿生關節操控台把操控者的動作映射至機械人的手臂、方向及移動。") } />

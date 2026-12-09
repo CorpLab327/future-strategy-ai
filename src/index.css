@@ -409,6 +409,28 @@
 .nav-over-hero a, .nav-over-hero button { color: hsl(var(--hero-fg)); }
 @media (prefers-reduced-motion: reduce) { .hero-cine-scroll span { animation: none; } }
 
+/* Product blueprint: the existing hero palette, isolated from white page sections. */
+.hardware-hero-art { position: absolute; right: 1%; top: 9%; width: 49%; height: 77%; color: hsl(var(--hero-accent)); }
+.hardware-construction { opacity: .2; }
+.hardware-labels { font-family: Manrope, var(--font-body); font-size: 12px; letter-spacing: 0; }
+.hardware-detail { animation: hardware-phase 15s infinite; opacity: 0; }
+.hardware-detail-1 { animation-delay: -10s; }
+.hardware-detail-2 { animation-delay: -5s; }
+@keyframes hardware-phase { 0%,3% { opacity: 0; } 8%,23% { opacity: 1; } 31%,100% { opacity: 0; } }
+.hardware-hero-still .hardware-detail { animation: none; opacity: 0; }
+.hardware-hero-still .hardware-detail-2 { opacity: 1; }
+@media (min-width: 1024px) { .hero-hardware-copy > p:not(:first-child), .hero-hardware-copy > div { max-width: 49%; } }
+@media (max-width: 1023px) { .hardware-hero-art { right: 0; top: 6%; width: 52%; height: 40%; opacity: .65; } .hero-hardware-copy { padding-top: 290px; } }
+@media (max-width: 767px) {
+  .hardware-hero-art { top: 64px; width: 100%; height: 180px; opacity: .85; }
+  .hero-hardware-copy { padding-top: 250px; padding-bottom: 52px; }
+  .hero-hardware-copy h1 { font-size: 40px; margin-top: 16px; }
+  .hero-hardware-copy > p:nth-of-type(2) { font-size: 14px; line-height: 1.7; margin-top: 16px; }
+  .hero-hardware-copy > div { margin-top: 20px; gap: 12px; }
+  .hero-cine-shade { background: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hardware-detail { animation: none; } }
+
 /* Robots: an isolated, scroll-driven editorial story. */
 .robots-story { --story-dark: var(--foreground); --story-light: var(--background); --story-number: 216 100% 90%; }
 .story-hero { position: relative; isolation: isolate; min-height: 520px; height: 70svh; max-height: 860px; display: flex; align-items: center; overflow: hidden; background: hsl(var(--story-dark)); color: hsl(var(--story-light)); }
