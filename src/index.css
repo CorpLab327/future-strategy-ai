@@ -409,27 +409,77 @@
 .nav-over-hero a, .nav-over-hero button { color: hsl(var(--hero-fg)); }
 @media (prefers-reduced-motion: reduce) { .hero-cine-scroll span { animation: none; } }
 
-/* Product blueprint: the existing hero palette, isolated from white page sections. */
-.hardware-hero-art { position: absolute; right: 1%; top: 9%; width: 49%; height: 77%; color: hsl(var(--hero-accent)); }
-.hardware-construction { opacity: .2; }
-.hardware-labels { font-family: Manrope, var(--font-body); font-size: 12px; letter-spacing: 0; }
-.hardware-detail { animation: hardware-phase 15s infinite; opacity: 0; }
-.hardware-detail-1 { animation-delay: -10s; }
-.hardware-detail-2 { animation-delay: -5s; }
-@keyframes hardware-phase { 0%,3% { opacity: 0; } 8%,23% { opacity: 1; } 31%,100% { opacity: 0; } }
-.hardware-hero-still .hardware-detail { animation: none; opacity: 0; }
-.hardware-hero-still .hardware-detail-2 { opacity: 1; }
+/* Original sketchbook film: scoped to the home hero and its gold-on-dark palette. */
+.hardware-hero-art { position: absolute; right: 1%; top: 9%; width: 49%; height: 77%; color: hsl(var(--hero-accent)); pointer-events: none; }
+.hero-sketch-camera { position: absolute; inset: 0; transform-origin: 52% 48%; animation: hero-camera-settle var(--hero-intro) linear both; }
+.hero-sketch-camera > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hero-flip-sheet { opacity: 0; transform-origin: 12% 50%; animation: hero-sheet-turn var(--sheet-duration) linear var(--sheet-delay) both; will-change: transform, opacity; }
+.hero-sheet-construction { opacity: .15; }
+.hero-sheet-edge { opacity: .34; }
+.hero-sheet-binding { opacity: .17; }
+.hero-sheet-number, .hero-sheet-note { font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; opacity: .65; }
+.hero-hand-label { font-family: "Segoe Print", "Bradley Hand", "Noto Sans TC", cursive; font-size: 15px; font-weight: 500; letter-spacing: .08em; }
+.hero-title-underline { opacity: .5; }
+.hero-product-lines { opacity: .94; }
+.hero-pencil-echo { opacity: .2; transform: translate(.8px, -.6px); }
+.hero-pencil-echo path, .hero-pencil-echo circle, .hero-pencil-echo ellipse, .hero-pencil-echo rect { stroke-width: 1; }
+.hero-final-sheet { opacity: 0; animation: hero-composite-arrive var(--hero-intro) ease-out both; }
+.hero-final-lines path, .hero-final-lines circle, .hero-final-lines ellipse, .hero-final-lines rect {
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 1800;
+  animation: hero-final-draw 1s cubic-bezier(.3,.7,.3,1) var(--hero-final-start) both;
+}
+.hero-final-lines > g:nth-child(2) path, .hero-final-lines > g:nth-child(2) circle { animation-delay: calc(var(--hero-final-start) + .1s); }
+.hero-final-lines > g:nth-child(3) path, .hero-final-lines > g:nth-child(3) ellipse { animation-delay: calc(var(--hero-final-start) + .18s); }
+.hero-final-lines > g:nth-child(4) path, .hero-final-lines > g:nth-child(4) circle, .hero-final-lines > g:nth-child(4) rect { animation-delay: calc(var(--hero-final-start) + .25s); }
+.hero-final-leaders, .hero-final-labels, .hero-final-sheet .hero-hand-label, .hero-final-sheet .hero-sheet-note, .hero-final-sheet .hero-title-underline {
+  opacity: 0;
+  animation: hero-annotations-in .45s ease-out calc(var(--hero-final-start) + .6s) both;
+}
+.hero-final-labels { font-family: Manrope, var(--font-body); font-size: 10px; font-weight: 600; letter-spacing: .03em; }
+.hero-final-leaders { opacity: 0; }
+@keyframes hero-sheet-turn {
+  0% { opacity: 0; transform: perspective(900px) translate3d(30px, 3px, 0) rotateY(-18deg) rotateZ(1.2deg) scale(1.015); }
+  12% { opacity: .96; }
+  58% { opacity: 1; transform: perspective(900px) translate3d(0, 0, 0) rotateY(0) rotateZ(0) scale(1); }
+  100% { opacity: 0; transform: perspective(900px) translate3d(-28px, -3px, 0) rotateY(24deg) rotateZ(-.8deg) scale(.99); }
+}
+@keyframes hero-camera-settle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  8% { transform: translate3d(-1.5px, .5px, 0); }
+  16% { transform: translate3d(1px, -1px, 0); }
+  25% { transform: translate3d(-1px, 1px, 0); }
+  34% { transform: translate3d(1.5px, 0, 0); }
+  44% { transform: translate3d(-.8px, -.6px, 0); }
+  54% { transform: translate3d(.6px, .5px, 0); }
+  64% { transform: translate3d(0, 0, 0); }
+}
+@keyframes hero-composite-arrive {
+  0%, 57.8% { opacity: 0; transform: translateY(7px) scale(.99); }
+  66% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes hero-final-draw { to { stroke-dashoffset: 0; } }
+@keyframes hero-annotations-in { from { opacity: 0; } to { opacity: .82; } }
+.hardware-hero-still .hero-sketch-camera, .hardware-hero-still .hero-final-sheet, .hardware-hero-still .hero-final-lines *, .hardware-hero-still .hero-final-leaders, .hardware-hero-still .hero-final-labels, .hardware-hero-still .hero-hand-label, .hardware-hero-still .hero-sheet-note, .hardware-hero-still .hero-title-underline { animation: none; }
+.hardware-hero-still .hero-final-sheet, .hardware-hero-still .hero-final-leaders, .hardware-hero-still .hero-final-labels, .hardware-hero-still .hero-hand-label, .hardware-hero-still .hero-sheet-note, .hardware-hero-still .hero-title-underline { opacity: 1; transform: none; }
+.hardware-hero-still .hero-final-lines * { stroke-dashoffset: 0; }
 @media (min-width: 1024px) { .hero-hardware-copy > p:not(:first-child), .hero-hardware-copy > div { max-width: 49%; } }
 @media (max-width: 1023px) { .hardware-hero-art { right: 0; top: 6%; width: 52%; height: 40%; opacity: .65; } .hero-hardware-copy { padding-top: 290px; } }
 @media (max-width: 767px) {
-  .hardware-hero-art { top: 64px; width: 100%; height: 180px; opacity: .85; }
-  .hero-hardware-copy { padding-top: 250px; padding-bottom: 52px; }
+  .hardware-hero-art { top: 60px; width: 100%; height: 220px; opacity: .8; }
+  .hero-hardware-copy { padding-top: 290px; padding-bottom: 52px; }
   .hero-hardware-copy h1 { font-size: 40px; margin-top: 16px; }
   .hero-hardware-copy > p:nth-of-type(2) { font-size: 14px; line-height: 1.7; margin-top: 16px; }
   .hero-hardware-copy > div { margin-top: 20px; gap: 12px; }
   .hero-cine-shade { background: none; }
 }
-@media (prefers-reduced-motion: reduce) { .hardware-detail { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-sketch-camera, .hero-final-sheet, .hero-final-lines *, .hero-final-leaders, .hero-final-labels, .hero-hand-label, .hero-sheet-note, .hero-title-underline { animation: none !important; }
+  .hero-flip-sheet { display: none; }
+  .hero-final-sheet, .hero-final-leaders, .hero-final-labels, .hero-hand-label, .hero-sheet-note, .hero-title-underline { opacity: 1; transform: none; }
+  .hero-final-lines * { stroke-dashoffset: 0; }
+}
 
 /* Robots: an isolated, scroll-driven editorial story. */
 .robots-story { --story-dark: var(--foreground); --story-light: var(--background); --story-number: 216 100% 90%; }

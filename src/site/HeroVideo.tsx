@@ -10,7 +10,7 @@ const prefersStill = () => {
 
 /** Full-bleed blueprint hero with a completed still frame fallback. */
 export const HeroVideo = ({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) => {
-  const [still, setStill] = useState(true);
+  const [still, setStill] = useState(prefersStill);
   useEffect(() => {
     setStill(prefersStill());
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
