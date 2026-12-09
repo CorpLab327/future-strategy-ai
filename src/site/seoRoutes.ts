@@ -1,5 +1,4 @@
-import oemCover from "../assets/hardware-blueprints.png.asset.json";
-import { HARDWARE_SHARE_ALT } from "./hardwareArt";
+import oemCover from "../assets/oem-blueprint-cover.jpg.asset.json";
 import factory from "../assets/oem/factory-p1661.jpg.asset.json";
 import skeleton from "../assets/oem/oem-skeletal-structure.jpg.asset.json";
 
@@ -13,7 +12,7 @@ export const ORG_LD = {
   name: "Corporate Lab",
   url: `${SITE_ORIGIN}/`,
   logo: `${SITE_ORIGIN}/favicon.png`,
-  description: "Corporate Lab designs, engineers and manufactures robots, physical AI devices and smart products with embedded AI, from concept and prototype to production.",
+  description: "Corporate Lab designs, engineers and manufactures custom AI robots — OEM/ODM from concept and prototype to mass production.",
   email: "info@corporatelab.io",
 };
 
@@ -29,7 +28,6 @@ export interface SeoRoute {
   title: string;
   description: string;
   image: string;
-  imageAlt?: string;
 }
 
 /**
@@ -40,46 +38,39 @@ export interface SeoRoute {
  */
 export const SEO_ROUTES: Record<string, SeoRoute> = {
   "/": {
-    title: "Physical AI & Smart Hardware Development | Corporate Lab",
-    description: "Corporate Lab designs, prototypes and manufactures robots, physical AI devices and smart products with embedded AI. First prototype from USD 78,000.",
+    title: "Custom AI Robot OEM & ODM Manufacturing | Corporate Lab",
+    description: "Develop custom AI robots with Corporate Lab. OEM/ODM services cover robot design, engineering, prototyping, validation and production, from idea to market.",
     image: oemCover.url,
-    imageAlt: HARDWARE_SHARE_ALT,
   },
   "/technology": {
-    title: "Hardware, Firmware & On-Device AI Technology | Corporate Lab",
-    description: "Explore Corporate Lab’s hardware, firmware and on-device AI technology, alongside robot motion and communication systems, from concept and prototype to production.",
+    title: "Robotics Engineering & AI Technology | Corporate Lab",
+    description: "Explore robot control, communication, integrated joints and skeletal structure. Corporate Lab takes robotics engineering from concept to prototype and production.",
     image: oemCover.url,
-    imageAlt: HARDWARE_SHARE_ALT,
   },
   "/about": {
-    title: "About Corporate Lab | AI Hardware Development Company",
-    description: "Meet Corporate Lab’s AI hardware development team, designing, engineering and manufacturing robots, physical AI devices and smart products with embedded AI.",
+    title: "About Corporate Lab | AI Robotics OEM & ODM Company",
+    description: "Meet Corporate Lab, an AI robotics OEM/ODM company. Discover our engineering approach, mission and capabilities for bringing custom robots from idea to production.",
     image: oemCover.url,
-    imageAlt: HARDWARE_SHARE_ALT,
   },
   "/contact": {
-    title: "Contact Corporate Lab | Hardware Project Enquiries",
-    description: "Discuss robots, physical AI devices, smart products or individual modules with Corporate Lab. Enquire about hardware development, firmware, prototypes and manufacturing.",
+    title: "Contact Corporate Lab | Robot OEM & ODM Project Enquiries",
+    description: "Discuss your custom robot project with Corporate Lab. Enquire about OEM/ODM design, robotics engineering, prototypes and production, and request a project quote.",
     image: oemCover.url,
-    imageAlt: HARDWARE_SHARE_ALT,
   },
   "/privacy": {
     title: "Privacy Policy | Corporate Lab",
     description: "Read Corporate Lab's privacy policy to understand how personal information submitted through our website is collected, used and protected, and how to contact us.",
     image: oemCover.url,
-    imageAlt: HARDWARE_SHARE_ALT,
   },
   "/robot-oem-manufacturing": {
     title: "Robot OEM Supplier & AI Robot Production | Corporate Lab",
     description: "Robot OEM supplier combining robotics engineering, validation, pilot runs and robot manufacturing on our own line for your existing design. First run from 50 units.",
     image: factory.url,
-    imageAlt: "Production line with workstations for assembly and quality control",
   },
   "/robot-odm-development": {
     title: "Robot ODM Manufacturer & Custom AI Robots | Corporate Lab",
     description: "Robot ODM manufacturer for custom AI robots: robotics engineering, AI software and prototypes built for manufacturing. First working prototype from USD 78,000.",
     image: skeleton.url,
-    imageAlt: "Robot design studies showing the frame, proportions and articulated joints",
   },
 };
 

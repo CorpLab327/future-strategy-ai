@@ -2,14 +2,10 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   useEffect(() => {
-    if (hash) {
-      const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" }));
-      return () => cancelAnimationFrame(frame);
-    }
     window.scrollTo(0, 0);
-  }, [pathname, hash]);
+  }, [pathname]);
   return null;
 };
 

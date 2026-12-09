@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useT } from "./i18n";
-import { PRODUCT_CATEGORIES, PRODUCT_CATEGORY_LABELS, productCategoryLine } from "./enquiryCategory";
 
 const TYPES = ["oem", "odm", "prototype", "other"] as const;
 type EnquiryType = (typeof TYPES)[number];
@@ -17,7 +16,7 @@ const QuoteForm = ({ full = false, defaultType }: { full?: boolean; defaultType?
   const t = useT();
   const [params] = useSearchParams();
   const initial = (TYPES as readonly string[]).includes(params.get("type") ?? "") ? (params.get("type") as EnquiryType) : defaultType ?? "odm";
-  const [f, setF] = useState({ name: "", company: "", email: "", phone: "", type: initial, timeline: "", category: "", message: "", nda: false });
+  const [f, setF] = useState({ name: "", company: "", email: "", phone: "", type: initial, timeline: "", message: "", nda: false });
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
@@ -28,10 +27,9 @@ const QuoteForm = ({ full = false, defaultType }: { full?: boolean; defaultType?
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!PRODUCT_CATEGORIES.some(category => category === f.category)) return;
     setBusy(true);
     const lines = [
-      productCategoryLine(f.category), `Company: ${f.company}`, f.phone && `Phone: ${f.phone}`,
+      `Company: ${f.company}`, f.phone && `Phone: ${f.phone}`,
       f.timeline && `Timeline: ${f.timeline}`, `NDA requested: ${f.nda ? "Yes" : "No"}`, f.message && `\n${f.message}`,
     ].filter(Boolean).join("\n");
     try {
@@ -63,10 +61,6 @@ const QuoteForm = ({ full = false, defaultType }: { full?: boolean; defaultType?
       <select aria-label={t("Enquiry type", "查詢類別")} className={`${input} ${full ? "sm:col-span-2" : ""}`} value={f.type} onChange={set("type")}>
         {TYPES.map((k) => <option key={k} value={k}>{labels[k]}</option>)}
       </select>
-      <label className="text-sm sm:col-span-2">{t("What are you building?", "你想打造甚麼？")}<select required aria-label={t("What are you building?", "你想打造甚麼？")} className={`${input} mt-2`} value={f.category} onChange={set("category")}>
-        <option value="" disabled>{t("Select a product category", "選擇產品類別")}</option>
-        {PRODUCT_CATEGORIES.map((category, i) => <option key={category} value={category}>{t(PRODUCT_CATEGORY_LABELS[category], ["機械人", "實體 AI 裝置", "智能／聯網裝置", "模組或組件", "尚未確定"][i])}</option>)}
-      </select></label>
       {full && <input maxLength={100} placeholder={t("Timeline (e.g. Q2 2027)", "時間表（例如 2027 第二季）")} aria-label={t("Timeline", "時間表")} className={`${input} sm:col-span-2`} value={f.timeline} onChange={set("timeline")} />}
       <textarea maxLength={2000} rows={full ? 5 : 3} placeholder={t("Message", "訊息")} aria-label={t("Message", "訊息")} className={`${input} sm:col-span-2`} value={f.message} onChange={set("message")} />
       {full && (

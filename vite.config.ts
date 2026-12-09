@@ -5,8 +5,6 @@ import fs from "fs";
 import { componentTagger } from "lovable-tagger";
 import { SEO_ROUTES, SITE_ORIGIN, ORG_LD, WEBSITE_LD, createSitemap } from "./src/site/seoRoutes";
 
-import { SERVICES_LD } from "./src/site/servicesData";
-
 const SITE = SITE_ORIGIN;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -45,12 +43,10 @@ const staticRouteHeads = (): Plugin => ({
       html = setMeta(html, "property", "og:description", meta.description);
       html = setMeta(html, "property", "og:url", url);
       html = setMeta(html, "property", "og:image", img);
-      html = setMeta(html, "property", "og:image:alt", meta.imageAlt ?? "");
-      html = setMeta(html, "name", "twitter:image:alt", meta.imageAlt ?? "");
       html = setMeta(html, "name", "twitter:title", meta.title);
       html = setMeta(html, "name", "twitter:description", meta.description);
       html = setMeta(html, "name", "twitter:image", img);
-      html = html.replace(/<script type="application\/ld\+json" data-brand-ld>[\s\S]*?<\/script>/, `<script type="application/ld+json" data-brand-ld>${JSON.stringify({ "@context": "https://schema.org", "@graph": [ORG_LD, WEBSITE_LD, ...SERVICES_LD] })}</script>`);
+      html = html.replace(/<script type="application\/ld\+json" data-brand-ld>[\s\S]*?<\/script>/, `<script type="application/ld+json" data-brand-ld>${JSON.stringify({ "@context": "https://schema.org", "@graph": [ORG_LD, WEBSITE_LD] })}</script>`);
       const dir = path.join(dist, route);
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, "index.html"), html);

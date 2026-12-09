@@ -73,7 +73,7 @@ export function RobotsStoryVisual({ stage, still, active = true }: { stage: numb
       <div className="story-callouts">{callouts.map((label, i) => <span key={label} className={`story-callout story-callout-${i}`}>{label}<i aria-hidden="true" /></span>)}</div>
     </div>}
     {stage === 2 && <Prototype still={still} active={active} />}
-    {stage === 3 && <div className="story-factory-mosaic">{[factory1, factory2, factory3, factory4].map((asset, i) => <img key={asset.asset_id} src={asset.url} alt={t(["Production line with workstations for assembly and quality control", "Technicians assembling units beside trays of mechanical sub-assemblies", "Rows of assembled robot bodies on the production floor", "Functional testing of assembled units with a diagnostic tablet"][i], ["設有組裝及品質控制工作站的生產線", "技術員在機械分組件托盤旁組裝產品", "生產工場內成排的已組裝機械人機身", "以診斷平板為已組裝產品進行功能測試"][i])} loading="lazy" />)}</div>}
+    {stage === 3 && <div className="story-factory-mosaic">{[factory1, factory2, factory3, factory4].map((asset, i) => <img key={asset.asset_id} src={asset.url} alt={t(["Robot production and assembly facility", "Production team at the assembly line", "Shelves of robot units awaiting assembly and testing", "Worker testing robot assemblies at the production bench"][i], ["機械人生產及組裝設施", "組裝線上的生產團隊", "擱架上待組裝及測試的機械人機身", "員工於生產工作台測試機械人組裝"][i])} loading="lazy" />)}</div>}
     {stage === 4 && <Market still={still} active={active} />}
     <figcaption><span>0{stage + 1}</span>{t(["The idea", "The sketch", "The prototype", "Mass production", "In the market"][stage], ["構想", "草圖", "原型", "量產", "推出市場"][stage])}</figcaption>
   </figure>;

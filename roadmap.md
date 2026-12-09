@@ -1,15 +1,3 @@
-# Hardware repositioning preview
-
-- [x] Add humanoid and quadruped studies to the hero flip sequence and centre the final composite on a humanoid robot.
-- [x] Add live sketch movements, gentle final idle motion, timed replay, desktop parallax and off-screen/hidden-tab pausing; verify both languages, mobile and reduced motion without publishing.
-- [x] Update homepage categories, hero, navigation and shared service links in both languages.
-- [x] Update Technology, About and Contact wording; preserve robot buyer pages and claims.
-- [x] Add required product category to saved enquiries and owner email content, with tests.
-- [x] Replace share artwork and update static/rendered metadata and service schemas.
-- [x] Verify desktop/mobile, both languages, animation/still mode, links, photos and submission; do not publish.
-
-<details><summary>Archived earlier roadmap (not active tasks)</summary>
-
 # OEM service design and commercial terms
 
 - [x] Refine OEM/ODM headings, introductions, buyer FAQs and search metadata for robot OEM supplier, robot ODM manufacturer and AI robot production; verified both languages, all entry links, enquiry defaults, photos, phone layout, 11 tests and clean preview. Hong Kong keyword metrics unavailable; no ranking claims. Changes need publishing.
@@ -58,5 +46,3 @@
 - [x] Remove every mention of Shenzhen: About section 04 reframed as "Hong Kong trust, built at scale" with the map relabelled, and the OEM comparison row changed to "Own mass-production line".
 
 - [ ] Long promo films (500-870 MB, heavily branded) not used; need clean short cuts from the user.
-
-</details>
