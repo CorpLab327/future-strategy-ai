@@ -1,5 +1,7 @@
 # Hardware repositioning preview
 
+- [x] Add humanoid and quadruped studies to the hero flip sequence and centre the final composite on a humanoid robot.
+- [x] Add live sketch movements, gentle final idle motion, timed replay, desktop parallax and off-screen/hidden-tab pausing; verify both languages, mobile and reduced motion without publishing.
 - [x] Update homepage categories, hero, navigation and shared service links in both languages.
 - [x] Update Technology, About and Contact wording; preserve robot buyer pages and claims.
 - [x] Add required product category to saved enquiries and owner email content, with tests.
