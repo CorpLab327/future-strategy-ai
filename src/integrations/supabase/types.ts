@@ -23,6 +23,7 @@ export type Database = {
           name: string
           role: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -56,6 +57,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           category?: string
@@ -96,6 +98,7 @@ export type Database = {
           partnership_interest: string | null
           role: string | null
         }
+        ComputedFields: never
         Insert: {
           company: string
           created_at?: string
@@ -140,6 +143,7 @@ export type Database = {
           technologies: string[] | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           annual_revenue?: string | null
           business_model?: string | null
@@ -199,6 +203,7 @@ export type Database = {
           phone: string | null
           pillar_interest: string | null
         }
+        ComputedFields: never
         Insert: {
           calculator_data?: Json | null
           created_at?: string
@@ -232,6 +237,7 @@ export type Database = {
           id: string
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           challenge?: string | null
           company: string
@@ -273,6 +279,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           category?: string
@@ -332,6 +339,7 @@ export type Database = {
           startup_name: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -364,6 +372,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -382,6 +391,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email: string
