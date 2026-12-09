@@ -4,9 +4,7 @@ import {
   HERO_INTRO_SECONDS,
   HERO_REPLAY_DURATION_MS,
   HERO_REPLAY_INTERVAL_MS,
-  HERO_REPLAY_SHEET_DURATION_SECONDS,
   HERO_REPLAY_SHEETS,
-  HERO_REPLAY_STEP_SECONDS,
   HERO_SKETCH_SHEETS,
   type HeroSketchKind,
 } from "./heroSketchbook";
@@ -15,17 +13,15 @@ import { useT } from "./i18n";
 type HeroStyle = CSSProperties & Record<`--${string}`, string>;
 
 const HATCHING: Record<HeroSketchKind, string[]> = {
-  pendant: ["M235 179L252 162 M230 198L264 164 M229 217L274 172", "M337 303L354 286 M329 322L357 294"],
+  wearable: ["M248 91L266 75 M246 105L275 80 M244 120L279 89", "M318 318L332 306 M315 332L333 318 M312 347L333 330"],
+  companion: ["M247 270L260 257 M244 286L275 256 M244 301L286 260", "M337 323L356 304 M324 338L357 315"],
   glasses: ["M174 222L191 204 M171 239L209 201 M176 251L222 205", "M352 244L387 207 M369 257L405 216"],
-  ring: ["M218 205L239 184 M207 226L251 182 M207 246L267 186", "M351 293L378 266 M367 303L392 278"],
   joint: ["M211 278L229 254 M204 294L238 251 M194 310L226 274", "M338 176L352 158 M348 183L365 163"],
-  hub: ["M209 224L224 209 M207 244L235 216 M208 264L240 232", "M363 296L391 269 M372 310L396 287"],
+  speaker: ["M209 224L224 209 M207 244L235 216 M208 264L240 232", "M363 296L391 269 M372 310L396 287"],
   humanoid: ["M266 183L281 168 M260 201L292 169 M260 220L305 175", "M271 302L286 287 M263 324L290 297", "M329 337L346 320 M327 355L345 337"],
   drone: ["M260 195L278 177 M252 213L293 174 M252 232L308 180", "M314 258L341 231 M326 262L348 242"],
   handheld: ["M226 155L245 136 M224 177L259 140 M224 199L274 145", "M326 300L359 270 M340 311L362 291"],
-  edge: ["M188 175L211 152 M180 196L224 152 M180 217L238 159", "M363 307L389 281 M376 320L402 294"],
   quadruped: ["M228 199L249 178 M220 220L270 174 M222 239L288 179", "M349 238L376 213 M361 250L388 225"],
-  sensor: ["M180 178L199 159 M171 197L211 157 M171 217L224 164", "M374 316L395 295 M387 326L408 305"],
   kiosk: ["M211 128L229 110 M207 151L242 116 M207 174L249 132", "M266 343L286 323 M287 352L310 329"],
   board: ["M148 151L169 130 M143 174L187 132 M142 197L196 143", "M381 333L410 304 M399 344L426 317"],
 };
@@ -37,16 +33,15 @@ function ProductHatching({ kind }: { kind: HeroSketchKind }) {
 function SketchProduct({ kind }: { kind: HeroSketchKind }) {
   return (
     <g className={`hero-product hero-product-${kind}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      {kind === "pendant" && <>
-        <path d="M258 116V86Q258 62 282 62H318Q342 62 342 86V116 M273 114V89Q273 78 284 78H316Q327 78 327 89V114" />
-        <path d="M242 112H358L378 142V314L355 344H245L222 314V142Z" />
-        <path d="M242 112L259 132H341L358 112 M222 142L242 158H358L378 142 M245 344L259 324H341L355 344" opacity=".55" />
-        <g className="hero-light-ring"><circle cx="300" cy="205" r="58" /><circle cx="300" cy="205" r="43" strokeWidth="1.2" /></g>
-        <g className="hero-camera-aperture"><circle cx="300" cy="205" r="25" /><circle cx="300" cy="205" r="10" /></g>
-        <path d="M267 276H333 M278 291H322" strokeDasharray="1 12" strokeWidth="6" />
-        <path d="M257 309H343" opacity=".45" />
-        <g className="hero-pendant-led"><circle cx="300" cy="309" r="6" /><circle cx="300" cy="309" r="2" /></g>
-        <path d="M222 183L199 171V209 M378 266L402 279V316 M265 345L253 365H285" opacity=".45" />
+      {kind === "wearable" && <>
+        <path d="M244 148L255 68Q290 52 325 68L337 148 M244 292L255 372Q290 388 325 372L337 292" />
+        <path d="M258 76L267 139 M322 76L314 139 M267 301L258 364 M314 301L322 364" opacity=".55" />
+        <rect x="213" y="137" width="154" height="166" rx="37" />
+        <g className="hero-wearable-screen"><rect x="228" y="151" width="124" height="137" rx="26" strokeWidth="1.2" /></g>
+        <path d="M367 190H382V226H367 M367 243H375V260H367" />
+        <g className="hero-wearable-tick"><path d="M243 224H262L273 199L288 249L301 213H338" /><path d="M253 174H282 M300 174H327 M269 270H314" opacity=".6" /></g>
+        <circle cx="290" cy="350" r="4" /><circle cx="290" cy="365" r="3" />
+        <path d="M202 157L185 142 M202 280L182 294 M385 164L405 151" opacity=".45" />
       </>}
       {kind === "glasses" && <>
         <path d="M137 185L174 169H263L291 188L319 188L347 169H436L472 185" />
@@ -58,26 +53,28 @@ function SketchProduct({ kind }: { kind: HeroSketchKind }) {
         <path d="M122 124L108 116V135 M487 124L501 116V135 M205 300L192 319H159 M395 300L408 319H441" opacity=".65" />
         <g className="hero-glasses-glint"><path d="M182 226L166 253 M347 222L335 246" strokeWidth="5" /></g>
       </>}
-      {kind === "ring" && <>
-        <ellipse cx="300" cy="229" rx="139" ry="105" transform="rotate(-18 300 229)" />
-        <ellipse cx="300" cy="229" rx="91" ry="65" transform="rotate(-18 300 229)" />
-        <path d="M181 160Q229 99 320 125L397 157Q439 180 438 230 M162 248Q166 306 234 331 M367 326Q421 305 438 262" opacity=".55" />
-        <path d="M220 143L239 116L283 104L324 124 M381 145L405 126L431 142" />
-        <rect x="252" y="102" width="97" height="46" rx="19" transform="rotate(8 300 125)" />
-        <g className="hero-ring-sensors"><circle cx="276" cy="124" r="8" /><circle cx="301" cy="126" r="8" /><circle cx="326" cy="129" r="8" /></g>
-        <path d="M194 207Q212 181 240 172 M360 302Q397 285 411 253 M239 316Q264 325 287 325" strokeDasharray="3 9" opacity=".65" />
-        <path d="M148 184L124 170 M447 278L474 291 M246 345L235 368H205" opacity=".45" />
-      </>}
-      {kind === "hub" && <>
+      {kind === "speaker" && <>
         <ellipse cx="300" cy="137" rx="116" ry="42" />
         <path d="M184 137V321C184 344 236 363 300 363C364 363 416 344 416 321V137" />
         <ellipse cx="300" cy="137" rx="91" ry="29" strokeWidth="1.2" />
-        <g className="hero-light-ring"><ellipse cx="300" cy="137" rx="69" ry="18" strokeWidth="4" /></g>
+        <g className="hero-speaker-ring"><ellipse cx="300" cy="137" rx="69" ry="18" strokeWidth="4" /></g>
         <path d="M196 305C224 326 375 326 404 305 M204 329C248 350 352 350 396 329" opacity=".45" />
-        {[244, 272, 300, 328, 356].map((x) => <g key={x}><circle cx={x} cy="133" r="5" /><circle cx={x} cy="133" r="1.5" /></g>)}
+        <circle cx="300" cy="134" r="5" /><path d="M267 132H251 M349 132H333" />
         <path d="M217 201V263 M228 194V270 M239 201V263 M361 201V263 M372 194V270 M383 201V263" strokeDasharray="1 10" strokeWidth="4" opacity=".55" />
-        <path d="M231 125Q205 105 197 82 M369 125Q395 105 403 82 M211 145Q174 132 158 108 M389 145Q426 132 442 108" opacity=".45" />
         <path d="M178 168L151 158V207 M423 279L451 291V326" opacity=".5" />
+      </>}
+      {kind === "companion" && <>
+        <path d="M300 89V67 M289 66H311" /><circle cx="300" cy="57" r="7" />
+        <rect x="208" y="87" width="184" height="126" rx="48" />
+        <path d="M225 130Q300 102 375 130V166Q300 190 225 166Z" strokeWidth="1.2" />
+        <g className="hero-companion-eyes"><circle cx="265" cy="145" r="9" /><circle cx="335" cy="145" r="9" /></g>
+        <path d="M281 174Q300 184 319 174 M248 213L233 239H367L352 213" />
+        <path d="M235 239H365V324Q365 348 341 348H259Q235 348 235 324Z" />
+        <path d="M235 258L192 278L174 316 M365 258L408 278L426 316" />
+        <circle cx="173" cy="322" r="13" /><circle cx="427" cy="322" r="13" />
+        <path d="M272 262H328V306H272Z M283 278H317 M300 239V261" opacity=".65" />
+        <path d="M256 348L245 372H278 M344 348L355 372H322" />
+        <path d="M209 114L189 103 M391 114L411 103" opacity=".45" />
       </>}
       {kind === "drone" && <>
         <path d="M264 183L211 137 M336 183L389 137 M264 257L211 303 M336 257L389 303" strokeWidth="8" opacity=".8" />
@@ -87,8 +84,7 @@ function SketchProduct({ kind }: { kind: HeroSketchKind }) {
           <ellipse cx={x} cy={y} rx="82" ry="25" /><circle cx={x} cy={y} r="14" />
           <g className="hero-drone-rotor" style={{ transformOrigin: `${x}px ${y}px` }}><path d={`M${x - 62} ${y}H${x + 62} M${x} ${y - 17}V${y + 17}`} strokeWidth="3" /></g>
         </g>)}
-        <path d="M279 271L284 298H316L321 271 M286 298L278 322H322L314 298" />
-        <path d="M273 322H327L338 366H262Z M273 322L284 337H316L327 322 M284 337V357H316V337" />
+        <path d="M279 271L284 298H316L321 271" /><g className="hero-camera-aperture"><circle cx="300" cy="305" r="17" /><circle cx="300" cy="305" r="7" /></g>
         <path d="M278 206H322 M300 188V244" opacity=".45" />
         <path d="M108 94L90 79 M492 94L510 79 M108 346L90 361 M492 346L510 361" opacity=".4" />
       </>}
@@ -115,34 +111,6 @@ function SketchProduct({ kind }: { kind: HeroSketchKind }) {
         <circle cx="300" cy="344" r="12" /><circle cx="300" cy="344" r="4" />
         <path d="M207 104L185 94V125 M393 297L421 311V344" opacity=".45" />
         <path d="M236 325Q225 346 235 364 M364 325Q375 346 365 364" opacity=".35" />
-      </>}
-      {kind === "edge" && <>
-        <path d="M169 151L223 111H432L382 151Z M169 151V321L223 363V203Z" opacity=".65" />
-        <rect x="223" y="151" width="159" height="212" rx="7" />
-        <path d="M169 321L223 363H432L382 321 M382 151L432 111V321L382 363Z" />
-        <path d="M190 158L235 126H395 M190 178L235 146H371 M190 299L207 313V340" opacity=".45" />
-        <g className="hero-edge-vent">
-          {[184, 205, 226, 247, 268, 289, 310].map((y) => <path key={y} d={`M398 ${y}L416 ${y - 22}`} strokeWidth="5" />)}
-        </g>
-        <circle cx="302" cy="229" r="61" /><circle cx="302" cy="229" r="48" strokeWidth="1.2" />
-        <g className="hero-edge-fan">
-          <path d="M302 181Q322 200 302 229Q275 213 302 181Z M350 229Q331 249 302 229Q319 202 350 229Z M302 277Q282 258 302 229Q329 245 302 277Z M254 229Q273 209 302 229Q285 256 254 229Z" />
-          <circle cx="302" cy="229" r="11" />
-        </g>
-        <rect x="243" y="323" width="31" height="20" rx="2" /><rect x="285" y="323" width="31" height="20" rx="2" />
-        <path d="M330 325H354V341H330Z M244 178H272 M244 192H289" opacity=".65" />
-        <circle cx="352" cy="180" r="5" /><path d="M223 151L203 137 M432 321L455 337V358" opacity=".45" />
-      </>}
-      {kind === "sensor" && <>
-        <path d="M161 137H411L439 165V331L411 359H161L133 331V165Z" />
-        <path d="M161 137V165H133 M411 137V165H439 M439 331H411V359 M161 359V331H133" opacity=".55" />
-        <rect x="180" y="184" width="105" height="105" rx="8" /><circle cx="232" cy="236" r="34" /><circle cx="232" cy="236" r="15" />
-        <rect x="330" y="189" width="55" height="55" rx="4" /><path d="M342 217H373 M357 202V232" opacity=".6" />
-        <g className="hero-sensor-radar"><path d="M332 300Q357 275 382 300 M318 314Q357 269 396 314 M304 328Q357 263 410 328" /><circle cx="357" cy="315" r="6" /></g>
-        <g className="hero-board-traces"><path d="M180 204H158V178 M180 258H151V302H139 M285 211H307V166H338 M285 262H309V280H330 M385 216H413V183 M385 236H423V273" /></g>
-        <g className="hero-board-signal"><path className="hero-live-trace" d="M139 302H151V258H180 M158 178V204H180 M338 166H307V211H285 M330 280H309V262H285 M413 183V216H385 M423 273V236H385" strokeWidth="3" /></g>
-        <path d="M198 319H262 M197 334H239 M342 150V133 M202 151V133" opacity=".55" />
-        {[161, 411].flatMap((x) => [165, 331].map((y) => <circle key={`${x}-${y}`} cx={x} cy={y} r="6" />))}
       </>}
       {kind === "humanoid" && <>
         <g className="hero-humanoid-head">
@@ -195,7 +163,6 @@ function SketchProduct({ kind }: { kind: HeroSketchKind }) {
         <path d="M151 100H431L455 124V341L431 365H151L127 341V124Z" />
         <path d="M151 100V124H127 M431 100V124H455 M455 341H431V365 M151 365V341H127" opacity=".55" />
         <rect x="230" y="171" width="122" height="122" rx="4" /><rect x="248" y="189" width="86" height="86" rx="2" strokeWidth="1.2" />
-        <text x="291" y="246" textAnchor="middle" fill="currentColor" stroke="none" fontSize="25" fontFamily="var(--font-mono)">AI</text>
         <g className="hero-board-traces"><path d="M230 190H188V144H158 M230 219H174V260H142 M230 262H194V326H158 M352 190H392V143H426 M352 219H413V253H441 M352 262H380V326H426" />
         <path d="M254 171V133H211V113 M291 171V128H328V106 M328 171V148H376 M254 293V326H219V352 M291 293V339H341V359 M328 293V314H370" opacity=".75" /></g>
         <g className="hero-board-signal"><path className="hero-live-trace" d="M158 144H188V190H230 M142 260H174V219H230 M158 326H194V262H230 M426 143H392V190H352 M441 253H413V219H352 M426 326H380V262H352" strokeWidth="3" /></g>
@@ -209,7 +176,7 @@ function SketchProduct({ kind }: { kind: HeroSketchKind }) {
   );
 }
 
-function SheetFrame({ children, index, total = HERO_SKETCH_SHEETS.length, title, note }: { children?: ReactNode; index?: string; total?: number; title: string; note: string }) {
+function SheetFrame({ children, index, total = 11, title, note }: { children?: ReactNode; index?: string; total?: number; title: string; note: string }) {
   return <>
     <g className="hero-sheet-construction" fill="none" stroke="currentColor" strokeWidth="1">
       <path d="M45 58H555V414H45Z M68 44V428 M532 44V428 M32 82H568 M32 391H568" strokeDasharray="5 11" />
@@ -240,8 +207,8 @@ function FlipSheet({ kind, index, replaySlot }: { kind: HeroSketchKind; index: n
   const sheet = HERO_SKETCH_SHEETS[index];
   const replay = replaySlot !== undefined;
   const style: HeroStyle = {
-    "--sheet-delay": `${replay ? replaySlot * HERO_REPLAY_STEP_SECONDS : sheet.delay}s`,
-    "--sheet-duration": `${replay ? HERO_REPLAY_SHEET_DURATION_SECONDS : sheet.duration}s`,
+    "--sheet-delay": `${replay ? replaySlot * 0.2 : sheet.delay}s`,
+    "--sheet-duration": `${replay ? 0.24 : sheet.duration}s`,
   };
   return (
     <svg className={`hero-flip-sheet ${replay ? "hero-replay-sheet" : ""}`} style={style} viewBox="0 0 600 510" aria-hidden="true" focusable="false" data-sheet={sheet.id}>
@@ -258,17 +225,16 @@ function FinalComposite() {
   const t = useT();
   return (
     <svg className="hero-final-sheet" viewBox="0 0 600 510" aria-hidden="true" focusable="false">
-      <SheetFrame title={t("CONCEPT → ENGINEERING → HARDWARE", "概念 → 工程 → 硬件")} note={t("PHYSICAL AI PRODUCT STUDY", "物理 AI 產品構思")}>
+      <SheetFrame title={t("CONCEPT → ENGINEERING → HARDWARE", "概念 → 工程 → 硬件")} note={t("ROBOT-LED PRODUCT STUDY", "機械人主導產品構思")}>
         <g className="hero-final-lines">
-          <g className="hero-final-humanoid" transform="translate(75 15) scale(.75)"><SketchProduct kind="humanoid" /></g>
-          <g transform="translate(-5 45) scale(.22)"><SketchProduct kind="pendant" /></g>
-          <g transform="translate(395 35) scale(.22)"><SketchProduct kind="glasses" /></g>
-          <g transform="translate(5 280) scale(.28)"><SketchProduct kind="edge" /></g>
-          <g transform="translate(380 300) scale(.25)"><SketchProduct kind="sensor" /></g>
+          <g className="hero-final-humanoid" transform="translate(114 40) scale(.62)"><SketchProduct kind="humanoid" /></g>
+          <g transform="translate(8 55) scale(.25)"><SketchProduct kind="wearable" /></g>
+          <g transform="translate(25 305) scale(.25)"><SketchProduct kind="speaker" /></g>
+          <g transform="translate(400 310) scale(.26)"><SketchProduct kind="board" /></g>
         </g>
         <g className="hero-final-leaders" fill="none" stroke="currentColor" strokeWidth="1">
-          <path d="M300 82L238 62H28 M344 140L470 81H558 M258 188L93 236H28 M438 375L524 325H558 M473 390L526 416H558" />
-          <circle cx="300" cy="82" r="2" fill="currentColor" /><circle cx="344" cy="140" r="2" fill="currentColor" /><circle cx="258" cy="188" r="2" fill="currentColor" /><circle cx="438" cy="375" r="2" fill="currentColor" /><circle cx="473" cy="390" r="2" fill="currentColor" />
+          <path d="M300 95L238 62H28 M337 143L470 81H558 M258 188L93 236H28 M476 370L524 325H558 M488 392L526 416H558" />
+          <circle cx="300" cy="95" r="2" fill="currentColor" /><circle cx="337" cy="143" r="2" fill="currentColor" /><circle cx="258" cy="188" r="2" fill="currentColor" /><circle cx="476" cy="370" r="2" fill="currentColor" /><circle cx="488" cy="392" r="2" fill="currentColor" />
         </g>
         <g className="hero-final-labels" fill="currentColor">
           <text x="28" y="54">S01 {t("SENSOR ARRAY", "感測器陣列")}</text>
@@ -376,8 +342,8 @@ export function HardwareHeroAnimation({ still }: { still: boolean }) {
       style={style}
       role="img"
       aria-label={t(
-        "Animated sketches of robots and physical AI hardware, from wearables and smart glasses to edge AI devices and circuit boards, taking shape from concept to hardware",
-        "機械人及物理 AI 硬件的動態草圖，從穿戴式裝置、智能眼鏡到邊緣 AI 裝置及電路板，呈現由概念到硬件的成形過程",
+        "Animated sketches of robots and other products, from wearables and smart home devices to circuit boards, taking shape from concept to hardware",
+        "機械人及其他產品的動態草圖，從穿戴式裝置、智能家居裝置到電路板，呈現由概念到硬件的成形過程",
       )}
       data-animation-state={still ? "still" : active ? replay ? "replay" : "playing" : "paused"}
     >

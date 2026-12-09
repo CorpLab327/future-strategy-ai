@@ -384,8 +384,6 @@
   --hero-bg: 228 18% 5%;
   --hero-fg: 36 33% 91%;
   --hero-accent: 39 45% 61%;
-  --hero-art-line: 225 81% 55%;
-  --hero-art-highlight: 216 100% 50%;
 }
 .hero-cine { background: hsl(var(--hero-bg)); }
 .hero-assembly-notes { position: absolute; top: 20%; left: 57%; width: 39%; max-width: 520px; color: hsl(var(--hero-accent)); font-family: var(--font-mono); pointer-events: none; letter-spacing: 0; }
@@ -411,8 +409,8 @@
 .nav-over-hero a, .nav-over-hero button { color: hsl(var(--hero-fg)); }
 @media (prefers-reduced-motion: reduce) { .hero-cine-scroll span { animation: none; } }
 
-/* Original robot and physical-AI sketchbook film: brand-blue artwork on the existing dark hero. */
-.hardware-hero-art { position: absolute; right: 1%; top: 9%; width: 49%; height: 77%; color: hsl(var(--hero-art-line)); pointer-events: none; }
+/* Original robot-led sketchbook film: scoped to the home hero and its gold-on-dark palette. */
+.hardware-hero-art { position: absolute; right: 1%; top: 9%; width: 49%; height: 77%; color: hsl(var(--hero-accent)); pointer-events: none; }
 .hero-sketch-parallax { position: absolute; inset: 0; transform: translate3d(var(--hero-parallax-x), var(--hero-parallax-y), 0); will-change: transform; }
 .hero-sketch-camera { position: absolute; inset: 0; transform-origin: 52% 48%; animation: hero-camera-settle var(--hero-intro) linear both; will-change: transform; }
 .hero-sketch-camera > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -421,13 +419,8 @@
 .hero-sheet-construction { opacity: .15; }
 .hero-sheet-edge { opacity: .34; }
 .hero-sheet-binding { opacity: .17; }
-.hero-sheet-number, .hero-sheet-note { fill: hsl(var(--hero-fg)); font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; opacity: .65; }
-.hero-hand-label { fill: hsl(var(--hero-fg)); font-family: "Segoe Print", "Bradley Hand", "Noto Sans TC", cursive; font-size: 15px; font-weight: 500; letter-spacing: .08em; }
-.hero-product text { fill: hsl(var(--hero-fg)); }
-.hero-live-trace, .hero-light-ring, .hero-glasses-glint, .hero-pendant-led, .hero-robot-eyes, .hero-sensor-radar { stroke: hsl(var(--hero-art-highlight)); }
-.hero-pendant-led { fill: hsl(var(--hero-art-highlight)); }
-.hero-speed-accents { fill: hsl(var(--hero-art-highlight)); stroke: hsl(var(--hero-art-highlight)); }
-.hero-light-ring, .hero-glasses-glint, .hero-pendant-led, .hero-live-trace { filter: drop-shadow(0 0 3px hsl(var(--hero-art-highlight) / .42)); }
+.hero-sheet-number, .hero-sheet-note { font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; opacity: .65; }
+.hero-hand-label { font-family: "Segoe Print", "Bradley Hand", "Noto Sans TC", cursive; font-size: 15px; font-weight: 500; letter-spacing: .08em; }
 .hero-title-underline { opacity: .5; }
 .hero-product-lines { opacity: .94; }
 .hero-pencil-echo { opacity: .17; transform: translate(.8px, -.6px); }
@@ -442,44 +435,43 @@
 .hero-joint-moving { transform-origin: 261px 225px; }
 .hero-humanoid-head { transform-origin: 300px 112px; }
 .hero-humanoid-arm-right { transform-origin: 359px 166px; }
-.hero-drone-rotor, .hero-light-ring, .hero-camera-aperture, .hero-glasses-glint, .hero-handheld-scan, .hero-kiosk-screen, .hero-board-traces, .hero-quadruped-leg, .hero-ring-sensors, .hero-edge-vent, .hero-sensor-radar { transform-box: fill-box; transform-origin: center; }
-.hero-drone-rotor, .hero-quadruped-leg { transform-box: view-box; }
+.hero-companion-eyes { transform-origin: 300px 145px; }
+.hero-drone-rotor, .hero-speaker-ring, .hero-camera-aperture, .hero-wearable-screen, .hero-glasses-glint, .hero-handheld-scan, .hero-kiosk-screen, .hero-board-traces, .hero-quadruped-leg { transform-box: view-box; }
+.hero-speaker-ring, .hero-camera-aperture { transform-origin: 300px 137px; }
 .hero-quadruped-leg { transform-origin: 220px 248px; }
 .hero-flip-sheet .hero-joint-moving { animation: hero-joint-turn var(--sheet-duration) ease-in-out var(--sheet-delay) both; }
 .hero-flip-sheet .hero-humanoid-head { animation: hero-sketch-head-turn var(--sheet-duration) ease-in-out var(--sheet-delay) both; }
 .hero-flip-sheet .hero-humanoid-arm-right { animation: hero-sketch-arm-move var(--sheet-duration) ease-in-out var(--sheet-delay) both; }
+.hero-flip-sheet .hero-companion-eyes { animation: hero-eye-blink var(--sheet-duration) linear var(--sheet-delay) both; }
 .hero-flip-sheet .hero-drone-rotor { animation: hero-rotor-spin var(--sheet-duration) linear var(--sheet-delay) both; }
 .hero-flip-sheet .hero-glasses-glint { animation: hero-lens-glint var(--sheet-duration) ease-out var(--sheet-delay) both; }
-.hero-flip-sheet .hero-light-ring { animation: hero-ring-pulse var(--sheet-duration) ease-in-out var(--sheet-delay) both; }
-.hero-flip-sheet .hero-handheld-scan { animation: hero-screen-wake var(--sheet-duration) ease-out var(--sheet-delay) both; }
-.hero-flip-sheet .hero-pendant-led, .hero-flip-sheet .hero-ring-sensors, .hero-flip-sheet .hero-edge-vent { animation: hero-screen-wake var(--sheet-duration) ease-out var(--sheet-delay) both; }
+.hero-flip-sheet .hero-speaker-ring { animation: hero-ring-pulse var(--sheet-duration) ease-in-out var(--sheet-delay) both; }
+.hero-flip-sheet .hero-wearable-screen, .hero-flip-sheet .hero-handheld-scan { animation: hero-screen-wake var(--sheet-duration) ease-out var(--sheet-delay) both; }
 .hero-flip-sheet .hero-kiosk-screen { animation: hero-screen-flicker var(--sheet-duration) linear var(--sheet-delay) both; }
 .hero-flip-sheet .hero-camera-aperture { animation: hero-aperture-wake var(--sheet-duration) ease-out var(--sheet-delay) both; }
 .hero-flip-sheet .hero-quadruped-leg { animation: hero-leg-step var(--sheet-duration) ease-in-out var(--sheet-delay) both; }
-.hero-flip-sheet .hero-board-traces, .hero-flip-sheet .hero-sensor-radar { animation: hero-traces-wake var(--sheet-duration) linear var(--sheet-delay) both; }
+.hero-flip-sheet .hero-board-traces { animation: hero-traces-wake var(--sheet-duration) linear var(--sheet-delay) both; }
 .hero-live-trace { opacity: 0; stroke-dasharray: 20 420; stroke-dashoffset: 440; }
 .hero-flip-sheet .hero-live-trace { animation: hero-trace-flash var(--sheet-duration) linear var(--sheet-delay) both; }
-.hero-final-sheet { opacity: 0; animation: hero-composite-arrive .14s ease-out var(--hero-final-start) both; }
+.hero-final-sheet { opacity: 0; animation: hero-composite-arrive var(--hero-intro) ease-out both; }
 .hero-final-lines path:not(.hero-live-trace), .hero-final-lines circle, .hero-final-lines ellipse, .hero-final-lines rect {
   stroke-dasharray: 1800;
+  stroke-dashoffset: 1800;
   animation: hero-final-draw 1.05s cubic-bezier(.3,.7,.3,1) var(--hero-final-start) both;
 }
 .hero-final-lines > g:nth-child(2) path, .hero-final-lines > g:nth-child(2) circle, .hero-final-lines > g:nth-child(2) rect { animation-delay: calc(var(--hero-final-start) + .10s); }
 .hero-final-lines > g:nth-child(3) path, .hero-final-lines > g:nth-child(3) circle, .hero-final-lines > g:nth-child(3) ellipse { animation-delay: calc(var(--hero-final-start) + .16s); }
 .hero-final-lines > g:nth-child(4) path:not(.hero-live-trace), .hero-final-lines > g:nth-child(4) circle, .hero-final-lines > g:nth-child(4) rect { animation-delay: calc(var(--hero-final-start) + .22s); }
-.hero-final-lines > g:nth-child(5) path:not(.hero-live-trace), .hero-final-lines > g:nth-child(5) circle, .hero-final-lines > g:nth-child(5) rect { animation-delay: calc(var(--hero-final-start) + .28s); }
 .hero-final-leaders, .hero-final-labels, .hero-final-sheet .hero-hand-label, .hero-final-sheet .hero-sheet-note, .hero-final-sheet .hero-title-underline {
   opacity: 0;
   animation: hero-annotations-in .45s ease-out calc(var(--hero-final-start) + .72s) both;
 }
-.hero-final-labels { fill: hsl(var(--hero-fg)); font-family: Manrope, var(--font-body); font-size: 10px; font-weight: 600; letter-spacing: .03em; }
+.hero-final-labels { font-family: Manrope, var(--font-body); font-size: 10px; font-weight: 600; letter-spacing: .03em; }
 .hero-final-sheet .hero-humanoid-head { animation: hero-final-head 7s ease-in-out calc(var(--hero-final-start) + .9s) infinite; }
 .hero-final-sheet .hero-humanoid-arm-right { animation: hero-final-wave 6s ease-in-out calc(var(--hero-final-start) + .9s) infinite; }
 .hero-final-sheet .hero-robot-eyes { animation: hero-final-eyes 3.2s ease-in-out calc(var(--hero-final-start) + .9s) infinite; }
-.hero-final-sheet .hero-light-ring { animation: hero-final-ring 4.2s ease-in-out calc(var(--hero-final-start) + .9s) infinite; }
-.hero-final-sheet .hero-pendant-led { animation: hero-final-led 2.4s steps(2, end) calc(var(--hero-final-start) + .9s) infinite; }
-.hero-final-sheet .hero-glasses-glint { animation: hero-final-glint 5.2s ease-in-out calc(var(--hero-final-start) + .9s) infinite; }
-.hero-final-sheet .hero-edge-vent { animation: hero-final-vent 3.8s ease-in-out calc(var(--hero-final-start) + .9s) infinite; }
+.hero-final-sheet .hero-speaker-ring { animation: hero-final-ring 4.2s ease-in-out calc(var(--hero-final-start) + .9s) infinite; }
+.hero-final-sheet .hero-wearable-screen { animation: hero-final-screen 2.4s steps(2, end) calc(var(--hero-final-start) + .9s) infinite; }
 .hero-final-sheet .hero-live-trace { animation: hero-final-trace 3.4s linear calc(var(--hero-final-start) + .9s) infinite; }
 .hero-sketchbook-has-replayed .hero-final-sheet { animation: none; opacity: 1; transform: none; }
 .hero-sketchbook-is-replaying .hero-final-sheet { animation: none; opacity: 0; }
@@ -517,18 +509,17 @@
 @keyframes hero-traces-wake { 0%, 20% { opacity: .15; } 45%, 100% { opacity: 1; } }
 @keyframes hero-trace-flash { 0% { opacity: 0; stroke-dashoffset: 440; } 35%, 75% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: 0; } }
 @keyframes hero-composite-arrive {
-  from { opacity: 0; transform: translateY(7px) scale(.99); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  0%, 61.7% { opacity: 0; transform: translateY(7px) scale(.99); }
+  66% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
-@keyframes hero-final-draw { from { stroke-dashoffset: 1800; } to { stroke-dashoffset: 0; } }
+@keyframes hero-final-draw { to { stroke-dashoffset: 0; } }
 @keyframes hero-annotations-in { from { opacity: 0; } to { opacity: .82; } }
 @keyframes hero-final-head { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.8deg); } }
 @keyframes hero-final-wave { 0%, 100% { transform: rotate(0); } 42%, 58% { transform: rotate(-6deg); } }
 @keyframes hero-final-eyes { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
 @keyframes hero-final-ring { 0%, 100% { opacity: .4; transform: scale(.98); } 50% { opacity: 1; transform: scale(1.025); } }
-@keyframes hero-final-led { 0%, 38%, 62%, 100% { opacity: .35; } 45%, 55% { opacity: 1; } }
-@keyframes hero-final-glint { 0%, 18%, 65%, 100% { opacity: .12; transform: translateX(-5px); } 42% { opacity: .95; transform: translateX(9px); } }
-@keyframes hero-final-vent { 0%, 100% { opacity: .38; } 50% { opacity: .95; } }
+@keyframes hero-final-screen { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 @keyframes hero-final-trace { 0% { opacity: 0; stroke-dashoffset: 440; } 12%, 78% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: 0; } }
 .hardware-hero-still *, .hardware-hero-still *::before, .hardware-hero-still *::after { animation: none !important; }
 .hardware-hero-still .hero-final-sheet, .hardware-hero-still .hero-final-leaders, .hardware-hero-still .hero-final-labels, .hardware-hero-still .hero-hand-label, .hardware-hero-still .hero-sheet-note, .hardware-hero-still .hero-title-underline { opacity: 1; transform: none; }

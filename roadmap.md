@@ -1,7 +1,5 @@
 # Hardware repositioning preview
 
-- [ ] Alternate three robot studies with ten physical-AI and smart-hardware studies; rebuild the final composite around the humanoid, AI pendant, smart glasses, edge AI box and sensor module.
-- [ ] Scope the hero artwork to brand-blue lines and highlights, update bilingual accessible descriptions, and verify timing, replay, both languages, mobile and reduced motion without publishing.
 - [x] Add humanoid and quadruped studies to the hero flip sequence and centre the final composite on a humanoid robot.
 - [x] Add live sketch movements, gentle final idle motion, timed replay, desktop parallax and off-screen/hidden-tab pausing; verify both languages, mobile and reduced motion without publishing.
 - [x] Update homepage categories, hero, navigation and shared service links in both languages.

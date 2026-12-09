@@ -8,43 +8,36 @@ import {
   HERO_SKETCH_SHEETS,
 } from "./heroSketchbook";
 
-const ROBOT_SHEETS = ["humanoid", "joint", "quadruped"];
-
 describe("home hero sketchbook", () => {
-  it("shows thirteen physical-AI studies with three robot studies separated by devices", () => {
+  it("shows the eleven requested product studies in order with three robot studies", () => {
     expect(HERO_SKETCH_SHEETS.map((sheet) => sheet.id)).toEqual([
-      "pendant", "humanoid", "glasses", "ring", "joint", "hub", "handheld", "edge", "quadruped", "sensor", "kiosk", "drone", "board",
+      "wearable", "companion", "glasses", "joint", "speaker", "humanoid", "drone", "handheld", "quadruped", "kiosk", "board",
     ]);
-    expect(HERO_SKETCH_SHEETS.filter((sheet) => ROBOT_SHEETS.includes(sheet.id))).toHaveLength(3);
-    HERO_SKETCH_SHEETS.forEach((sheet, index) => {
-      if (index === 0 || !ROBOT_SHEETS.includes(sheet.id)) return;
-      expect(ROBOT_SHEETS.includes(HERO_SKETCH_SHEETS[index - 1].id)).toBe(false);
-    });
+    expect(HERO_SKETCH_SHEETS.filter((sheet) => ["companion", "humanoid", "quadruped"].includes(sheet.id))).toHaveLength(3);
   });
 
-  it("uses fast, accelerating sheet turns within the existing intro", () => {
-    expect(HERO_SKETCH_SHEETS).toHaveLength(13);
+  it("uses fast, accelerating sheet turns", () => {
+    expect(HERO_SKETCH_SHEETS).toHaveLength(11);
     HERO_SKETCH_SHEETS.forEach((sheet, index) => {
       expect(sheet.duration).toBeGreaterThanOrEqual(0.15);
-      expect(sheet.duration).toBeLessThanOrEqual(0.20);
+      expect(sheet.duration).toBeLessThanOrEqual(0.25);
       if (index > 0) {
         expect(sheet.delay).toBeGreaterThan(HERO_SKETCH_SHEETS[index - 1].delay);
-        expect(sheet.duration).toBeLessThanOrEqual(HERO_SKETCH_SHEETS[index - 1].duration);
+        expect(sheet.duration).toBeLessThan(HERO_SKETCH_SHEETS[index - 1].duration);
       }
     });
-    expect(HERO_SKETCH_SHEETS[0].duration).toBeGreaterThan(HERO_SKETCH_SHEETS[HERO_SKETCH_SHEETS.length - 1].duration);
   });
 
-  it("keeps the composite arrival and 3.3 second intro unchanged", () => {
+  it("settles into the composite within a 3.3 second intro", () => {
     const lastSheet = HERO_SKETCH_SHEETS[HERO_SKETCH_SHEETS.length - 1];
     expect(lastSheet.delay + lastSheet.duration).toBe(HERO_FINAL_START_SECONDS);
     expect(HERO_FINAL_START_SECONDS).toBe(2.04);
     expect(HERO_INTRO_SECONDS).toBe(3.3);
   });
 
-  it("keeps the twelve-second replay and derives its unchanged 720 millisecond duration", () => {
+  it("replays three quick sheets including a robot after twelve seconds", () => {
     expect(HERO_REPLAY_SHEETS).toEqual(["glasses", "humanoid", "board"]);
     expect(HERO_REPLAY_INTERVAL_MS).toBe(12_000);
-    expect(HERO_REPLAY_DURATION_MS).toBe(720);
+    expect(HERO_REPLAY_DURATION_MS).toBeLessThan(1_000);
   });
 });
