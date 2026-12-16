@@ -1,12 +1,10 @@
 import { ReactNode, useEffect, useState } from "react";
 import { HeroTriptychAnimation } from "./HeroTriptychAnimation";
 
-const prefersStill = () => {
-  if (typeof window === "undefined") return true;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  return reduce || !!conn?.saveData || /2g/.test(conn?.effectiveType ?? "");
-};
+// The artwork is inline line art with nothing to download, so only the visitor's reduced-motion
+// setting freezes it; data-saver and slow-connection flags must not.
+const prefersStill = () =>
+  typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Full-bleed hero: approved triptych artwork behind the copy, with a completed still frame fallback. */
 export const HeroVideo = ({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) => {
