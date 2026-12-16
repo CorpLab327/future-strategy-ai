@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useState } from "react";
 import { BlueprintHeroAnimation } from "./BlueprintHeroAnimation";
+import { HardwareSketchOverlay } from "./HardwareSketchOverlay";
 
 const prefersStill = () => {
   if (typeof window === "undefined") return true;
@@ -22,6 +23,7 @@ export const HeroVideo = ({ eyebrow, title, children }: { eyebrow: string; title
   return (
     <section className="hero-cine relative isolate flex h-[100svh] min-h-[560px] items-end overflow-hidden">
       <div className="absolute inset-0 -z-20"><BlueprintHeroAnimation still={still} /></div>
+      <div className="absolute inset-0 -z-20"><HardwareSketchOverlay still={still} /></div>
       <div className="hero-cine-shade absolute inset-0 -z-10" />
       <div className="mx-auto w-full max-w-7xl px-5 pb-24 lg:px-8 lg:pb-32">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-hero-accent">{eyebrow}</p>

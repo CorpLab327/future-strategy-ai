@@ -41,9 +41,14 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
   ];
   const cols = [t("Typical factory", "一般工廠"), t("Design studio", "設計工作室"), "Corporate Lab"];
   return (
-<Page className="theme-oem" title={t(SEO_ROUTES["/"].title, "訂製 AI 機械人 OEM／ODM 設計與製造｜Corporate Lab")} description={t(SEO_ROUTES["/"].description, "與 Corporate Lab 開發度身訂造的 AI 機械人。OEM／ODM 服務涵蓋設計、工程開發、原型製作、驗證及生產，從構想到上市全程同行。")} path={home ? "/" : "/oem-odm"} jsonLd={SERVICES_LD}>
-      <HeroVideo eyebrow={t("AI Robot OEM & ODM", "AI 機械人 OEM 及 ODM")} title={t("FROM IDEA TO PRODUCTION.", "從構想到量產。")}>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-hero-foreground/80">{t("Integrated hardware & software development with in-house prototype production — we cut your R&D cycle & deliver your first prototype faster.", "軟硬一體化開發，配合自家原型機生產——大幅縮短你的研發週期，以最快速度完成原型機。")}</p>
+<Page className="theme-oem" title={t(SEO_ROUTES["/"].title, "AI 機械人、實體 AI 裝置及智能硬件 OEM／ODM｜Corporate Lab")} description={t(SEO_ROUTES["/"].description, "Corporate Lab 設計及製造 AI 機械人、實體 AI 裝置及智能硬件，提供軟硬一體化開發、自家原型機生產及 OEM／ODM 製造服務。")} path={home ? "/" : "/oem-odm"} jsonLd={SERVICES_LD}>
+      <HeroVideo eyebrow={t("AI Robots · Physical AI Devices · Smart Hardware — OEM & ODM", "AI 機械人 · 實體 AI 裝置 · 智能硬件 — OEM 及 ODM")} title={t("FROM IDEA TO PRODUCTION.", "從構想到量產。")}>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-hero-foreground/80">{t("Robots, physical AI devices and smart hardware: integrated hardware and software development with in-house prototype production. We cut your R&D cycle and deliver your first prototype faster.", "機械人、實體 AI 裝置及智能硬件：軟硬一體化開發，配合自家原型機生產——大幅縮短你的研發週期，以最快速度完成原型機。")}</p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {[t("Robots", "機械人"), t("Physical AI devices", "實體 AI 裝置"), t("Smart hardware", "智能硬件")].map((tag) => (
+            <span key={tag} className="rounded-full border border-hero-foreground/30 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-hero-foreground/80">{tag}</span>
+          ))}
+        </div>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Button asChild size="lg" className="rounded-full"><a href="#discovery">{t("Book a discovery call (NDA available)", "預約初步洽談（可簽保密協議）")}<ArrowRight /></a></Button>
           <Button asChild size="lg" variant="outline" className="rounded-full border-hero-foreground/40 bg-transparent text-hero-foreground hover:bg-hero-foreground/10 hover:text-hero-foreground"><Link to="/technology">{t("Our technology", "核心技術")}</Link></Button>

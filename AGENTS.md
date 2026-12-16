@@ -15,5 +15,6 @@
 - Every enquiry call to action ends at the shared `QuoteForm` or the owner email recorded in memory; contact channels whose value is still a placeholder are removed rather than shipped as dead links, and the nav brand mark always returns the visitor to the top of the homepage.
 - The shared `HeroVideo` renders the client-approved live SVG `BlueprintHeroAnimation` with its own four-stage timing and labels; reduced motion and data saver render its completed still frame, avoiding media downloads.
 - Preserve `BlueprintHeroAnimation` verbatim as supplied by the client; hero shading fades to transparent on the left and navigation is transparent only on `/` until scrolled, isolating the dark artwork from the white site.
+- The hero adds `HardwareSketchOverlay` on top of the verbatim `BlueprintHeroAnimation` to show physical AI and smart hardware.
 - Enquiry emails send through Lovable Emails templates from the `send-enquiry-email` function after the row is stored; the owner template has a fixed recipient so the browser can never choose who gets notified.
 - Robot OEM and ODM buyer pages share `RobotBuyer` with service-specific copy and enquiry defaults; `RobotBuyerLinks` links both pages from Home and Technology, while `SEO_ROUTES` supplies their static heads and sitemap entries to avoid divergent search identity.
