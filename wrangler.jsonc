@@ -1,0 +1,20 @@
+// Cloudflare Workers deployment for www.corporatelab.io.
+// Build: npm install && npm run build  ->  static site in ./dist
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "corporatelab-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "kv_namespaces": [
+    // Copies of the images and videos Lovable hosts under /__l5e/assets-v1/
+    { "binding": "LOVABLE_ASSETS", "id": "cbb11b399c3a48839de9ec61aa8ef115" }
+  ],
+  "observability": { "enabled": true }
+}
