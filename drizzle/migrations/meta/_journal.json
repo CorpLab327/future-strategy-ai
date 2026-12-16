@@ -36,6 +36,13 @@
       "when": 1794817467371,
       "tag": "0004_validate_public_form_inserts",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797402703625,
+      "tag": "0005_restrict_authors_read_to_admins",
+      "breakpoints": true
     }
   ]
 }
