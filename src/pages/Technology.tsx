@@ -68,11 +68,11 @@ const Technology = () => {
   const timings = [t("Quote in 5 days", "5 天內報價"), t("2 + 3 weeks", "2 + 3 週"), t("~12 weeks", "約 12 週"), t("4 + 8 weeks", "4 + 8 週"), t("450+ stores", "450+ 間店舖")];
 
   return (
-    <Page title={t(SEO_ROUTES["/technology"].title, "機械人工程及 AI 技術｜Corporate Lab")} description={t(SEO_ROUTES["/technology"].description, "探索機器人控制、通訊、一體化關節及骨架結構。Corporate Lab 以自家核心技術，推動機械人工程由概念、原型製作走向量產。")} path="/technology" jsonLd={SERVICES_LD} className={`robots-story ${still ? "robots-story-still" : ""}`}>
+    <Page title={t(SEO_ROUTES["/technology"].title, "機械人、實體 AI 及硬件技術｜Corporate Lab")} description={t(SEO_ROUTES["/technology"].description, "探索機械人、實體 AI 裝置及智能硬件背後的核心技術：控制、通訊、一體化關節及結構。Corporate Lab 以自家核心技術，由概念、原型製作走向量產。")} path="/technology" jsonLd={SERVICES_LD} className={`robots-story ${still ? "robots-story-still" : ""}`}>
 
       <div className="mx-auto max-w-7xl px-5 pt-10 md:px-8 lg:pt-12">
         <motion.p {...reveal} className="font-mono text-xs uppercase text-primary">{t("From idea to market", "由構想到市場")}</motion.p>
-        <motion.h2 {...reveal} className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">{t("Every robot starts as an idea.", "每一個機械人，都始於一個構想。")}</motion.h2>
+        <motion.h2 {...reveal} className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">{t("Every product starts as an idea.", "每一件產品，都始於一個構想。")}</motion.h2>
         <motion.p {...reveal} className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">{t("Here's how we turn yours into a product people can buy.", "看看我們如何把你的構想變成真正能買到的產品。")}</motion.p>
       </div>
       <section id="robot-chapters" className="story-chapters mx-auto max-w-7xl px-5 md:px-8" aria-label={t("Five chapters from idea to market", "由構想到市場的五個章節")}>

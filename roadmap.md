@@ -1,6 +1,6 @@
 # OEM service design and commercial terms
 
-- [ ] Add five animated physical-AI and smart-hardware sketches around the unchanged home robot blueprint, update bilingual hero copy and homepage search metadata, and verify desktop, mobile and reduced motion without publishing.
+- [x] Replace the home hero with the client-approved `HeroTriptychAnimation` (Robotics, Physical AI, Smart Hardware in equal tiles), remove the sketch overlay, update bilingual hero copy and site-wide titles so none read as robots only; verified at 1920, 1440, 1366 and 1280 wide, on phones, in both languages and with reduced motion; not published.
 
 - [x] Refine OEM/ODM headings, introductions, buyer FAQs and search metadata for robot OEM supplier, robot ODM manufacturer and AI robot production; verified both languages, all entry links, enquiry defaults, photos, phone layout, 11 tests and clean preview. Hong Kong keyword metrics unavailable; no ranking claims. Changes need publishing.
 
@@ -27,7 +27,6 @@
 
 - [x] Replace outdated battlefield search/link-preview metadata and old cover with the current OEM/ODM identity and blueprint robot; live update requires publishing.
 
-- [ ] Replace the homepage video with the client's verbatim live BlueprintHeroAnimation, preserve all existing headline/buttons/content, add Manrope 600/700, verify motion and still fallback, then publish.
 - [ ] Address critical file-read findings before publishing, as requested.
 - [x] Place factory gallery after module expertise; use one-sentence homepage section headings and the requested hero headline.
 

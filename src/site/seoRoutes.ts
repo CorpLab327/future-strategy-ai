@@ -12,7 +12,7 @@ export const ORG_LD = {
   name: "Corporate Lab",
   url: `${SITE_ORIGIN}/`,
   logo: `${SITE_ORIGIN}/favicon.png`,
-  description: "Corporate Lab designs, engineers and manufactures custom AI robots — OEM/ODM from concept and prototype to mass production.",
+  description: "Corporate Lab designs, engineers and manufactures robots, physical AI devices and smart hardware — OEM/ODM from concept and prototype to mass production.",
   email: "info@corporatelab.io",
 };
 
@@ -38,23 +38,23 @@ export interface SeoRoute {
  */
 export const SEO_ROUTES: Record<string, SeoRoute> = {
   "/": {
-    title: "AI Robots, Physical AI Devices & Smart Hardware | Corporate Lab",
+    title: "AI Robot, Physical AI & Smart Hardware OEM / ODM | Corporate Lab",
     description: "Corporate Lab designs and builds AI robots, physical AI devices and smart hardware with integrated hardware and software development, in-house prototyping and OEM/ODM manufacturing.",
     image: oemCover.url,
   },
   "/technology": {
-    title: "Robotics Engineering & AI Technology | Corporate Lab",
-    description: "Explore robot control, communication, integrated joints and skeletal structure. Corporate Lab takes robotics engineering from concept to prototype and production.",
+    title: "Robotics, Physical AI & Hardware Technology | Corporate Lab",
+    description: "Explore the core technology behind our robots, physical AI devices and smart hardware: control, communication, integrated joints and structure, from concept to prototype and production.",
     image: oemCover.url,
   },
   "/about": {
-    title: "About Corporate Lab | AI Robotics OEM & ODM Company",
-    description: "Meet Corporate Lab, an AI robotics OEM/ODM company. Discover our engineering approach, mission and capabilities for bringing custom robots from idea to production.",
+    title: "About Corporate Lab | Robotics, Physical AI & Smart Hardware",
+    description: "Meet Corporate Lab, an OEM/ODM company for robotics, physical AI and smart hardware. Discover our engineering approach, mission and capabilities for bringing products from idea to production.",
     image: oemCover.url,
   },
   "/contact": {
-    title: "Contact Corporate Lab | Robot OEM & ODM Project Enquiries",
-    description: "Discuss your custom robot project with Corporate Lab. Enquire about OEM/ODM design, robotics engineering, prototypes and production, and request a project quote.",
+    title: "Contact Corporate Lab | Robotics, Physical AI & Hardware Enquiries",
+    description: "Discuss your robotics, physical AI or smart hardware project with Corporate Lab. Enquire about OEM/ODM design, engineering, prototypes and production, and request a project quote.",
     image: oemCover.url,
   },
   "/privacy": {

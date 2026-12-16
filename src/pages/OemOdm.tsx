@@ -41,11 +41,11 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
   ];
   const cols = [t("Typical factory", "一般工廠"), t("Design studio", "設計工作室"), "Corporate Lab"];
   return (
-<Page className="theme-oem" title={t(SEO_ROUTES["/"].title, "AI 機械人、實體 AI 裝置及智能硬件 OEM／ODM｜Corporate Lab")} description={t(SEO_ROUTES["/"].description, "Corporate Lab 設計及製造 AI 機械人、實體 AI 裝置及智能硬件，提供軟硬一體化開發、自家原型機生產及 OEM／ODM 製造服務。")} path={home ? "/" : "/oem-odm"} jsonLd={SERVICES_LD}>
-      <HeroVideo eyebrow={t("AI Robots · Physical AI Devices · Smart Hardware — OEM & ODM", "AI 機械人 · 實體 AI 裝置 · 智能硬件 — OEM 及 ODM")} title={t("FROM IDEA TO PRODUCTION.", "從構想到量產。")}>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-hero-foreground/80">{t("Robots, physical AI devices and smart hardware: integrated hardware and software development with in-house prototype production. We cut your R&D cycle and deliver your first prototype faster.", "機械人、實體 AI 裝置及智能硬件：軟硬一體化開發，配合自家原型機生產——大幅縮短你的研發週期，以最快速度完成原型機。")}</p>
+<Page className="theme-oem" title={t(SEO_ROUTES["/"].title, "AI 機械人、實體 AI 及智能硬件 OEM／ODM｜Corporate Lab")} description={t(SEO_ROUTES["/"].description, "Corporate Lab 設計及製造 AI 機械人、實體 AI 裝置及智能硬件，提供軟硬一體化開發、自家原型機生產及 OEM／ODM 製造服務。")} path={home ? "/" : "/oem-odm"} jsonLd={SERVICES_LD}>
+      <HeroVideo eyebrow={t("Robotics · Physical AI · Smart Hardware — OEM & ODM", "機械人 · 實體 AI · 智能硬件 — OEM 及 ODM")} title={t("FROM IDEA TO PRODUCTION.", "從構想到量產。")}>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-hero-foreground/80">{t("Robots, physical AI devices and smart hardware: integrated hardware and software development with in-house prototype production. We cut your R&D cycle and deliver your first prototype faster.", "機械人、實體 AI 裝置及智能硬件：軟硬一體化開發，自設原型機生產。縮短你的研發周期，更快交付第一台原型機。")}</p>
         <div className="mt-5 flex flex-wrap gap-2">
-          {[t("Robots", "機械人"), t("Physical AI devices", "實體 AI 裝置"), t("Smart hardware", "智能硬件")].map((tag) => (
+          {[t("Robotics", "機械人"), t("Physical AI", "實體 AI"), t("Smart hardware", "智能硬件")].map((tag) => (
             <span key={tag} className="rounded-full border border-hero-foreground/30 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-hero-foreground/80">{tag}</span>
           ))}
         </div>
@@ -56,7 +56,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
       </HeroVideo>
       <div id="after-hero" />
 
-      <Section title={t("Build on four core technologies.", "以四大核心技術，打造你的機械人。")}>
+      <Section title={t("Build on four core technologies.", "以四大核心技術，打造你的產品。")}>
         <OemTechnologyMap />
       </Section>
 
@@ -97,7 +97,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
         <p className="mt-6 max-w-3xl text-sm text-muted-foreground">{t("Prototype target: approximately 12 weeks — the stages above total 13 weeks if run sequentially, with the final schedule agreed during discovery.", "原型目標約 12 週——以上階段若順序進行共需 13 週，最終時間表於探索階段確認。")}</p>
       </Section>
 
-      <Section title={t("Your robot goes from prototype to our production line.", "你的機械人，由原型走向我們的生產線。") } alt>
+      <Section title={t("Your product goes from prototype to our production line.", "你的產品，由原型走向我們的生產線。") } alt>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {factoryPhotos.map((src, i) => (
             <motion.figure {...reveal} key={src} className={`overflow-hidden rounded-xl border border-border ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
@@ -131,7 +131,7 @@ const OemOdm = ({ home = false }: { home?: boolean }) => {
       <RobotBuyerLinks />
       <section id="discovery" className="scroll-mt-20 px-5 py-10 lg:px-8 lg:py-12">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
-          <div><h2 className="font-display text-4xl font-bold uppercase sm:text-5xl">{t("Start your robot project with a discovery call.", "從初步洽談，展開你的機械人項目。")}</h2><div className="mt-5"><NdaBadge /></div></div>
+          <div><h2 className="font-display text-4xl font-bold uppercase sm:text-5xl">{t("Start your robotics, physical AI or hardware project with a discovery call.", "從初步洽談，展開你的機械人、實體 AI 或硬件項目。")}</h2><div className="mt-5"><NdaBadge /></div></div>
           <QuoteForm full defaultType="odm" />
         </div>
       </section>
