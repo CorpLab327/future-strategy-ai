@@ -43,6 +43,13 @@
       "when": 1797402703625,
       "tag": "0005_restrict_authors_read_to_admins",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797838523562,
+      "tag": "0006_create_tour_bookings",
+      "breakpoints": true
     }
   ]
 }

@@ -9,6 +9,7 @@ import OemOdm from "./pages/OemOdm";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
+import BookTour from "./pages/BookTour";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
 import { LanguageProvider } from "./contexts/LanguageContext";
@@ -33,6 +34,7 @@ const App = () => (
             <Route path="/robot-odm-development" element={<RobotBuyer type="odm" />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/book-tour" element={<BookTour />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

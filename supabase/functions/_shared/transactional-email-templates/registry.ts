@@ -19,8 +19,12 @@ export interface TemplateEntry {
  */
 import { template as enquiryNotification } from './enquiry-notification.tsx'
 import { template as enquiryConfirmation } from './enquiry-confirmation.tsx'
+import { template as tourBookingConfirmation } from './tour-booking-confirmation.tsx'
+import { template as tourBookingNotification } from './tour-booking-notification.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'enquiry-notification': enquiryNotification,
   'enquiry-confirmation': enquiryConfirmation,
+  'tour-booking-confirmation': tourBookingConfirmation,
+  'tour-booking-notification': tourBookingNotification,
 }

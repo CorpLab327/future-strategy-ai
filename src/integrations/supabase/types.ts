@@ -366,6 +366,49 @@ export type Database = {
         }
         Relationships: []
       }
+      tour_bookings: {
+        Row: {
+          company: string | null
+          created_at: string
+          email: string
+          id: string
+          language: string
+          name: string
+          notes: string | null
+          phone: string | null
+          visit_date: string
+          visit_time: string
+          visitors: number
+        }
+        ComputedFields: never
+        Insert: {
+          company?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          language?: string
+          name: string
+          notes?: string | null
+          phone?: string | null
+          visit_date: string
+          visit_time: string
+          visitors?: number
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          language?: string
+          name?: string
+          notes?: string | null
+          phone?: string | null
+          visit_date?: string
+          visit_time?: string
+          visitors?: number
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string

@@ -18,3 +18,4 @@
 - Hero shading fades to transparent on the left and navigation is transparent only on `/` until scrolled, isolating the dark artwork from the white site.
 - Enquiry emails send through Lovable Emails templates from the `send-enquiry-email` function after the row is stored; the owner template has a fixed recipient so the browser can never choose who gets notified.
 - Robot OEM and ODM buyer pages share `RobotBuyer` with service-specific copy and enquiry defaults; `RobotBuyerLinks` links both pages from Home and Technology, while `SEO_ROUTES` supplies their static heads and sitemap entries to avoid divergent search identity.
+- Tour-booking rules (weekdays, time slots, China public holidays) live in `supabase/functions/_shared/tour-availability.ts`, imported by both the booking page and the `book-tour` function, so the browser and the server can never disagree; bookings are saved only by that function, which then sends the visitor and owner emails.

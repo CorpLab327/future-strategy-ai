@@ -1,5 +1,7 @@
 # OEM service design and commercial terms
 
+- [x] Add the Technology drop-down (OEM, ODM), the ODM sample-kit video with the USD 899 sample offer, and the Shenzhen R&D Center tour booking (page-bottom section on every page, booking page, weekday/holiday/time rules, confirmation emails to visitor and owner); verified drop-down, video, every page, a real test booking with both emails sent, refused weekend/holiday/out-of-hours requests, phone layout, 19 tests. 2028 holidays must be added once China publishes them; not published.
+
 - [x] Replace the home hero with the client-approved `HeroTriptychAnimation` (Robotics, Physical AI, Smart Hardware in equal tiles), remove the sketch overlay, update bilingual hero copy and site-wide titles so none read as robots only; verified at 1920, 1440, 1366 and 1280 wide, on phones, in both languages and with reduced motion; not published.
 
 - [x] Refine OEM/ODM headings, introductions, buyer FAQs and search metadata for robot OEM supplier, robot ODM manufacturer and AI robot production; verified both languages, all entry links, enquiry defaults, photos, phone layout, 11 tests and clean preview. Hong Kong keyword metrics unavailable; no ranking claims. Changes need publishing.

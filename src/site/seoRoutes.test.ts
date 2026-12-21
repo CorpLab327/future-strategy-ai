@@ -9,11 +9,11 @@ describe("production search identity", () => {
   });
 
   it("includes current public pages but not the removed blog or robot redirect", () => {
-    expect(INDEXABLE_ROUTES).toEqual(["/", "/technology", "/about", "/contact", "/privacy", "/robot-oem-manufacturing", "/robot-odm-development"]);
+    expect(INDEXABLE_ROUTES).toEqual(["/", "/technology", "/about", "/contact", "/privacy", "/robot-oem-manufacturing", "/robot-odm-development", "/book-tour"]);
     const sitemap = createSitemap();
     expect(sitemap).not.toContain("/robots");
     expect(sitemap).not.toContain("/blog");
     expect(sitemap).not.toContain("<lastmod>");
-    expect(sitemap.match(/<loc>/g)).toHaveLength(7);
+    expect(sitemap.match(/<loc>/g)).toHaveLength(8);
   });
 });

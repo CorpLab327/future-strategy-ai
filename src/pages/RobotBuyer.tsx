@@ -16,6 +16,8 @@ import assemblyRows from "@/assets/oem/factory-assembly-rows.jpg.asset.json";
 import jointsArt from "@/assets/oem/oem-integrated-joints.jpg.asset.json";
 import explodedUrl from "@/assets/oem/oem-skeletal-structure-exploded.jpg";
 import marketPoster from "@/assets/oem/market-launch-poster.jpg.asset.json";
+import kitVideo from "@/assets/oem/odm-joint-controller-kit.mp4.asset.json";
+import kitPoster from "@/assets/oem/odm-joint-controller-kit-poster.jpg.asset.json";
 
 export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
   const t = useT();
@@ -83,6 +85,24 @@ export default function RobotBuyer({ type }: { type: "oem" | "odm" }) {
           </div>
         </div>
       </header>
+      {!oem && (
+        <Section id="odm-kit" eyebrow={t("ODM supply package", "ODM 配套供應")} title={t("Motion joints + main controller + host software.", "運動關節＋主控＋上位機配套供應服務。")} alt>
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
+            <video controls playsInline preload="metadata" poster={kitPoster.url} aria-label={t("Video of the main controller board and motion joint supplied in the sample kit", "樣品套件的主控板及運動關節影片")} className="aspect-video w-full rounded-xl border border-border bg-foreground object-contain shadow-card">
+              <source src={kitVideo.url} type="video/mp4" />
+            </video>
+            <div>
+              <p className="text-base leading-relaxed text-muted-foreground">{t("We supply motion joints, the main controller and host-computer software as one matched package for your robot.", "我們為你的機械人提供運動關節、主控及上位機的配套供應服務。")}</p>
+              <div className="mt-6 border-l-2 border-primary pl-6">
+                <p className="font-mono text-xs uppercase text-primary">{t("Sample fee", "樣品費")}</p>
+                <p className="mt-2 font-display text-4xl font-bold text-primary">USD 899</p>
+                <p className="mt-2 text-base">{t("1 main controller + 4 joints. Shipping not included.", "主控＋4 顆關節，不含運費。")}</p>
+              </div>
+              <Button asChild className="mt-6 rounded-full"><a href="#buyer-enquiry">{t("Ask about the sample kit", "查詢樣品套件")}<ArrowRight /></a></Button>
+            </div>
+          </div>
+        </Section>
+      )}
       <Section title={oem ? t("A manufacturing partner for your existing design.", "為你的現有設計，提供製造支援。") : t("An engineering team for your robot idea.", "為你的機械人構想，整合工程團隊。") }>
         <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">{oem ? t("Robot OEM manufacturing suits buyers who have a design or prototype and need a route to repeatable production. Before a quote, the key question is readiness: what has been designed, what has been tested, and what still needs engineering? We use that starting point to define the next phase instead of treating every robot as production-ready.", "機械人 OEM 製造適合已有設計或原型、需要邁向穩定生產的買家。報價前，關鍵是確認準備程度：哪些部分已完成設計、已通過哪些測試，以及哪些仍需工程開發？我們以此界定下一階段，而非把每台機械人都視為已可投產。") : t("Robot ODM development suits buyers who know the product they want to create but do not yet have a finished engineering design. A useful brief starts with the user, the task and the environment—not just a list of features. Those requirements guide the mechanical structure, control system and AI interaction, with feasibility assessed before the project scope is agreed.", "機械人 ODM 開發適合已有產品構想、但尚未完成工程設計的買家。有效的需求簡介應由用戶、任務及使用環境出發，而不只是功能清單。這些需求引導機械結構、控制系統及 AI 互動設計，並在確認項目範圍前評估可行性。")}</p>
       </Section>

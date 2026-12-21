@@ -415,6 +415,8 @@
 @keyframes hero-scroll { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }
 .nav-over-hero { background: transparent !important; border-color: transparent !important; backdrop-filter: none !important; }
 .nav-over-hero a, .nav-over-hero button { color: hsl(var(--hero-fg)); }
+.nav-over-hero .nav-submenu a { color: hsl(var(--popover-foreground)); }
+.nav-over-hero .nav-submenu a[aria-current="page"] { color: hsl(var(--primary)); }
 @media (prefers-reduced-motion: reduce) { .hero-cine-scroll span { animation: none; } }
 
 /* Robots: an isolated, scroll-driven editorial story. */

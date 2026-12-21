@@ -72,6 +72,11 @@ export const SEO_ROUTES: Record<string, SeoRoute> = {
     description: "Robot ODM manufacturer for custom AI robots: robotics engineering, AI software and prototypes built for manufacturing. First working prototype from USD 78,000.",
     image: skeleton.url,
   },
+  "/book-tour": {
+    title: "Book a Tour of Our Shenzhen R&D Center | Corporate Lab",
+    description: "Book a visit to Corporate Lab's Shenzhen R&D Center. Tours run Monday to Friday, 11am to 5pm, except public holidays in China. Choose your date and time online.",
+    image: oemCover.url,
+  },
 };
 
 /** Only actual indexable pages; redirects and deleted pages are excluded. */
