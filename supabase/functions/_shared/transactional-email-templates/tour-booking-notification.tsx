@@ -1,7 +1,7 @@
 import * as React from 'npm:react@18.3.1'
 import { Body, Container, Head, Heading, Hr, Html, Preview, Section, Text } from 'npm:@react-email/components@0.0.22'
 import type { TemplateEntry } from './registry.ts'
-import { formatTourDate } from './tour-booking-confirmation.tsx'
+import { formatTourDate, TOUR_ADDRESS_EN, TOUR_ADDRESS_ZH } from './tour-booking-confirmation.tsx'
 
 interface Props {
   name?: string
@@ -25,7 +25,9 @@ const TourBookingNotification = ({ name, email, company, phone, date, time, visi
         <Section style={callout}>
           <Text style={row}><strong>Date: </strong>{formatTourDate(date)}</Text>
           <Text style={row}><strong>Time: </strong>{time ?? ''} (China time)</Text>
-          <Text style={{ ...row, margin: 0 }}><strong>Visitors: </strong>{visitors ?? ''}</Text>
+          <Text style={row}><strong>Visitors: </strong>{visitors ?? ''}</Text>
+          <Text style={row}><strong>Address: </strong>{TOUR_ADDRESS_EN}</Text>
+          <Text style={{ ...row, margin: 0 }}><strong>地址：</strong>{TOUR_ADDRESS_ZH}</Text>
         </Section>
         <Text style={row}><strong>Name: </strong>{name || '—'}</Text>
         <Text style={row}><strong>Email: </strong>{email || '—'}</Text>

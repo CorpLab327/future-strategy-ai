@@ -14,6 +14,9 @@ const WEEKDAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Fr
 const WEEKDAYS_ZH = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
+export const TOUR_ADDRESS_EN = '15/F, Building 9, Huaqiang Technology Ecological Park, Guangming District, Shenzhen, China'
+export const TOUR_ADDRESS_ZH = '深圳市光明區華強科技生態園9棟15樓'
+
 export const formatTourDate = (date?: string, zh = false) => {
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return date ?? ''
   const d = new Date(`${date}T00:00:00Z`)
@@ -39,12 +42,14 @@ const TourBookingConfirmation = ({ name, date, time, visitors, language }: Props
           <Section style={callout}>
             <Text style={row}><strong>{zh ? '日期：' : 'Date: '}</strong>{formatTourDate(date, zh)}</Text>
             <Text style={row}><strong>{zh ? '時間：' : 'Time: '}</strong>{time ?? ''}{zh ? '（中國時間）' : ' (China time)'}</Text>
-            {visitors ? <Text style={{ ...row, margin: 0 }}><strong>{zh ? '人數：' : 'Visitors: '}</strong>{visitors}</Text> : null}
+            {visitors ? <Text style={row}><strong>{zh ? '人數：' : 'Visitors: '}</strong>{visitors}</Text> : null}
+            <Text style={row}><strong>Address: </strong>{TOUR_ADDRESS_EN}</Text>
+            <Text style={{ ...row, margin: 0 }}><strong>地址：</strong>{TOUR_ADDRESS_ZH}</Text>
           </Section>
           <Text style={text}>
             {zh
-              ? '我們的團隊會另行回覆，提供地址及到訪安排。如需更改或取消，請直接回覆 info@corporatelab.io。'
-              : 'Our team will reply separately with the address and arrival details. To change or cancel your visit, please email info@corporatelab.io.'}
+              ? '我們的團隊會另行回覆到訪安排。如需更改或取消，請直接回覆 info@corporatelab.io。'
+              : 'Our team will reply separately with arrival details. To change or cancel your visit, please email info@corporatelab.io.'}
           </Text>
           <Hr style={hr} />
           <Text style={footer}>Corporate Lab · info@corporatelab.io</Text>
